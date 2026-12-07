@@ -1,0 +1,829 @@
+trace_id,problem_id,gold,mv_correct,truncated,n_gen,boxed,rule_correct,tail
+345_0,345,\begin{pmatrix} 1/5 \\ -18/5 \end{pmatrix},True,False,6736,\begin{pmatrix} \dfrac{1}{5} \\ -\dfrac{18}{5} \end{pmatrix},False," = 1(-2) + (-3)(3) + 0 = -2 - 9 = -11
+\]
+\[
+a^2 + b^2 = 1^2 + (-3)^2 = 1 + 9 = 10
+\]
+Thus,
+\[
+x' = -2 - 2(1)(-11)/10 = -2 + 22/10 = -2 + 2.2 = 0.2 = \frac{1}{5}
+\]
+\[
+y' = 3 - 2(-3)(-11)/10 = 3 - 66/10 = 3 - 6.6 = -3.6 = -\frac{18}{5}
+\]
+Therefore, the reflection of \((-2, 3)\) is \(\left( \frac{1}{5}, -\frac{18}{5} \right)\).
+
+$\boxed{\begin{pmatrix} \dfrac{1}{5} \\ -\dfrac{18}{5} \end{pmatrix}}$"
+345_1,345,\begin{pmatrix} 1/5 \\ -18/5 \end{pmatrix},True,False,5782,\begin{pmatrix} \dfrac{1}{5} \\ -\dfrac{18}{5} \end{pmatrix},False,"rac{3}{5}(3) = -\frac{8}{5} + \frac{9}{5} = \frac{1}{5}
+     \]
+   - Compute the second component:
+     \[
+     \frac{3}{5}(-2) - \frac{4}{5}(3) = -\frac{6}{5} - \frac{12}{5} = -\frac{18}{5}
+     \]
+   - Therefore, the reflection of \((-2, 3)\) is:
+     \[
+     \begin{pmatrix} \frac{1}{5} \\ -\frac{18}{5} \end{pmatrix}
+     \]
+
+$\boxed{\begin{pmatrix} \dfrac{1}{5} \\ -\dfrac{18}{5} \end{pmatrix}}$"
+345_2,345,\begin{pmatrix} 1/5 \\ -18/5 \end{pmatrix},True,False,4800,\begin{pmatrix} \dfrac{1}{5} \\ -\dfrac{18}{5} \end{pmatrix},False,"3}{5}(3) \\
+\frac{3}{5}(-2) - \frac{4}{5}(3)
+\end{pmatrix}
+=
+\begin{pmatrix}
+-\frac{8}{5} + \frac{9}{5} \\
+-\frac{6}{5} - \frac{12}{5}
+\end{pmatrix}
+=
+\begin{pmatrix}
+\frac{1}{5} \\
+-\frac{18}{5}
+\end{pmatrix}
+\]
+
+Therefore, the vector \((-2, 3)\) is mapped to \(\begin{pmatrix} \frac{1}{5} \\ -\frac{18}{5} \end{pmatrix}\).
+
+\[
+\boxed{\begin{pmatrix} \dfrac{1}{5} \\ -\dfrac{18}{5} \end{pmatrix}}
+\]"
+345_3,345,\begin{pmatrix} 1/5 \\ -18/5 \end{pmatrix},True,False,5188,\begin{pmatrix} \frac{1}{5} \\ -\frac{18}{5} \end{pmatrix},False,"\frac{4}{5}(-2) + \frac{3}{5}(3) \\ \frac{3}{5}(-2) + \left(-\frac{4}{5}\right)(3) \end{pmatrix} = \begin{pmatrix} -\frac{8}{5} + \frac{9}{5} \\ -\frac{6}{5} - \frac{12}{5} \end{pmatrix} = \begin{pmatrix} \frac{1}{5} \\ -\frac{18}{5} \end{pmatrix}
+\]
+
+Therefore, the reflection takes \(\begin{pmatrix} -2 \\ 3 \end{pmatrix}\) to \(\boxed{\begin{pmatrix} \frac{1}{5} \\ -\frac{18}{5} \end{pmatrix}}\)."
+345_4,345,\begin{pmatrix} 1/5 \\ -18/5 \end{pmatrix},True,False,7409,\begin{pmatrix} \dfrac{1}{5} \\ -\dfrac{18}{5} \end{pmatrix},False,"end{pmatrix}
+= \begin{pmatrix}
+\frac{4}{5}(-2) + \frac{3}{5}(3) \\
+\frac{3}{5}(-2) + -\frac{4}{5}(3)
+\end{pmatrix}
+= \begin{pmatrix}
+-\frac{8}{5} + \frac{9}{5} \\
+-\frac{6}{5} - \frac{12}{5}
+\end{pmatrix}
+= \begin{pmatrix}
+\frac{1}{5} \\
+-\frac{18}{5}
+\end{pmatrix}
+\]
+
+Thus, the image of \((-2, 3)\) under the reflection is:
+\[
+\boxed{\begin{pmatrix} \dfrac{1}{5} \\ -\dfrac{18}{5} \end{pmatrix}}
+\]"
+345_5,345,\begin{pmatrix} 1/5 \\ -18/5 \end{pmatrix},True,False,6948,\begin{pmatrix} \dfrac{1}{5} \\ -\dfrac{18}{5} \end{pmatrix},False," the vector \((-2, 3)\):
+\[
+x' = -2 - 2(-1)(-x + 3y)/10 = -2 + 2(2 + 9)/10 = -2 + 22/10 = -2 + 11/5 = (-10 + 11)/5 = 1/5
+\]
+\[
+y' = 3 - 2(3)(-x + 3y)/10 = 3 - 2(3)(2 + 9)/10 = 3 - 2(3)(11)/10 = 3 - 66/10 = 3 - 33/5 = (15 - 33)/5 = -18/5
+\]
+
+Thus, the reflection of \((-2, 3)\) is \(\left(\frac{1}{5}, -\frac{18}{5}\right)\).
+
+\[
+\boxed{\begin{pmatrix} \dfrac{1}{5} \\ -\dfrac{18}{5} \end{pmatrix}}
+\]"
+137_0,137,1+2\sqrt{3},True,False,31648,2\sqrt{3} + 1,False," and \(BCD\), each with area \(\frac{\sqrt{3}}{4}\), totaling \(\frac{\sqrt{3}}{2}\).
+   - The area of the quadrilateral on the cut plane is \(1\).
+
+4. **Sum the areas to find the total surface area of the piece:**
+   \[
+   \text{Total surface area} = \frac{3\sqrt{3}}{2} + \frac{\sqrt{3}}{2} + 1 = 2\sqrt{3} + 1
+   \]
+
+Therefore, the surface area of one of the pieces is:
+\[
+\boxed{2\sqrt{3} + 1}
+\]"
+137_1,137,1+2\sqrt{3},True,False,25637,2\sqrt{3} + 1,False,"{3}}{4} \).
+
+The area of the triangle on face \( ACD \) is:
+\[
+\frac{\sqrt{3}}{4}
+\]
+The area of the triangle on face \( BCD \) is also \( \frac{\sqrt{3}}{4} \).
+
+Thus, the total surface area of one piece is:
+\[
+\frac{3\sqrt{3}}{4} + \frac{3\sqrt{3}}{4} + \frac{\sqrt{3}}{4} + \frac{\sqrt{3}}{4} + 1 = 2\sqrt{3} + 1
+\]
+
+Therefore, the surface area of one of the pieces is:
+\[
+\boxed{2\sqrt{3} + 1}
+\]"
+54_0,54,"\$32,\!348",True,False,13758,32348,False,"\). Using a calculator or a detailed step-by-step approximation, we find:
+\[ (1.01)^{30} \approx 1.3478426 \]
+
+Now, we multiply this by the principal amount:
+\[ A = 24,000 \times 1.3478426 \]
+\[ A \approx 24,000 \times 1.3478426 \]
+\[ A \approx 32,348.2224 \]
+
+Rounding to the nearest whole number, we get:
+\[ A \approx 32,348 \]
+
+Therefore, the future value of the investment is:
+\[
+\boxed{32348}
+\]"
+54_1,54,"\$32,\!348",True,False,13157,32348,False,"\]
+     \[
+     24000 \times 0.007 = 168
+     \]
+     \[
+     24000 \times 0.0008467966 \approx 20.3231184
+     \]
+   - Adding these together:
+     \[
+     24000 + 7200 + 960 + 168 + 20.3231184 \approx 32348.3231184
+     \]
+
+5. **Round to the nearest whole number:**
+   - The final amount is approximately $32,348.3231184, which rounds to $32,348.
+
+Therefore, the final answer is:
+\[
+\boxed{32348}
+\]"
+54_3,54,"\$32,\!348",True,False,15288,32348,False,"a calculator or a precise approximation, we find that \( (1.01)^{30} \approx 1.347858 \).
+
+6. **Calculate the future value:**
+   \[
+   F = 24,000 \times 1.347858 \approx 24,000 \times 1.347858 = 32,348.592
+   \]
+
+7. **Round to the nearest whole number:**
+   The future value is approximately $32,348.592, which rounds to $32,348.
+
+Therefore, the future value of the investment is:
+\[
+\boxed{32348}
+\]"
+54_4,54,"\$32,\!348",True,False,8142,32348,False,"ue:
+
+\[ A = 24000 \times 1.347849758 \approx 24000 \times 1.347849758 \]
+
+Breaking this down:
+
+\[ 24000 \times 1.347849758 = 24000 \times 1.3 + 24000 \times 0.04 + 24000 \times 0.007849758 \]
+\[ = 31200 + 960 + 188.394192 \]
+\[ = 32348.394192 \]
+
+Rounding to the nearest whole number, we get:
+
+\[ A \approx 32348 \]
+
+Therefore, the total amount in the investment after five years is:
+
+$\boxed{32348}$"
+54_5,54,"\$32,\!348",True,False,8858,32348,False,"tion:
+   - Using the binomial approximation or a calculator, we find that \( (1.01)^{30} \approx 1.347849554 \).
+
+5. Multiply the principal by the growth factor to find the future value:
+   \[
+   A = 24000 \times 1.347849554 \approx 32348.389304
+   \]
+
+6. Round the result to the nearest whole number:
+   \[
+   A \approx 32348
+   \]
+
+Therefore, the total amount after five years is \(\boxed{32348}\)."
+212_2,212,1 \pm \sqrt{19},True,False,19154,"1 - \sqrt{19}, 1 + \sqrt{19}",False,"n \( u \):
+
+\[
+(u - 17)(u - 49) = (u - 9)(u - 25)
+\]
+
+Expanding and simplifying:
+
+\[
+u^2 - 66u + 833 = u^2 - 34u + 225
+\]
+
+\[
+-66u + 833 = -34u + 225
+\]
+
+\[
+-32u + 833 = 225
+\]
+
+\[
+-32u = -608
+\]
+
+\[
+u = 19
+\]
+
+Since \( u = t^2 \), we have \( t^2 = 19 \), so \( t = \pm \sqrt{19} \). Therefore, \( x = t + 1 = 1 \pm \sqrt{19} \).
+
+Thus, the real roots are:
+
+\[
+\boxed{1 - \sqrt{19}, 1 + \sqrt{19}}
+\]"
+212_4,212,1 \pm \sqrt{19},True,False,16385,"1 + \sqrt{19}, 1 - \sqrt{19}",False,"[
+x^2 - 2x = 18.
+\]
+
+This simplifies to the quadratic equation:
+\[
+x^2 - 2x - 18 = 0.
+\]
+
+Using the quadratic formula \( x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a} \) with \( a = 1 \), \( b = -2 \), and \( c = -18 \):
+\[
+x = \frac{2 \pm \sqrt{4 + 72}}{2} = \frac{2 \pm \sqrt{76}}{2} = \frac{2 \pm 2\sqrt{19}}{2} = 1 \pm \sqrt{19}.
+\]
+
+Thus, the real roots are:
+\[
+\boxed{1 + \sqrt{19}, 1 - \sqrt{19}}.
+\]"
+167_0,167,"1,-2",True,False,11898,"-2, 1",False,"\]
+   \[
+   (n + 2)(n - 1) = 0
+   \]
+   \[
+   n = -2 \text{ or } n = 1
+   \]
+
+6. **Verify the solutions:**
+   - For \( n = 1 \): \( f(1) = \frac{1}{2}(1)^2 + \frac{3}{2}(1) - 1 = 1 \) (satisfies the condition)
+   - For \( n = -2 \): \( f(-2) = \frac{1}{2}(-2)^2 + \frac{3}{2}(-2) - 1 = -2 \) (satisfies the condition)
+
+Therefore, the integers \( n \) such that \( f(n) = n \) are:
+\[
+\boxed{-2, 1}
+\]"
+167_2,167,"1,-2",True,False,11351,"-2, 1",False,"
+Next, we solve for \( n \) such that \( f(n) = n \):
+\[
+\frac{1}{2}n^2 + \frac{3}{2}n - 1 = n
+\]
+Multiplying through by 2 to clear the fractions:
+\[
+n^2 + 3n - 2 = 2n
+\]
+\[
+n^2 + n - 2 = 0
+\]
+Factoring the quadratic equation:
+\[
+(n + 2)(n - 1) = 0
+\]
+Thus, the solutions are:
+\[
+n = -2 \quad \text{or} \quad n = 1
+\]
+
+Therefore, the integers \( n \) such that \( f(n) = n \) are:
+\[
+\boxed{-2, 1}
+\]"
+167_3,167,"1,-2",True,False,15410,"-2, 1",False,"ger \( n \):
+\[
+\frac{1}{2}n^2 + \frac{3}{2}n - 1 = n
+\]
+Multiply both sides by 2 to eliminate the fractions:
+\[
+n^2 + 3n - 2 = 2n
+\]
+Rearrange to form a quadratic equation:
+\[
+n^2 + n - 2 = 0
+\]
+Factor the quadratic equation:
+\[
+(n + 2)(n - 1) = 0
+\]
+Thus, the solutions are:
+\[
+n = -2 \quad \text{or} \quad n = 1
+\]
+
+Therefore, the integers \( n \) such that \( f(n) = n \) are:
+\[
+\boxed{-2, 1}
+\]"
+167_5,167,"1,-2",True,False,9981,"-2, 1",False,"rect. Next, we solve for integers \( n \) such that \( f(n) = n \):
+\[ \frac{1}{2}n^2 + \frac{3}{2}n - 1 = n \]
+\[ \frac{1}{2}n^2 + \frac{3}{2}n - 1 - n = 0 \]
+\[ \frac{1}{2}n^2 + \frac{1}{2}n - 1 = 0 \]
+\[ n^2 + n - 2 = 0 \]
+\[ (n + 2)(n - 1) = 0 \]
+
+Thus, the solutions are:
+\[ n = -2 \quad \text{or} \quad n = 1 \]
+
+Therefore, the integers \( n \) such that \( f(n) = n \) are:
+\[
+\boxed{-2, 1}
+\]"
+272_0,272,5.4 \text{ cents},True,False,11934,5.4,False,"the total value of these stamps:
+\[
+12 \times 6 + 12 \times 6 + 6 \times 4 + 13 \times 5 = 72 + 72 + 24 + 65 = 233 \text{ cents}
+\]
+
+Now, we find the average price per stamp:
+\[
+\frac{233}{43} \approx 5.4186 \text{ cents}
+\]
+
+Finally, we round the average price to the nearest tenth of a cent:
+\[
+5.4186 \approx 5.4 \text{ cents}
+\]
+
+Thus, the average price of Juan's 70s stamps is:
+\[
+\boxed{5.4}
+\]"
+272_1,272,5.4 \text{ cents},True,False,11043,5.4,False,"6 \times 4 = 24\) cents
+- Spain: \(13 \times 5 = 65\) cents
+
+Summing these, we get the total price:
+\[
+72 + 72 + 24 + 65 = 233 \text{ cents}
+\]
+
+Now, we find the average price by dividing the total price by the total number of stamps:
+\[
+\frac{233}{43} \approx 5.4186
+\]
+
+Rounding to the nearest tenth, we get:
+\[
+5.4186 \approx 5.4
+\]
+
+Thus, the average price of the 70s stamps is:
+\[
+\boxed{5.4}
+\]"
+272_2,272,5.4 \text{ cents},True,False,13737,5.4,False,"+ 12 \times 6 + 6 \times 4 + 13 \times 5 = 72 + 72 + 24 + 65 = 233 \text{ cents}
+\]
+
+The average price per stamp is then the total cost divided by the total number of stamps:
+\[
+\frac{233}{43} \approx 5.4186 \text{ cents}
+\]
+
+Finally, we round the average price to the nearest tenth of a cent:
+\[
+5.4186 \approx 5.4 \text{ cents}
+\]
+
+Thus, the average price of Juan's 70s stamps is:
+\[
+\boxed{5.4}
+\]"
+272_3,272,5.4 \text{ cents},True,False,11751,5.4,False,"ext{ cents} \]
+
+We also sum the number of stamps to get the total number of 70s stamps:
+\[ 12 + 12 + 6 + 13 = 43 \text{ stamps} \]
+
+The average price is then calculated as the total cost divided by the total number of stamps:
+\[ \frac{233}{43} \approx 5.4186 \]
+
+Rounding to the nearest tenth of a cent, we get:
+\[ 5.4186 \approx 5.4 \]
+
+Thus, the average price of Juan's 70s stamps is:
+$\boxed{5.4}$"
+272_4,272,5.4 \text{ cents},True,False,8103,5.4,False,"e of these stamps:
+\[ (12 \times 6) + (12 \times 6) + (6 \times 4) + (13 \times 5) \]
+\[ = 72 + 72 + 24 + 65 \]
+\[ = 233 \text{ cents} \]
+
+Now, we find the average price by dividing the total value by the total number of stamps:
+\[ \frac{233}{43} \approx 5.418604651 \]
+
+Rounding to the nearest tenth, we get:
+\[ 5.418604651 \approx 5.4 \]
+
+Thus, the average price of the 70s stamps is:
+$\boxed{5.4}$"
+272_5,272,5.4 \text{ cents},True,False,9069,5.4,False,"total price of these stamps:
+\[ (12 \times 6) + (12 \times 6) + (6 \times 4) + (13 \times 5) = 72 + 72 + 24 + 65 = 233 \text{ cents} \]
+
+Now, we find the average price by dividing the total price by the total number of stamps:
+\[ \frac{233}{43} \approx 5.4186 \]
+
+Rounding this to the nearest tenth, we get:
+\[ 5.4186 \approx 5.4 \]
+
+Thus, the average price of Juan's 70s stamps is:
+\[
+\boxed{5.4}
+\]"
+196_4,196,"\{1\pm\sqrt{5},-2\}",True,False,28170,"\{-2, 1 - \sqrt{5}, 1 + \sqrt{5}\}",False,"ng synthetic division or polynomial division, we factor the cubic as:
+\[
+(t + 2)(t^2 - 2t - 4) = 0
+\]
+Solving the quadratic equation \(t^2 - 2t - 4 = 0\), we get:
+\[
+t = 1 \pm \sqrt{5}
+\]
+
+Thus, the roots of the cubic equation are:
+\[
+t = -2, \quad t = 1 + \sqrt{5}, \quad t = 1 - \sqrt{5}
+\]
+
+Therefore, the unordered set of the three expressions is:
+\[
+\boxed{\{-2, 1 - \sqrt{5}, 1 + \sqrt{5}\}}
+\]"
+196_5,196,"\{1\pm\sqrt{5},-2\}",True,False,23034,"\{-2, 1 + \sqrt{5}, 1 - \sqrt{5}\}",False,"ial with roots \(P_1, P_2, P_3\) is:
+\[ t^3 - (P_1 + P_2 + P_3)t^2 + (P_1P_2 + P_1P_3 + P_2P_3)t - P_1P_2P_3 = t^3 - 8t - 8 \]
+
+We factor this polynomial:
+\[ t^3 - 8t - 8 = (t + 2)(t^2 - 2t - 4) \]
+
+The roots of the polynomial are:
+\[ t = -2, \quad t = 1 + \sqrt{5}, \quad t = 1 - \sqrt{5} \]
+
+Therefore, the unordered set of the three expressions is:
+\[
+\boxed{\{-2, 1 + \sqrt{5}, 1 - \sqrt{5}\}}
+\]"
+271_2,271,\frac{270}7\text{ degrees},True,False,25083,\dfrac{270}{7},False,"the internal angle of the heptagon at A and the internal angle of the square at A.
+   - Therefore, angle BAC = \(\frac{900}{7} - 90\).
+
+4. **Simplify the expression:**
+   - Convert 90 to a fraction with a denominator of 7: \(90 = \frac{630}{7}\).
+   - Subtract the two fractions: \(\frac{900}{7} - \frac{630}{7} = \frac{270}{7}\).
+
+Thus, the degree measure of angle BAC is \(\boxed{\dfrac{270}{7}}\)."
+271_4,271,\frac{270}7\text{ degrees},True,False,29793,\frac{270}{7},False," at vertex A:
+     \[
+     \angle BAC = \alpha - \beta = \frac{900^\circ}{7} - 90^\circ
+     \]
+   - Convert 90 degrees to a fraction with denominator 7:
+     \[
+     90^\circ = \frac{630^\circ}{7}
+     \]
+   - Subtract the angles:
+     \[
+     \angle BAC = \frac{900^\circ}{7} - \frac{630^\circ}{7} = \frac{270^\circ}{7}
+     \]
+
+Thus, the degree measure of angle BAC is:
+\[
+\boxed{\frac{270}{7}}
+\]"
+271_5,271,\frac{270}7\text{ degrees},True,False,24876,\frac{270}{7},False," and the square at point A, since both are on the same side of AD. Therefore, we calculate:
+\[
+\text{Angle BAC} = \left| \frac{900}{7} - 90 \right|
+\]
+Convert 90 to a fraction with a denominator of 7:
+\[
+90 = \frac{630}{7}
+\]
+Now, subtract the angles:
+\[
+\text{Angle BAC} = \left| \frac{900}{7} - \frac{630}{7} \right| = \frac{270}{7}
+\]
+Thus, the measure of angle BAC is:
+\[
+\boxed{\frac{270}{7}}
+\]"
+126_0,126,864 \mbox{ inches}^2,True,False,1269,864,False,"can work directly in inches:
+1. Convert the volume to cubic inches: \( 1 \) cubic foot \( = 12 \times 12 \times 12 = 1728 \) cubic inches.
+2. Since \( s^3 = 1728 \) cubic inches, \( s = \sqrt[3]{1728} = 12 \) inches.
+3. The surface area in square inches is \( 6s^2 = 6 \times 12^2 = 6 \times 144 = 864 \) square inches.
+
+Both methods confirm that the surface area is 864 square inches.
+
+$\boxed{864}$"
+126_1,126,864 \mbox{ inches}^2,True,False,2022,864,False,"we can approach the problem by converting the side length directly to inches. Since 1 cubic foot is \( 12^3 = 1728 \) cubic inches, the side length in inches is:
+\[ s = \sqrt[3]{1728} = 12 \text{ inches} \]
+The surface area in square inches is then:
+\[ A = 6 \times 12^2 = 6 \times 144 = 864 \text{ square inches} \]
+
+Both methods confirm that the total surface area of the cube is:
+\[
+\boxed{864}
+\]"
+126_2,126,864 \mbox{ inches}^2,True,False,1955,864,False," side length.
+   - Given \(V = 1728\) cubic inches, we find \(s = \sqrt[3]{1728} = 12\) inches.
+
+3. **Calculate the surface area of the cube in square inches:**
+   - The surface area of a cube is given by \(SA = 6s^2\).
+   - Substituting \(s = 12\) inches, we get \(SA = 6 \times (12)^2 = 6 \times 144 = 864\) square inches.
+
+Thus, the total surface area of the cube is \(\boxed{864}\) square inches."
+126_3,126,864 \mbox{ inches}^2,True,False,1801,864,False,"sks for the surface area in square inches, we need to convert from square feet to square inches. We know that 1 square foot is equivalent to \( 12 \times 12 = 144 \) square inches. Therefore, we convert the surface area as follows:
+\[ 6 \text{ square feet} \times 144 \text{ square inches per square foot} = 864 \text{ square inches} \]
+
+Thus, the total surface area of the cube is:
+\[
+\boxed{864}
+\]"
+126_4,126,864 \mbox{ inches}^2,True,False,984,864,False,")^2 = 6 \text{ square feet} \]
+
+Since the question asks for the surface area in square inches, we need to convert square feet to square inches. We know that 1 foot = 12 inches, so 1 square foot = \( 12 \times 12 = 144 \) square inches. Therefore, the surface area in square inches is:
+\[ SA = 6 \times 144 = 864 \text{ square inches} \]
+
+Thus, the total surface area of the cube is:
+\[
+\boxed{864}
+\]"
+126_5,126,864 \mbox{ inches}^2,True,False,1633,864,False," A = 6 \times 144 = 864 \text{ square inches} \]
+
+Alternatively, we can directly convert the side length to inches. Since 1 foot = 12 inches, the side length in inches is:
+\[ s = 12 \text{ inches} \]
+
+Then, the surface area in square inches is:
+\[ A = 6 \times (12)^2 = 6 \times 144 = 864 \text{ square inches} \]
+
+Both methods confirm that the total surface area is 864 square inches.
+
+$\boxed{864}$"
+252_3,252,2516_8,True,False,11178,2516,False," of three digits from the left.**
+   - Groups: \(010\), \(101\), \(001\), \(110\)
+
+3. **Convert each group from binary to octal.**
+   - \(010_2 = 2_8\)
+   - \(101_2 = 5_8\)
+   - \(001_2 = 1_8\)
+   - \(110_2 = 6_8\)
+
+4. **Combine the octal digits to form the final octal number.**
+   - The octal number is \(2516\).
+
+Thus, the octal equivalent of the binary number \(10101001110\) is \(\boxed{2516}\)."
+305_0,305,12,True,False,9278,12^{\mathrm{th}} \text{ grade},False,"
+- \(M = 0.116 \times 300 = 34.8\)
+- \(F = 0.086 \times 300 = 25.8\)
+- \(1.35F = 1.35 \times 25.8 = 34.83\)
+- Difference: \(|34.8 - 34.83| = 0.03\)
+
+Comparing the differences, the smallest difference is 0.03 for the 12th grade.
+
+Therefore, the grade where the number of male bus riders is closest to 135% of the number of female bus riders is the 12th grade.
+
+$\boxed{12^{\mathrm{th}} \text{ grade}}$"
+305_1,305,12,True,False,7235,12^{\mathrm{th}} \text{ grade},False,"imes 300 = 118.2 \)
+- 135% of female bus riders: \( 1.35 \times 118.2 = 159.47 \)
+- Difference: \( |123.3 - 159.47| = 36.17 \)
+
+Comparing the differences, the smallest difference is for the 12th grade, with a difference of 0.03. Therefore, the grade where the number of male bus riders is closest to 135% of the number of female bus riders is the 12th grade.
+
+$\boxed{12^{\mathrm{th}} \text{ grade}}$"
+305_2,305,12,True,False,11327,12^{\mathrm{th}} \text{ grade},False,")
+   - \( F = 0.086 \times 300 = 25.8 \)
+   - \( 1.35 \times F = 1.35 \times 25.8 = 34.83 \)
+   - Difference: \( |34.8 - 34.83| = 0.03 \)
+
+Comparing the differences, we see that the 12th grade has the smallest absolute difference of 0.03.
+
+Therefore, the grade where the number of male bus riders is closest to 135% of the number of female bus riders is:
+
+\[
+\boxed{12^{\mathrm{th}} \text{ grade}}
+\]"
+305_3,305,12,True,False,7124,12^{\mathrm{th}} \text{ grade},False,"ers: \( 300 \times 0.086 = 25.8 \)
+- 135% of female bus riders: \( 1.35 \times 25.8 = 34.83 \)
+- Difference: \( |34.8 - 34.83| = 0.03 \)
+
+Comparing the differences, we see that the smallest difference is 0.03 for the 12th grade. Therefore, the grade where the number of male bus riders is closest to 135% of the number of female bus riders is the 12th grade.
+
+$\boxed{12^{\mathrm{th}} \text{ grade}}$"
+305_4,305,12,True,False,9377,12^{\mathrm{th}} \text{ grade},False,"emale bus riders: \( 0.086 \times 300 = 25.8 \)
+- 135% of female bus riders: \( 1.35 \times 25.8 = 34.83 \)
+- Difference: \( |34.8 - 34.83| = 0.03 \)
+
+Comparing the differences, we find that the 12th grade has the smallest difference of 0.03, indicating that the number of male bus riders is closest to 135% of the number of female bus riders for this grade.
+
+$\boxed{12^{\mathrm{th}} \text{ grade}}$"
+305_5,305,12,True,False,7339,12^{\mathrm{th}} \text{ grade},False,"41.4 = 55.89 \)
+- Difference: \( |61.8 - 55.89| = 5.91 \)
+
+For the 12th grade:
+- Males: \( 300 \times 0.116 = 34.8 \)
+- Females: \( 300 \times 0.086 = 25.8 \)
+- 135% of female bus riders: \( 1.35 \times 25.8 = 34.83 \)
+- Difference: \( |34.8 - 34.83| = 0.03 \)
+
+Comparing the differences, the smallest difference is 0.03, which corresponds to the 12th grade.
+
+$\boxed{12^{\mathrm{th}} \text{ grade}}$"
+0_0,0,"x \in [-2,7]",True,False,1947,"[-2, 7]",False,"the coefficient of \( x^2 \) is positive, the parabola opens upwards, and the quadratic expression \( x^2 - 5x - 14 \) will be less than or equal to zero between the roots. Therefore, the solution to the inequality \( x^2 - 5x - 14 \le 0 \) is the interval from -2 to 7, including the endpoints because the inequality is non-strict.
+
+Thus, the solution in interval notation is:
+
+\[
+\boxed{[-2, 7]}
+\]"
+0_1,0,"x \in [-2,7]",True,False,2087,"[-2, 7]",False,"[
+(x - 7)(x + 2) \le 0
+\]
+
+The roots of the equation \( x^2 - 5x - 14 = 0 \) are \( x = 7 \) and \( x = -2 \). Since the coefficient of \( x^2 \) is positive, the parabola opens upwards, and the inequality \( x^2 - 5x - 14 \le 0 \) is satisfied between the roots, including the roots themselves. Therefore, the solution is:
+
+\[
+-2 \le x \le 7
+\]
+
+In interval notation, this is:
+
+\[
+\boxed{[-2, 7]}
+\]"
+0_2,0,"x \in [-2,7]",True,False,1861,"[-2, 7]",False,"est values in the interval and outside it. For \( x = 0 \):
+
+\[ 0^2 - 5 \cdot 0 - 4 = -4 \le 10 \]
+
+For \( x = 8 \):
+
+\[ 8^2 - 5 \cdot 8 - 4 = 64 - 40 - 4 = 20 \not\le 10 \]
+
+For \( x = -3 \):
+
+\[ (-3)^2 - 5 \cdot (-3) - 4 = 9 + 15 - 4 = 20 \not\le 10 \]
+
+These tests confirm that the solution is indeed the interval from -2 to 7.
+
+Therefore, the solution to the inequality is:
+
+\[
+\boxed{[-2, 7]}
+\]"
+0_3,0,"x \in [-2,7]",True,False,2032,"[-2, 7]",False," quadratic \( x^2 - 5x - 14 \) is a parabola that opens upwards (since the coefficient of \( x^2 \) is positive). Therefore, the quadratic expression is less than or equal to zero between its roots, including the roots themselves. Thus, the solution to the inequality \( x^2 - 5x - 14 \le 0 \) is the interval from -2 to 7, inclusive.
+
+In interval notation, this is written as:
+
+\[
+\boxed{[-2, 7]}
+\]"
+0_4,0,"x \in [-2,7]",True,False,1484,"[-2, 7]",False," (x - 7)(x + 2) \le 0 \]
+
+Since the quadratic expression \( (x - 7)(x + 2) \) is a parabola that opens upwards (the coefficient of \( x^2 \) is positive), the expression is less than or equal to zero between its roots. The roots are \( x = -2 \) and \( x = 7 \). Therefore, the solution to the inequality is the interval from -2 to 7, inclusive.
+
+In interval notation, this is:
+
+\[ \boxed{[-2, 7]} \]"
+0_5,0,"x \in [-2,7]",True,False,1862,"[-2, 7]",False,"- 7) \). Since the coefficient of \( x^2 \) is positive, the parabola opens upwards, and the expression \( x^2 - 5x - 14 \) is less than or equal to zero between the roots, including the roots themselves. Therefore, the solution to the inequality \( x^2 - 5x - 14 \le 0 \) is the interval \([-2, 7]\).
+
+Thus, the solution to the original inequality \( x^2 - 5x - 4 \le 10 \) is:
+\[
+\boxed{[-2, 7]}
+\]"
+245_0,245,"11,\! 111,\! 111,\! 100",True,False,10162,11111111100,False,"git is 0, so it is divisible by 2.
+2. **Divisibility by 25**: The last two digits are 00, so it is divisible by 25.
+3. **Divisibility by 9**: The sum of the digits is \(1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 0 + 0 = 9\), which is a multiple of 9.
+
+Since the number \(11111111100\) satisfies all the conditions, it is the smallest positive multiple of 450 with digits only 0 and 1.
+
+$\boxed{11111111100}$"
+245_1,245,"11,\! 111,\! 111,\! 100",True,False,19955,11111111100,False," number is divisible by 450:
+- The number is 11111111100.
+- The sum of the digits is \( 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 0 + 0 = 9 \), which is divisible by 9.
+- The number ends in 00, so it is divisible by 25 and 2.
+
+Since the number is divisible by 2, 9, and 25, it is divisible by 450. Therefore, the smallest positive multiple of 450 that only has digits 0 and 1 is:
+
+\[
+\boxed{11111111100}
+\]"
+245_2,245,"11,\! 111,\! 111,\! 100",True,False,9061,11111111100,False,"f digits, which is 9 ones followed by two zeros. Therefore, the number is 11111111100.
+
+Let's verify:
+- The last two digits are 00, so it is divisible by 25.
+- The sum of the digits is 9, which is divisible by 9.
+- The number is 11111111100, which is divisible by 2 and 50 (since it ends in 00).
+
+Thus, the smallest positive multiple of 450 with all digits being 0 or 1 is:
+
+\[
+\boxed{11111111100}
+\]"
+245_3,245,"11,\! 111,\! 111,\! 100",True,False,19803,11111111100,False,"tisfy the divisibility by 100, resulting in the number 11111111100.
+
+To verify, we check the divisibility of 11111111100 by 450:
+- It is divisible by 2 and 5 (ends with 00).
+- The sum of the digits is 9, which is divisible by 9.
+- Therefore, it is divisible by \(2 \times 3^2 \times 5^2 = 450\).
+
+Thus, the smallest positive multiple of 450 that only has digits 0 and 1 is:
+
+\[
+\boxed{11111111100}
+\]"
+245_4,245,"11,\! 111,\! 111,\! 100",True,False,9711,11111111100,False,"the last two digits are 0s.
+
+Now, we verify that this number is divisible by 450:
+- \(11111111100\) ends with 00, so it is divisible by 25.
+- The sum of the digits is 9, which is divisible by 9.
+- The number is divisible by 2 because the last digit is 0.
+
+Since the number meets all the required conditions, it is the smallest positive multiple of 450 with digits only 0 and 1.
+
+$\boxed{11111111100}$"
+245_5,245,"11,\! 111,\! 111,\! 100",True,False,13957,11111111100,False," number is of the form \(11111111100\), which is the smallest number with 9 ones followed by two zeros. We verify that this number is divisible by 450:
+- It ends in 00, so it is divisible by 25.
+- The sum of its digits is \(9 + 0 + 0 = 9\), so it is divisible by 9.
+- It is even, so it is divisible by 2.
+
+Therefore, 11111111100 is divisible by 450 and has only digits 0 and 1.
+
+$\boxed{11111111100}$"
+336_0,336,11 \sqrt{5} + 11,True,False,18737,11(1 + \sqrt{5}),False,"}{2} \).
+
+Now, we calculate the sides of the triangle:
+\[
+AB = AC = \sqrt{11^2 + \left( \frac{11}{2} \right)^2} = \sqrt{121 + \frac{121}{4}} = \sqrt{\frac{605}{4}} = \frac{11 \sqrt{5}}{2}
+\]
+\[
+BC = 2k = 11
+\]
+
+The perimeter of triangle \( ABC \) is:
+\[
+AB + AC + BC = 2 \cdot \frac{11 \sqrt{5}}{2} + 11 = 11 \sqrt{5} + 11 = 11(1 + \sqrt{5})
+\]
+
+Thus, the perimeter is:
+\[
+\boxed{11(1 + \sqrt{5})}
+\]"
+336_2,336,11 \sqrt{5} + 11,True,False,26244,11(1 + \sqrt{5}),False,"qrt{k^2 + 11^2} = \sqrt{\left(\frac{11}{2}\right)^2 + 11^2} = \sqrt{\frac{121}{4} + 121} = \sqrt{\frac{605}{4}} = \frac{11\sqrt{5}}{2}\).
+   - \(BC = 2k = 11\).
+
+6. **Perimeter Calculation:**
+   - The perimeter of triangle \(ABC\) is:
+     \[
+     2 \cdot \frac{11\sqrt{5}}{2} + 11 = 11\sqrt{5} + 11 = 11(1 + \sqrt{5})
+     \]
+
+Thus, the perimeter of triangle \(ABC\) is \(\boxed{11(1 + \sqrt{5})}\)."
+336_3,336,11 \sqrt{5} + 11,True,False,31780,11(1 + \sqrt{5}),False,"t(\frac{\theta}{2}\right) = \frac{7}{60}
+\]
+\[
+\sin \left(\frac{\theta}{2}\right) = \frac{1}{\sqrt{5}}
+\]
+\[
+\cos \left(\frac{\theta}{2}\right) = \frac{2}{\sqrt{5}}
+\]
+\[
+L = \frac{11 \sqrt{5}}{2}
+\]
+\[
+b = \frac{11}{2}
+\]
+\[
+BC = 2b = 11
+\]
+
+The perimeter of \( \triangle ABC \) is:
+\[
+2L + BC = 2 \cdot \frac{11 \sqrt{5}}{2} + 11 = 11 \sqrt{5} + 11 = 11(1 + \sqrt{5})
+\]
+
+$\boxed{11(1 + \sqrt{5})}$"
+336_4,336,11 \sqrt{5} + 11,True,False,29028,11(1 + \sqrt{5}),False,"121}{4}
+\]
+\[
+b = \frac{11}{2}
+\]
+
+Now, we find the sides of triangle \(ABC\):
+\[
+AB = AC = \sqrt{b^2 + 11^2} = \sqrt{\frac{121}{4} + 121} = \sqrt{\frac{605}{4}} = \frac{11 \sqrt{5}}{2}
+\]
+\[
+BC = 2b = 11
+\]
+
+The perimeter of triangle \(ABC\) is:
+\[
+2 \cdot AB + BC = 2 \cdot \frac{11 \sqrt{5}}{2} + 11 = 11 \sqrt{5} + 11 = 11 (1 + \sqrt{5})
+\]
+
+Thus, the perimeter is:
+\[
+\boxed{11(1 + \sqrt{5})}
+\]"
+336_5,336,11 \sqrt{5} + 11,True,False,16929,11(1 + \sqrt{5}),False,"\frac{11}{2}
+\]
+Now, we calculate the side lengths:
+\[
+AB = AC = \sqrt{\left(\frac{11}{2}\right)^2 + 11^2} = \sqrt{\frac{121}{4} + 121} = \sqrt{\frac{605}{4}} = \frac{11 \sqrt{5}}{2}
+\]
+\[
+BC = 2b = 11
+\]
+Thus, the perimeter of \(\triangle ABC\) is:
+\[
+2AB + BC = 2 \cdot \frac{11 \sqrt{5}}{2} + 11 = 11 \sqrt{5} + 11 = 11(1 + \sqrt{5})
+\]
+
+Therefore, the perimeter is:
+\[
+\boxed{11(1 + \sqrt{5})}
+\]"

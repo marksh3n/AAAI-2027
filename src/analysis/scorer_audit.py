@@ -91,8 +91,8 @@ def load(model):
         tr = I.ds_sources().reset_index()
         return pd.DataFrame({"trace_id": tr.trace_id, "problem_id": tr.problem_id, "text": tr.text, "gold": tr.gold,
                              "mv_correct": tr.is_correct.astype(bool), "truncated": tr.truncated, "n_gen": tr.n_gen})
-    probs = {str(r["problem_id"]): r for r in map(json.loads, open(f"{I.DATA}/{model}/problems.jsonl"))} \
-        if os.path.exists(f"{I.DATA}/{model}/problems.jsonl") else {}
+    path = I.MINISTRAL_PROBLEMS if model == "ministral" else I.DS_TRACES
+    probs = {str(r["problem_id"]): r for r in map(json.loads, open(path))}
     rows = []
     for line in open(f"{I.DATA}/{model}/sources.jsonl"):
         r = json.loads(line)

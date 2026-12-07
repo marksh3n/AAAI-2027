@@ -1,0 +1,16 @@
+{
+ "deepseek": {
+  "finished": 2161,
+  "no_boxed": 1,
+  "agree": 0.972697825080981,
+  "mv_correct_rule_wrong": 59,
+  "mv_wrong_rule_correct": 0
+ },
+ "ministral": {
+  "finished": 1473,
+  "no_boxed": 0,
+  "agree": 0.9592668024439919,
+  "mv_correct_rule_wrong": 60,
+  "mv_wrong_rule_correct": 0
+ }
+}
