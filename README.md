@@ -55,6 +55,14 @@ control: `scripts/colab/extract_full.py`, then `scripts/colab/layer_sweep.py`.
 - D by position: `analysis/position.py`
 - Restart policies at equal compute; Figure 3: `analysis/allocation.py`, `t5_envelope.py`
 - Holdout checks: `results/holdout_checks/`
+- Run-to-run consistency (ICC, mixed problems, where wrong attempts sit); consistency table: `analysis/consistency.py`
+  -> `results/consistency/`. Qwen3's per-attempt records come from a second sampling run with the same settings
+  (`E0_MODEL=qwen3-1.7b E0_TAG=-rerun`), since the first run kept only its re-run cohort
+- Second grader (MATH reference normalization) vs math-verify, hand-grading sheets: `analysis/scorer_audit.py`
+  -> `results/scorer_audit/`
+- Fresh-problem confirmation (600 MATH test problems outside MATH-500): problems `replication/fresh_problems.py`,
+  checks fixed before the run `results/fresh/checks.md`, analysis `analysis/fresh.py`, outcome
+  `results/fresh/outcome.md`
 
 ## Notes
 
