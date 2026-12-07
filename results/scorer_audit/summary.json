@@ -6,6 +6,13 @@
   "mv_correct_rule_wrong": 59,
   "mv_wrong_rule_correct": 0
  },
+ "qwen3": {
+  "finished": 2183,
+  "no_boxed": 0,
+  "agree": 0.9638112688960147,
+  "mv_correct_rule_wrong": 79,
+  "mv_wrong_rule_correct": 0
+ },
  "ministral": {
   "finished": 1473,
   "no_boxed": 0,
