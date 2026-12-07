@@ -24,7 +24,8 @@ for p in (ROOT / "src" / "replication", Path("/root/src/replication")):
         break
 import spec  # noqa: E402
 
-NAME = f"e0-{spec.MODEL_KEY.replace('.', '-')}"
+# E0_TAG keeps a second run of a model (e.g. -fresh, the confirmation problems) in its own app and Volume
+NAME = f"e0-{spec.MODEL_KEY.replace('.', '-')}{os.environ.get('E0_TAG', '')}"
 
 app = modal.App(NAME)
 vol = modal.Volume.from_name(NAME, create_if_missing=True)
