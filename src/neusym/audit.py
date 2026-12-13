@@ -6,7 +6,8 @@
 #   on triples, with f calibrated to the r scale by the within-problem slope of r_hat on f in E2:
 #   sensitivity sum (f_clean - f_cons) / sum (r_clean - r_cons): 1 = drops as much as the model's success does
 #   pair_auc    share of sites with f_clean > f_cons (ties 1/2); operand_pair_auc the same for operand
-#   false_alarm sum (f_clean - f_operand) / sum (f_clean - f_cons), beside the truth sum dr_operand / sum dr_cons
+#   false_alarm sum (f_clean - f_operand) / sum (f_clean - f_cons), beside the truth sum dr_operand / sum dr_cons;
+#               undefined when the reader's mean response to the consequential edit is within 2 SE of 0
 #   probe       PCA-64 + ridge on within-problem-centred pooled states -> r_hat, folds grouped by problem, alpha by
 #               inner grouped CV; out-of-fold scores on E2, the model refit on all E2 scores the triples
 import itertools
@@ -37,7 +38,7 @@ def capture(g, f, Y):
         A, B = Y[:, list(s)].mean(1), Y[:, o].mean(1)
         num += wsum(g, f, A) * wsum(g, f, B)
         den += wsum(g, f, f) * wsum(g, A, B)
-    return num / den, np.sign(wsum(g, f, Y.mean(1)))
+    return (num / den if den else np.nan), np.sign(wsum(g, f, Y.mean(1)))
 
 
 def auroc_within(g, f, r):
@@ -74,7 +75,9 @@ def triples(f_clean, f_cons, f_op, r_clean, r_cons, r_op, slope):
     ok = ~np.isnan(f_op)
     if ok.any():
         out["operand_pair_auc"] = float(np.mean((f_clean[ok] > f_op[ok]) + 0.5 * (f_clean[ok] == f_op[ok])))
-        out["false_alarm"] = float((f_clean[ok] - f_op[ok]).sum() / (f_clean[ok] - f_cons[ok]).sum())
+        dc = f_clean[ok] - f_cons[ok]
+        resp = abs(dc.mean()) > 2 * dc.std() / np.sqrt(len(dc))
+        out["false_alarm"] = float((f_clean[ok] - f_op[ok]).sum() / dc.sum()) if resp else None
         out["false_alarm_truth"] = float((r_clean[ok] - r_op[ok]).sum() / (r_clean[ok] - r_cons[ok]).sum())
     return out
 

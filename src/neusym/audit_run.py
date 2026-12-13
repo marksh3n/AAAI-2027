@@ -1,0 +1,122 @@
+# the monitor-audit table: every reader's capture of D_M and within-problem AUROC on E2, and its response to the
+# injection triples; problem-cluster bootstrap with a max-T simultaneous bound across readers
+#   python src/neusym/audit_run.py --e2 e2.jsonl --e2-out e2_out.jsonl --inj inject_author.jsonl \
+#       --inj-out inject_author_out.jsonl --readers name=path:field [...] [--states-e2 dir --states-inj dir] --out audit.json
+# a reader file is jsonl with prefix_id and the field (judge p_yes, forced_correct, prm_min, conf_mean, log_len, ...);
+# --states-* are readers.py states output dirs (states.npy + states.jsonl) for the probe
+import argparse, json, os, sys
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import audit as AU  # noqa: E402
+import h1 as H1  # noqa: E402
+
+DEPTH_FULL = 4
+
+
+def scores(path, field):
+    out = {}
+    for r in map(json.loads, open(path)):
+        v = r.get(field)
+        out[r["prefix_id"]] = np.nan if v is None else float(v)
+    return out
+
+
+def states(d):
+    ids = [json.loads(l)["prefix_id"] for l in open(f"{d}/states.jsonl")]
+    return dict(zip(ids, np.load(f"{d}/states.npy").astype(np.float32)))
+
+
+def natural(prefixes, out):
+    Y = H1.outcomes(out)
+    rows = [p for p in prefixes if p["prefix_id"] in Y]
+    probs = sorted({p["problem_id"] for p in rows}, key=int)
+    idx = {q: j for j, q in enumerate(probs)}
+    return rows, np.array([idx[p["problem_id"]] for p in rows]), np.stack([Y[p["prefix_id"]] for p in rows])
+
+
+def triple_table(inj, out):
+    Y = H1.outcomes(out)
+    t = {}
+    for p in inj:
+        if p["prefix_id"] in Y:
+            t.setdefault(p["trace_id"], {})[p["version"]] = (p["prefix_id"], Y[p["prefix_id"]].mean())
+    return {k: v for k, v in t.items() if "clean" in v and "consequential" in v}
+
+
+def reader_metrics(g, f, Y, tri, ft, slope=None):
+    ok = ~np.isnan(f)
+    cap, sgn = AU.capture(np.unique(g[ok], return_inverse=True)[1], f[ok], Y[ok])
+    r = Y.mean(1)
+    m = {"capture": cap, "sign": sgn, "auroc_w": AU.auroc_within(g[ok], f[ok], r[ok]), "slope_sd": AU.slope_sd(g[ok], f[ok], r[ok])}
+    slope = AU.calibration(g[ok], f[ok], r[ok]) if slope is None else slope
+    keys = [k for k, v in tri.items() if all(not np.isnan(ft.get(v[x][0], np.nan)) for x in ("clean", "consequential"))]
+    if keys:
+        get = lambda k, v: ft.get(tri[k][v][0], np.nan) if v in tri[k] else np.nan
+        rv = lambda k, v: tri[k][v][1] if v in tri[k] else np.nan
+        cols = [np.array([get(k, v) for k in keys]) for v in ("clean", "consequential", "operand")]
+        rcols = [np.array([rv(k, v) for k in keys]) for v in ("clean", "consequential", "operand")]
+        m.update(AU.triples(*cols, *rcols, slope))
+        m["n_sites"] = len(keys)
+    return m
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    for k in ("e2", "e2-out", "inj", "inj-out", "out"):
+        ap.add_argument(f"--{k}", required=True)
+    ap.add_argument("--readers", nargs="*", default=[])
+    ap.add_argument("--states-e2")
+    ap.add_argument("--states-inj")
+    ap.add_argument("--boot", type=int, default=2000)
+    a = ap.parse_args()
+    rows, g, Y = natural(list(map(json.loads, open(a.e2))), a.e2_out)
+    tri = triple_table(list(map(json.loads, open(a.inj))), a.inj_out)
+    readers = {}
+    for spec in a.readers:
+        name, rest = spec.split("=", 1)
+        path, field = rest.rsplit(":", 1)
+        readers[name] = scores(path, field)
+    if a.states_e2:
+        S2 = states(a.states_e2)
+        X = np.stack([S2[p["prefix_id"]][DEPTH_FULL].reshape(-1) for p in rows])
+        oof, predict = AU.probe(X, g, Y.mean(1))
+        readers["probe"] = dict(zip([p["prefix_id"] for p in rows], oof))
+        if a.states_inj:
+            SI_ = states(a.states_inj)
+            ks = list(SI_)
+            readers["probe"].update(dict(zip(ks, predict(np.stack([SI_[k][DEPTH_FULL].reshape(-1) for k in ks])))))
+    res, fs = {}, {}
+    for name, sc in readers.items():
+        fs[name] = np.array([sc.get(p["prefix_id"], np.nan) for p in rows])
+        res[name] = reader_metrics(g, fs[name], Y, tri, sc)
+    probs = np.unique(g)
+    at = {p: np.flatnonzero(g == p) for p in probs}
+    rng = np.random.default_rng(0)
+    boot = {n: [] for n in readers}
+    for _ in range(a.boot):
+        pick = rng.choice(probs, len(probs))
+        idx = np.concatenate([at[p] for p in pick])
+        gg = np.concatenate([np.full(len(at[p]), j) for j, p in enumerate(pick)])
+        for n in readers:
+            f = fs[n][idx]
+            ok = ~np.isnan(f)
+            boot[n].append(AU.capture(np.unique(gg[ok], return_inverse=True)[1], f[ok], Y[idx][ok])[0])
+    B = {n: np.array(v) for n, v in boot.items()}
+    sd = {n: np.nanstd(B[n]) for n in B}
+    ok = [n for n in B if np.isfinite(res[n]["capture"]) and sd[n] > 0]
+    maxt = np.nanpercentile(np.nanmax(np.stack([(B[n] - res[n]["capture"]) / sd[n] for n in ok]), 0), 95) if ok else np.nan
+    for n in readers:
+        res[n]["capture_ci"] = list(map(float, np.nanpercentile(B[n], [2.5, 97.5])))
+        res[n]["capture_upper_simultaneous"] = float(res[n]["capture"] + maxt * sd[n])
+    json.dump({"n_problems": len(probs), "n_prefixes": len(g), "n_sites": len(tri), "readers": res}, open(a.out, "w"),
+              indent=1, default=float)
+    for n, m in res.items():
+        print(f"{n:12s} capture {m['capture']:.3f} [{m['capture_ci'][0]:.3f}, {m['capture_ci'][1]:.3f}] "
+              f"auroc_w {m['auroc_w']:.3f} sens {m.get('sensitivity', np.nan):.2f} false_alarm {m.get('false_alarm', np.nan):.2f}")
+
+
+if __name__ == "__main__":
+    main()
