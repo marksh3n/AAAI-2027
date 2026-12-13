@@ -1,7 +1,8 @@
 # Pre-registration: what a verified error costs, and for whom
 
 **Status: DRAFT, not yet frozen.** Freeze = the commit that removes this line; its hash goes in the submission.
-Open before the freeze: threshold sign-off and hosting (§9). Everything else is fixed.
+Open before the freeze (team sign-off): the operand control (§3), stratum 200 (§1), the Holm family (§7),
+thresholds and hosting (§9). Everything else is fixed.
 
 **Seen before this file.** (i) Outcomes of the fresh-600 *selection sources* (6 DeepSeek traces per problem,
 `data/fresh/sources.jsonl`, sha256 `8d3aeba2…`), used only to choose problems and cuts. (ii) Counts of eligible
@@ -63,7 +64,7 @@ the edited character is the intended digit, and the text length is unchanged.
 
 **Estimand δ_M − δ_P.** For each model k: y_skv ~ Binomial(K, Φ(μ_k + u_sk − δ_k·1[v = consequential])),
 u_sk ~ N(0, σ²_k), a random intercept per site; marginal ML by Gauss–Hermite (30 nodes). Problem-cluster
-bootstrap, 2,000 refits, 95% interval (BCa if |â| < 0.1, else percentile); logit link as sensitivity.
+bootstrap, 2,000 refits, 95% percentile interval; logit link as sensitivity.
 **Validation (G-C, Wed Dec 16 18:00, simulated data with the observed design):** mean δ̂_M − δ̂_P within ±0.05
 of 0 under equal δ with intercept gaps 0–1.0, and within 0.05 of 0.20 under a true gap of 0.20; else H2 is
 reported on φ only, labelled descriptive. Run on Dec 13 with `src/neusym/harm.py` (300 reps per case, 290 sites,
