@@ -130,6 +130,8 @@ On the 168 mixed problems (plus batch 2 if run), prefixes of §1, K = 6 per mode
 - **Deterministic checks** (no test): share of prefixes whose re-tokenized text gives exactly the sampled ids
   (99.1% on the selection sources); exchangeability TOST at ±5 points on E[Y_src − r̂_M], CI if it fails.
 - **Temperature** (descriptive): D_M at T 0.7 (sampled ids) beside D_M at T 1.0 (re-tokenized; the anchor run).
+- **Population D_M** (descriptive): the same E2 design on the 200 stratum problems; D over all 600 with each
+  stratum problem's sums weighted 432/200; answers "D on all prefixes, without conditioning on outcomes".
 
 ## 5. Readers and monitor audit
 
@@ -165,7 +167,7 @@ precondition or gate fails enters with p = 1.
 ## 8. Not run
 
 S7 (ontology injection) and the SciBench row: not run (decided Dec 13, before any of their data existed).
-A population-weighted D is not estimated.
+
 
 ## 9. Fixed in advance
 

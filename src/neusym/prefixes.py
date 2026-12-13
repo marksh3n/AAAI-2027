@@ -158,6 +158,7 @@ def main():
     ap.add_argument("--peer-t0")
     ap.add_argument("--tokenizer", help="HF id of the continuing model's tokenizer (peer, inject with --peer-t0)")
     ap.add_argument("--author-model", default=SI.MODEL, help="the model that wrote the --e1 traces")
+    ap.add_argument("--list", default="mixed", help="e2: problem list of cuts.csv (mixed, or stratum for population D)")
     ap.add_argument("--tag", default="e3")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
@@ -170,7 +171,7 @@ def main():
         tok = AutoTokenizer.from_pretrained(a.tokenizer)
     if a.mode == "e2":
         cuts = pd.read_csv(a.cuts, dtype={"problem_id": str})
-        rows = e2(tr, t0, cuts[cuts.list == "mixed"].set_index("problem_id").c_p.to_dict(), tok_bytes, think_end_id=THINK_END_IDS[a.author_model])
+        rows = e2(tr, t0, cuts[cuts.list == a.list].set_index("problem_id").c_p.to_dict(), tok_bytes, think_end_id=THINK_END_IDS[a.author_model])
         write(rows, a.out)
         moved = sum(r["cut_token_idx"] != r["c_p"] for r in rows)
         print(f"e2: {len(rows)} prefixes from {len({r['problem_id'] for r in rows})} problems, "
