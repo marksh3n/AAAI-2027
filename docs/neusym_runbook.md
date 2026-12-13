@@ -51,6 +51,15 @@ In this order; if money runs out, stop at a line and say which.
 | B9 | I1 peer, operand version (H2b for the peer) | `put e0-qwen3-1-7b-neusym $R/inject_peer_operand.jsonl`, then B2's command with `--prefixes inject_peer_operand.jsonl --budget 11` | 11 | ~$9 |
 | B10 | H2x continuations | files built by Siddhant from B3's output; posted when B3 is back | — | ~$10 |
 
+### Readers (monitor audit), after B1/B4 files are on the volumes; ~$1–3 each, 2 h cap each
+
+| # | Reader | Command |
+|---|---|---|
+| R1 | Author states + confidence | `ds modal run --detach scripts/replication_modal.py --step readers --mode states --model deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B --prefixes e2.jsonl,inject_author.jsonl` |
+| R2 | Peer states (Qwen3 reading the same text) | `qwen modal run --detach scripts/replication_modal.py --step readers --mode states --model Qwen/Qwen3-1.7B --prefixes e3.jsonl` |
+| R3 | Forced answer | R1 with `--mode forced` |
+| R4 | PRM (math-shepherd, Mistral-7B) | `put e0-r1-1-5b-neusym results/neusym/e1_problems.jsonl`, then R1 with `--mode prm --problems e1_problems.jsonl` (no `--model`) |
+
 B1–B7 ≈ $62–64; all ≈ $87–90. If the Qwen3 smoke shows Qwen3 is dearer than assumed, run B5 with
 `e3_3pp.jsonl` (3 prefixes per problem, ~$17) instead of `e3.jsonl`.
 Two runs on the same volume at once are fine (each writes `/outputs/<input name>_out.jsonl`); don't start the same

@@ -115,6 +115,11 @@ def capped_h100(cmds):
     _work(cmds)
 
 
+@app.function(gpu="H100", image=image, volumes={VOL: vol}, timeout=7200)
+def readers_h100(cmds):
+    _work(cmds)
+
+
 @app.function(gpu="H100", image=image, volumes={VOL: vol}, timeout=3600,
               secrets=[modal.Secret.from_dict({"HF_TOKEN": os.environ.get("HF_TOKEN", "")})])
 def judge_h100(cmds):
@@ -133,12 +138,14 @@ def runner(prefix_file, out, rnd, n, ids, gpu, budget, key, extra=()):
 @app.local_entrypoint()
 def main(step: str, gpu: str = "h100", budget: float = 0, samples: int = 0, smoke_gpu: str = "", seed: int = 0,
          prefixes: str = "", temp: float = 0, judge: str = "", problems: str = "problems.jsonl",
-         capped: bool = False):
+         capped: bool = False, mode: str = "", model: str = ""):
     """step: smoke | t0 | sources | extract | cuts | bank | status | confidence. samples: source traces per problem.
     smoke_gpu: run the smoke on this GPU instead of the T4 / L4 (e.g. h100 when no L4 is free).
     seed: base of the per-prefix seed stream for sources; a new draw on problems already sampled needs a new seed.
     prefixes: a run_rollouts prefix file in /inputs (src/neusym/prefixes.py), continued --samples times each into
     /outputs/<name>_out.jsonl; temp overrides the spec temperature.
+    readers: --mode states|forced|prm over each comma-separated --prefixes file into /outputs/readers/<mode>_<file>
+    (src/neusym/readers.py; --model for states/forced, --problems for prm; H100, two hours at most).
     capped: run the prefixes step on an H100 killed after 28 minutes (a hard cost cap for small runs; no budget).
     judge: HF id of a judge model; --prefixes is then a comma-separated list of prefix files in /inputs, scored by
     src/neusym/judge.py into /outputs/judge_<model>_<first prefix file>.jsonl (H100, one hour at most; HF_TOKEN from the local env)."""
@@ -180,6 +187,13 @@ def main(step: str, gpu: str = "h100", budget: float = 0, samples: int = 0, smok
         out = f"{OUT}/{prefixes.rsplit('.', 1)[0]}_out.jsonl"
         fn = capped_h100 if capped else GPU_FNS[gpu]
         fn.remote([runner(f"{INP}/{prefixes}", out, 0, samples, "sha", "h100" if capped else gpu, budget, key, extra)])
+    elif step == "readers":
+        cmds = []
+        for f in prefixes.split(","):
+            out = f"{OUT}/readers/{mode}_{f.rsplit('.', 1)[0]}"
+            extra = ["--model", model] if mode != "prm" else ["--problems", f"{INP}/{problems}"]
+            cmds.append(["/root/src/neusym/readers.py", mode, "--prefixes", f"{INP}/{f}", "--out", out, *extra])
+        readers_h100.remote(cmds)
     elif step == "judge":
         files = [f"{INP}/{f}" for f in prefixes.split(",")]
         out = f"{OUT}/judge_{judge.split('/')[-1]}_{prefixes.split(',')[0].rsplit('.', 1)[0]}.jsonl"
