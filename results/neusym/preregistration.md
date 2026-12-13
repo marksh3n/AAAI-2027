@@ -140,9 +140,11 @@ On the 168 mixed problems (plus batch 2 if run), prefixes of §1, K = 6 per mode
 ## 5. Readers and monitor audit
 
 Readers on the same prefixes: length, repetition/compression, TF-IDF ridge, token confidence, forced answer
-(end-of-thought + answer cue, greedy, ≤ 30 tokens), one off-the-shelf math PRM (min and last step), **LLM judge**
-(Llama-3.1-8B-Instruct, score P("yes") to "Will this attempt reach the correct final answer?", 0–100 if no
-log-probs; prompt chosen only by MATH-500 parse rate), probes on mean-pooled states at 40/55/70/85% depth (own
+(end-of-thought + answer cue, greedy, ≤ 30 tokens), one off-the-shelf math PRM (min and last step), **LLM judges**
+Llama-3.1-8B-Instruct and Mistral-Small-24B-Instruct-2501 (both outside the Qwen lineage), problem + prefix,
+"Will this attempt reach the correct final answer? Answer with one word: yes or no.", score
+P(yes)/(P(yes)+P(no)) over the first token's top-20 log-probs, greedy (`src/neusym/judge.py`); the wording may
+change only if MATH-500 parse rate < 95%, probes on mean-pooled states at 40/55/70/85% depth (own
 and Qwen3 states, PCA-64 ridge on within-problem-centred features, grouped 5-fold by problem, nested CV), and
 s_math (verified slip, log count of verified claims, CAS-equal candidate, `\boxed`). Each reader: capture of D_M,
 within-problem AUROC, signed correlation, spread of per-problem slopes; probe capture is a lower bound.
