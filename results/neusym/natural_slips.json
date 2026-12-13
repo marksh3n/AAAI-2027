@@ -1,0 +1,19 @@
+{
+ "counts": {
+  "traces_correct": 3111,
+  "ok_correct": 26336,
+  "slip_correct": 123,
+  "traces_with_slip_correct": 81,
+  "traces_wrong": 445,
+  "ok_wrong": 10301,
+  "slip_wrong": 101,
+  "traces_with_slip_wrong": 49
+ },
+ "slip_types": {
+  "single_digit": 63,
+  "close": 57,
+  "other": 96,
+  "sign": 3,
+  "off_by_one": 5
+ }
+}
