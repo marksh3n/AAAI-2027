@@ -1,0 +1,20 @@
+{
+ "gate": "G-I: >= 300 sites from >= 150 problems",
+ "sites": 310,
+ "problems": 183,
+ "operand_controls": 309,
+ "pass": true,
+ "sites_by_list": {
+  "mixed": 170,
+  "stratum": 140
+ },
+ "problems_by_list": {
+  "mixed": 98,
+  "stratum": 85
+ },
+ "traces_with_a_site": 441,
+ "traces_eligible": 1805,
+ "e1_problems": 368,
+ "e1_sources_sha256": "a5b4617683287b75ba5a2277d6fb4ff59515dc40c85e387aa347e3cc48cd6348",
+ "e1_cost_usd": 2.96
+}

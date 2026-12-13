@@ -1,0 +1,940 @@
+{"site": "10033_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10033_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10033_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10033_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10033_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10033_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10065_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10065_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10065_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10094_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10094_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10094_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10094_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10094_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10094_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10107_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10107_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10107_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10107_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10107_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10107_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10108_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10108_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10108_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10115_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10115_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10115_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10115_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10115_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10115_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10138_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10138_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10138_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10138_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10138_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10138_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10138_3", "version": "unused", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10162_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10162_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10162_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10162_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10162_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10162_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10183_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10183_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10183_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10183_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10183_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10183_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10186_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10186_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10186_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10234_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10234_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10234_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10234_2", "version": "unused", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10234_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10234_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10234_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10262_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10262_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10262_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10262_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10262_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10262_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10273_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10273_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10273_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10301_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10301_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10301_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10301_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10301_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10301_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10340_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10340_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10340_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10340_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10340_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10340_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10358_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10358_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10358_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10378_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10378_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10378_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10386_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10386_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10386_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10386_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10386_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10386_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10414_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10414_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10414_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10414_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10414_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10414_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10432_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10432_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10432_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10438_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10438_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10438_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10453_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10453_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10453_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10453_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10453_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10453_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10469_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10469_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10469_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10469_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10469_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10469_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10559_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10559_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10559_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10559_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10559_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10559_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10597_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10597_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10597_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10597_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10597_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10597_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10605_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10605_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10605_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10605_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10605_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10605_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10610_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10610_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10610_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10613_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10613_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10613_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10613_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10613_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10613_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10633_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10633_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10633_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10633_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10633_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10633_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10633_4", "version": "unused", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10646_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10646_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10646_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10646_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10646_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10646_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10656_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10656_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10656_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10656_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10656_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10656_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10659_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10659_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10659_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10659_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10659_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10659_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10665_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10665_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10665_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10665_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10665_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10665_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10668_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10668_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10668_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10675_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10675_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10675_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10675_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10675_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10675_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10713_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10713_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10713_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10713_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10713_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10713_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10742_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10742_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10742_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10742_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10742_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10742_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10756_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10756_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10756_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10756_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10756_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10756_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10766_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10766_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10766_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10766_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10766_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10766_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10806_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10806_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10806_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10806_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10806_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10806_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10867_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10867_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10867_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10867_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10867_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10867_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10876_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10876_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10876_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10876_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10876_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10876_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10878_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10878_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10878_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10878_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10878_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10878_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10880_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10880_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10880_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10880_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10880_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10880_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10885_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10885_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10885_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10885_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10885_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10885_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10887_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10887_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10887_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10887_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10887_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10887_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10891_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10891_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10891_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10891_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10891_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10891_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10918_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10918_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10918_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10918_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10918_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10918_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10922_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10922_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10922_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10922_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10922_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10922_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10923_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10923_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10923_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10930_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10930_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10930_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10930_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10930_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10930_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10936_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10936_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10936_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10936_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10936_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10936_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10937_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10937_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10937_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10938_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10938_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10938_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10938_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10938_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10938_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10947_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10947_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10947_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10947_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10947_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10947_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10960_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10960_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10960_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10960_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10960_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10960_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10974_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10974_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10974_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10974_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10974_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10974_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10986_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10986_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10986_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10986_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10986_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10986_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10993_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10993_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10993_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10997_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "10997_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "10997_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11002_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11002_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11002_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11002_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11002_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11002_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11003_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11003_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11003_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11005_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11005_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11005_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11005_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11005_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11005_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11006_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11006_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11006_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11006_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11006_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11006_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11023_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11023_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11023_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11023_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11023_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11023_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11025_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11025_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11025_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11041_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11041_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11041_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11041_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11041_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11041_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11048_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11048_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11048_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11048_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11048_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11048_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11048_4", "version": "unused", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11053_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11053_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11053_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11053_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11053_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11053_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11067_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11067_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11067_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11067_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11067_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11067_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11103_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11103_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11103_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11103_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11103_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11103_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11123_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11123_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11123_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11123_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11123_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11123_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11139_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11139_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11139_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11139_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11139_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11139_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11151_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11151_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11151_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11151_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11151_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11151_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11162_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11162_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11162_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11162_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11162_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11162_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11182_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11182_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11182_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11182_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11182_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11182_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11184_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11184_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11184_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11184_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11184_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11184_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11210_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11210_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11210_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11212_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11212_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11212_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11212_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11212_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11212_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11266_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11266_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11266_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11266_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11266_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11266_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11267_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11267_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11267_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11267_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11267_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11267_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11273_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11273_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11273_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11273_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11273_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11273_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11274_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11274_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11274_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11284_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11284_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11284_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11300_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11300_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11300_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11300_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11300_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11300_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11312_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11312_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11312_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11312_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11312_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11312_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11366_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11366_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11366_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11400_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11400_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11400_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11437_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11437_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11437_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11437_3", "version": "unused", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11437_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11437_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11437_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11441_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11441_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11441_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11473_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11473_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11473_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11473_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11473_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11473_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11491_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11491_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11491_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11491_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11491_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11491_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11499_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11499_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11499_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11499_4", "version": "unused", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11499_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11499_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11499_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11514_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11514_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11514_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11514_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11514_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11514_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11529_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11529_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11529_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11537_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11537_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11537_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11537_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11537_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11537_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11554_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11554_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11554_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11554_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11554_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11554_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11555_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11555_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11555_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11555_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11555_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11582_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11582_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11582_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11612_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11612_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11612_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11612_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11612_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11612_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11666_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11666_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11666_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11666_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11666_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11666_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11669_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11669_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11669_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11669_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11669_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11669_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11670_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11670_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11670_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11670_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11670_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11670_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11759_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11759_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11759_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11759_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11759_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11759_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11764_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11764_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11764_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11764_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11764_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11764_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11770_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11770_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11770_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11796_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11796_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11796_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11800_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11800_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11800_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11806_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11806_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11806_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11852_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11852_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11852_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11852_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11852_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11852_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11882_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11882_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11882_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11882_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11882_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11882_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11889_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11889_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11889_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11889_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11889_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11889_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11898_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11898_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11898_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11898_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11898_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11898_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11901_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11901_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11901_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11925_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11925_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11925_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11925_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11925_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11925_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11986_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11986_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11986_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11986_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11986_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11986_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11996_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "11996_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "11996_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12056_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12056_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12056_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12056_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12056_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12056_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12058_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12058_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12058_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12070_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12070_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12070_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12070_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12070_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12070_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12073_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12073_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12073_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12085_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12085_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12085_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12085_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12085_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12085_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12102_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12102_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12102_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12102_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12102_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12102_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12104_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12104_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12104_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12104_3", "version": "unused", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12104_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12104_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12104_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12107_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12107_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12107_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12107_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12107_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12107_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12118_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12118_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12118_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12124_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12124_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12124_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12124_2", "version": "unused", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12124_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12124_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12124_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12128_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12128_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12128_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12128_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12128_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12128_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12132_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12132_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12132_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12132_4", "version": "unused", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12132_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12132_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12132_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12141_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12141_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12141_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12141_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12141_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12141_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12162_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12162_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12162_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12173_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12173_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12173_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12186_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12186_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12186_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12190_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12190_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12190_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12190_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12190_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12190_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12199_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12199_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12199_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12199_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12199_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12199_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12201_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12201_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12201_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12201_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12201_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12201_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12230_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12230_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12230_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12232_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12232_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12232_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12232_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12232_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12232_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12254_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12254_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12254_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12259_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12259_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12259_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12259_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12259_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12259_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12259_3", "version": "unused", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12262_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12262_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12262_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12274_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12274_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12274_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12298_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12298_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12298_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12304_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12304_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12304_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12304_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12304_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12304_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12352_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12352_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12352_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12390_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12390_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12390_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12390_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12390_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12390_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12428_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12428_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12428_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12428_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12428_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12428_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12430_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12430_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12430_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12430_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12430_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12430_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12454_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12454_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12454_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12527_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12527_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12527_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12531_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12531_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12531_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12554_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12554_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12554_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12564_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12564_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12564_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12591_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12591_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12591_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12591_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12591_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12591_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12591_0", "version": "unused", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12609_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12609_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12609_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12609_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12609_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12609_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12660_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12660_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12660_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12660_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12660_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12660_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12664_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12664_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12664_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12664_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12664_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12664_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12667_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12667_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12667_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12667_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12667_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12667_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12680_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12680_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12680_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12680_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12680_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12680_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12700_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12700_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12700_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12728_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12728_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12728_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12729_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12729_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12729_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12729_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12729_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12729_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12745_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12745_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12745_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12746_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12746_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12746_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12746_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12746_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12746_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12749_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12749_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12749_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12749_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12749_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12749_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12764_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12764_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12764_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12785_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12785_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12785_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12792_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12792_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12792_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12792_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12792_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12792_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12793_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12793_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12793_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12806_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12806_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12806_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12806_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12806_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12806_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12875_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12875_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12875_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12875_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12875_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12875_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12928_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12928_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12928_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12928_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12928_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12928_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12935_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "12935_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "12935_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "13006_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "13006_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "13006_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "13006_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "13006_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "13006_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "13009_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "13009_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "13009_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "13009_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "13009_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "13009_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "13023_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "13023_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "13023_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "13023_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "13023_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "13023_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "13031_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "13031_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "13031_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "13031_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "13031_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "13031_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "13074_2", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "13074_2", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "13074_2", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "13074_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "13074_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "13074_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "13076_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "13076_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "13076_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "13076_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "13076_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "13076_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "13109_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "13109_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "13109_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "13109_1", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "13109_1", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "13109_1", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "13117_0", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "13117_0", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "13117_0", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "13117_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "13117_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "13117_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "13164_3", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "13164_3", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "13164_3", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "13247_4", "version": "clean", "n_ids_changed": 0, "n_chars_changed": 0, "same_length": true, "peer_echo_ok": true, "peer_ids_changed": 0}
+{"site": "13247_4", "version": "consequential", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}
+{"site": "13247_4", "version": "operand", "n_ids_changed": 1, "n_chars_changed": 1, "same_length": true, "edited_char_ok": true, "peer_echo_ok": true, "peer_ids_changed": 1}

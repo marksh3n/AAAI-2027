@@ -1,0 +1,35 @@
+{
+ "excluded": {
+  "truncated or no </think>": 35
+ },
+ "skipped": {
+  "not a plain integer of enough digits": 6880,
+  "written before the claim": 5988,
+  "line ends at or after c_p": 846,
+  "value reused on its own line": 520,
+  "first reuse beyond the horizon": 283,
+  "value also on the left side": 279,
+  "edit token missing or outside [min_tok, max_tok]": 157,
+  "no unused edited value": 33,
+  "written differently from its value": 9
+ },
+ "traces_with_a_site": 441,
+ "sites": 310,
+ "with_operand_control": 309,
+ "with_unused_partner": 11,
+ "problems": 183,
+ "args": {
+  "sources": "data/neusym/e1_sources.jsonl",
+  "cuts": "results/neusym/cuts.csv",
+  "lists": "mixed,stratum",
+  "out": "results/neusym/runs/sites",
+  "model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "seed": 0,
+  "min_digits": 2,
+  "min_tok": 128,
+  "max_tok": 16384,
+  "max_gap": 2048,
+  "horizon": 256,
+  "per_problem": 2
+ }
+}
