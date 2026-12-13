@@ -1,0 +1,14 @@
+{
+  "config_hash": "ca2829ed8af50660cff7f5ae55d2407ee04ba0a56fbe7600a094e4e263371b7a",
+  "config": {
+    "model": "Qwen/Qwen3-1.7B",
+    "temp": 0.7,
+    "top_p": 0.95,
+    "max_tokens_cap": 0,
+    "row_format": 3,
+    "save_token_ids": "sha",
+    "dtype": "bfloat16",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "vllm": "0.10.2"
+  }
+}

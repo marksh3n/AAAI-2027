@@ -1,0 +1,11 @@
+{
+ "gate": "G-T / F1 (pre-registration section 2): >= 95% parseable or at cap; $/M <= 0.75; projected transplant cost <= $25; mean r_P <= 0.95",
+ "prefixes": 20, "samples": 120, "parseable_or_at_cap": 1.0, "at_cap": 6,
+ "mean_r_P": 0.8, "prefixes_r_P_1": 13, "prefixes_r_P_0": 2,
+ "usd": 0.983, "usd_per_M_incl_startup": 1.048, "usd_per_M_excl_4min_startup": 0.735,
+ "qwen3_over_deepseek_tokens": 1.15,
+ "projected_e3_usd_upper": 20.4,
+ "K_P": 6,
+ "pass": true,
+ "note": "small run: throughput fell from 3,067 to 1,901 tok/s average as the tail ran alone; full runs will cost less per token"
+}

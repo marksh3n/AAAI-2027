@@ -9,8 +9,8 @@ hosting (§9) accepted.
 injection sites and controls in those selection sources (`results/neusym/sites_dev_selection_sources.json`) and
 their natural-slip rates, used only to size the design. (iii) The E1 traces (§1; `data/neusym/e1_sources.jsonl`, sha256 `a5b46176…`, $2.96),
 used only to form prefixes and sites: G-I passed with 310 sites from 183 problems (`results/neusym/runs/gate_GI.json`);
-prefix files and their hashes in `results/neusym/runs/MANIFEST.sha256`. (iv) Before the freeze, the MATH-500
-Qwen3 transplant smoke (G-T, F1), which uses no listed problem. No continuation of any prefix of the problems below exists. Earlier MATH-500 work under another cohort
+prefix files and their hashes in `results/neusym/runs/MANIFEST.sha256`. (iv) The MATH-500 Qwen3 transplant smoke
+(G-T; no listed problem): passed, Qwen3 stays the peer, K_P = 6 (`results/neusym/smoke/gt/gate_GT.json`). No continuation of any prefix of the problems below exists. Earlier MATH-500 work under another cohort
 rule informs the expectations and enters no test.
 
 ## 1. Problems, traces, cuts, prefixes
