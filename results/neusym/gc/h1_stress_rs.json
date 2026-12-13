@@ -1,0 +1,58 @@
+{
+ "reps": 60,
+ "n_prefixes": 588,
+ "n_problems": 160,
+ "cases": [
+  {
+   "name": "baseline",
+   "lam": 1.0,
+   "truth_lambda2": 1.0,
+   "mean": 0.9908,
+   "sd": 0.0173,
+   "bias": -0.0092,
+   "pass": true,
+   "wald_coverage": null,
+   "wald_width_lambda": null
+  },
+  {
+   "name": "partial 0.8",
+   "lam": 0.8,
+   "truth_lambda2": 0.6400000000000001,
+   "mean": 0.672,
+   "sd": 0.0727,
+   "bias": 0.032,
+   "pass": true,
+   "wald_coverage": null,
+   "wald_width_lambda": null
+  },
+  {
+   "name": "slopes independent sd .4",
+   "lam": 1.0,
+   "slope_sd": 0.4,
+   "truth_lambda2": 1.0,
+   "mean": 0.9714,
+   "sd": 0.0385,
+   "bias": -0.0286,
+   "pass": true,
+   "wald_coverage": null,
+   "wald_width_lambda": null
+  },
+  {
+   "name": "everything",
+   "lam": 0.8,
+   "gap": 1.2,
+   "kappa": 0.6,
+   "link": "logit",
+   "z": "t3",
+   "slope_sd": 0.4,
+   "bP": 0.55,
+   "truth_lambda2": 0.6400000000000001,
+   "mean": 0.6262,
+   "sd": 0.2053,
+   "bias": -0.0138,
+   "pass": true,
+   "wald_coverage": null,
+   "wald_width_lambda": null
+  }
+ ]
+}
