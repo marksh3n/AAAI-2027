@@ -19,7 +19,7 @@ from sklearn.model_selection import GroupKFold
 
 K = 6
 SPLITS = [s for s in itertools.combinations(range(K), K // 2) if 0 in s]
-ALPHAS = (1.0, 10.0, 100.0, 1000.0)
+ALPHAS = (1.0, 10.0, 100.0, 1e3, 1e4, 1e5)
 
 
 def centred(g, x):
@@ -82,23 +82,40 @@ def triples(f_clean, f_cons, f_op, r_clean, r_cons, r_op, slope):
     return out
 
 
-def probe(X, g, r, folds=5, seed=0):
+class Proj:
+    # PCA to d components, or the standardized full state when d is None
+    def __init__(self, d, seed=0):
+        self.d, self.seed = d, seed
+
+    def fit(self, X):
+        if self.d is None:
+            self.mu, self.sd = X.mean(0), X.std(0) + 1e-6
+        else:
+            self.p = PCA(min(self.d, len(X) - 1), random_state=self.seed).fit(X)
+        return self
+
+    def transform(self, X):
+        return (X - self.mu) / self.sd if self.d is None else self.p.transform(X)
+
+
+def probe(X, g, r, folds=5, seed=0, dims=(64, None)):
     # X: (n, d) pooled states of E2 prefixes; returns out-of-fold scores and a fit on all rows
     Xc = X - np.stack([X[g == p].mean(0) for p in range(g.max() + 1)])[g]
     rc = centred(g, r)
 
     def make(Xtr, ytr, gtr):
         best, best_err = None, np.inf
-        for a in ALPHAS:
-            err = 0.0
-            for tr, te in GroupKFold(min(folds, len(np.unique(gtr)))).split(Xtr, ytr, gtr):
-                pca = PCA(min(64, len(tr) - 1), random_state=seed).fit(Xtr[tr])
-                m = Ridge(alpha=a).fit(pca.transform(Xtr[tr]), ytr[tr])
-                err += ((m.predict(pca.transform(Xtr[te])) - ytr[te]) ** 2).sum()
-            if err < best_err:
-                best, best_err = a, err
-        pca = PCA(min(64, len(Xtr) - 1), random_state=seed).fit(Xtr)
-        return pca, Ridge(alpha=best).fit(pca.transform(Xtr), ytr)
+        for d in dims:
+            for a in ALPHAS:
+                err = 0.0
+                for tr, te in GroupKFold(min(folds, len(np.unique(gtr)))).split(Xtr, ytr, gtr):
+                    pca = Proj(d, seed).fit(Xtr[tr])
+                    m = Ridge(alpha=a).fit(pca.transform(Xtr[tr]), ytr[tr])
+                    err += ((m.predict(pca.transform(Xtr[te])) - ytr[te]) ** 2).sum()
+                if err < best_err:
+                    best, best_err = (d, a), err
+        pca = Proj(best[0], seed).fit(Xtr)
+        return pca, Ridge(alpha=best[1]).fit(pca.transform(Xtr), ytr)
 
     oof = np.zeros(len(r))
     for tr, te in GroupKFold(folds).split(Xc, rc, g):
@@ -106,3 +123,52 @@ def probe(X, g, r, folds=5, seed=0):
         oof[te] = m.predict(pca.transform(Xc[te]))
     pca, m = make(Xc, rc, g)
     return oof, (lambda Z: m.predict(pca.transform(Z)))
+
+
+def probe_curve(Xt, pt, yt, Xe, pe, Y, fracs=(0.125, 0.25, 0.5, 1.0), dims=(64, 256, None), folds=5, seed=0):
+    # learning curve of a probe trained on many source prefixes (label: the trace's outcome, within-problem centred)
+    # and scored on E2 prefixes of held-out problems: capture of D against the E2 re-runs.
+    # Xt, pt, yt: training states, problem ids, outcomes; Xe, pe, Y: E2 states, problem ids, (n, K) re-run outcomes.
+    # training rows of a held-out fold's problems are dropped; PCA size and ridge alpha by inner grouped CV.
+    rng = np.random.default_rng(seed)
+    ue, ge = np.unique(pe, return_inverse=True)
+    keep = np.array([np.sum(pt == p) >= 2 for p in pt])
+    Xt, pt, yt = Xt[keep], pt[keep], yt[keep].astype(float)
+    ut, gt = np.unique(pt, return_inverse=True)
+    Xtc, ytc = Xt - np.stack([Xt[gt == k].mean(0) for k in range(len(ut))])[gt], centred(gt, yt)
+    Xec = Xe - np.stack([Xe[ge == k].mean(0) for k in range(len(ue))])[ge]
+    fold_of = {p: i % folds for i, p in enumerate(rng.permutation(ue))}
+
+    def make(rows):
+        best, err_best = None, np.inf
+        for d in dims:
+            for a in ALPHAS:
+                err = 0.0
+                for tr, te in GroupKFold(3).split(rows, rows, gt[rows]):
+                    tr, te = rows[tr], rows[te]
+                    pca = Proj(d, seed).fit(Xtc[tr])
+                    m = Ridge(alpha=a).fit(pca.transform(Xtc[tr]), ytc[tr])
+                    err += ((m.predict(pca.transform(Xtc[te])) - ytc[te]) ** 2).sum()
+                if err < err_best:
+                    best, err_best = (d, a), err
+        pca = Proj(best[0], seed).fit(Xtc[rows])
+        return pca, Ridge(alpha=best[1]).fit(pca.transform(Xtc[rows]), ytc[rows]), best
+
+    out = []
+    order = rng.permutation(ut)
+    for fr in fracs:
+        use = set(order[: max(10, int(round(fr * len(ut))))])
+        f = np.zeros(len(pe))
+        chosen = []
+        for k in range(folds):
+            held = {p for p in ue if fold_of[p] == k}
+            rows = np.flatnonzero([(p in use) and (p not in held) for p in pt])
+            pca, m, best = make(rows)
+            chosen.append(best)
+            te = np.flatnonzero([fold_of[p] == k for p in pe])
+            f[te] = m.predict(pca.transform(Xec[te]))
+        cap, sign = capture(ge, f, Y)
+        out.append({"frac": fr, "train_problems": len(use), "train_prefixes": int(sum(p in use for p in pt)),
+                    "capture": float(cap), "sign": float(sign), "auroc_within": float(auroc_within(ge, f, Y.mean(1))),
+                    "chosen": [[-1 if b[0] is None else b[0], float(b[1])] for b in chosen]})
+    return out

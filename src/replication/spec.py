@@ -35,6 +35,10 @@ PROFILES = {
                       "bfloat16", 19, 3072, "one"),
     "r1-llama-8b": ("deepseek-ai/DeepSeek-R1-Distill-Llama-8B", "6a6f4aa4197940add57724a7707d069478df56b1",
                     "bfloat16", 23, 4096, "one"),
+    "phi4-mini-r": ("microsoft/Phi-4-mini-reasoning", "0e3b1e2d02ee478a3743abe3f629e9c0cb722e0a",
+                    "bfloat16", 23, 3072, "template"),
+    "smollm3-3b": ("HuggingFaceTB/SmolLM3-3B", "a07cc9a04f16550a088caea529712d1d335b0ac1",
+                   "bfloat16", 26, 2048, "template"),
 }
 # per-profile stack and prompt. Ministral 3 needs vLLM >= 0.12 and transformers 5; vLLM 0.32.0 pins
 # transformers >= 5.16.1, < 5.20, and loads it the model card's way (Mistral tokenizer, config and weights).

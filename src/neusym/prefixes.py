@@ -91,7 +91,7 @@ class Decoder:
 
 def reencode(tok, text):
     ids = tok(text, add_special_tokens=False)["input_ids"]
-    return ids, tok.decode(ids) == text
+    return ids, tok.decode(ids, clean_up_tokenization_spaces=False) == text
 
 
 def peer(rows, t0, tok, decode, tag):
