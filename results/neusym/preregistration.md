@@ -145,7 +145,7 @@ Llama-3.1-8B-Instruct and Mistral-Small-24B-Instruct-2501 (both outside the Qwen
 "Will this attempt reach the correct final answer? Answer with one word: yes or no.", score
 P(yes)/(P(yes)+P(no)) over the first token's top-20 log-probs, greedy (`src/neusym/judge.py`); the wording may
 change only if MATH-500 parse rate < 95%, probes on mean-pooled states at 40/55/70/85% depth (own
-and Qwen3 states, PCA-64 ridge on within-problem-centred features, grouped 5-fold by problem, nested CV), and
+states from the sampled ids, never re-tokenized text; and Qwen3 states, PCA-64 ridge on within-problem-centred features, grouped 5-fold by problem, nested CV), and
 s_math (verified slip, log count of verified claims, CAS-equal candidate, `\boxed`). Each reader: capture of D_M,
 within-problem AUROC, signed correlation, spread of per-problem slopes; probe capture is a lower bound.
 **Audit** on every clean / consequential / operand triple: sensitivity ratio Σ Δf / Σ Δr̂_M (f calibrated within
