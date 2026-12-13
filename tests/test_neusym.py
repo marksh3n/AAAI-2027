@@ -6,6 +6,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, os.path.join(ROOT, "src", "neusym"))
 import cuts as C  # noqa: E402
 import sites as SI  # noqa: E402
+import fate as FT  # noqa: E402
 
 fails = []
 
@@ -64,6 +65,19 @@ check("no site when the value is reused on its own line", not out, st["skipped"]
 bad = dict(trace, token_ids=trace["token_ids"][:-3])
 out, st = SI.select([bad], {"7": 4096}, tok_bytes, digits, a)
 check("ids that do not decode to the text are excluded", st["excluded"] == {"ids do not decode to the text": 1})
+
+prob = "Find the total of the side lengths."
+L = lambda c, v="consequential", o=None: FT.label(c, v, "42", "47", "7*6", prob, o)
+check("fate: edited value first is propagated", L("So 47 plus 1 is 48, wait 42.")["fate"] == "propagated"
+      and L("So 47 plus 1 is 48, wait 42.")["later_repaired"])
+check("fate: recomputed true value is repaired", L("Check: 7*6 = 42, so 43.") == {"fate": "repaired", "recomputed": True})
+check("fate: true value without recomputing is repaired, not recomputed", L("Then 42 + 1 = 43.")["recomputed"] is False)
+check("fate: neither value is bypassed", L("Another approach gives 13.")["fate"] == "bypassed")
+check("fate: a value in the problem is unclassifiable", FT.label("47", "consequential", "42", "47", "7*6",
+      "A side is 42 long.")["fate"] == "unclassifiable")
+check("fate: operand control follows the false claim", L("so 56 then", "operand", "56")["followed_operand"]
+      and not L("42 then 56", "operand", "56")["followed_operand"])
+check("fate: 420 is not 42", L("The area is 420.")["fate"] == "bypassed")
 
 print(f"\n{'all passed' if not fails else f'{len(fails)} FAILED: {fails}'}")
 sys.exit(1 if fails else 0)
