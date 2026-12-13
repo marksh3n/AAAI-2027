@@ -117,10 +117,13 @@ def runner(prefix_file, out, rnd, n, ids, gpu, budget, key, extra=()):
 
 
 @app.local_entrypoint()
-def main(step: str, gpu: str = "h100", budget: float = 0, samples: int = 0, smoke_gpu: str = "", seed: int = 0):
+def main(step: str, gpu: str = "h100", budget: float = 0, samples: int = 0, smoke_gpu: str = "", seed: int = 0,
+         prefixes: str = "", temp: float = 0):
     """step: smoke | t0 | sources | extract | cuts | bank | status | confidence. samples: source traces per problem.
     smoke_gpu: run the smoke on this GPU instead of the T4 / L4 (e.g. h100 when no L4 is free).
-    seed: base of the per-prefix seed stream for sources; a new draw on problems already sampled needs a new seed."""
+    seed: base of the per-prefix seed stream for sources; a new draw on problems already sampled needs a new seed.
+    prefixes: a run_rollouts prefix file in /inputs (src/neusym/prefixes.py), continued --samples times each into
+    /outputs/<name>_out.jsonl; temp overrides the spec temperature."""
     key = f"{step}-{gpu}-{time.strftime('%Y%m%d-%H%M%S')}"
     t0, src, cuts, bank, feats = (f"{OUT}/t0.jsonl", f"{OUT}/sources.jsonl", f"{OUT}/cuts.jsonl",
                                   f"{OUT}/bank.jsonl", f"{OUT}/feats")
@@ -152,6 +155,12 @@ def main(step: str, gpu: str = "h100", budget: float = 0, samples: int = 0, smok
         if not samples or not budget:
             raise SystemExit("--samples (source traces per problem) and --budget (Modal credit left, $) are required")
         GPU_FNS[gpu].remote([runner(t0, src, 0, samples, "full", gpu, budget, key, ["--seed", str(seed)])])
+    elif step == "prefixes":
+        if not (prefixes and samples and budget):
+            raise SystemExit("--prefixes (file in /inputs), --samples and --budget are required")
+        extra = ["--seed", str(seed)] + (["--temp", str(temp)] if temp else [])
+        out = f"{OUT}/{prefixes.rsplit('.', 1)[0]}_out.jsonl"
+        GPU_FNS[gpu].remote([runner(f"{INP}/{prefixes}", out, 0, samples, "sha", gpu, budget, key, extra)])
     elif step == "extract":
         GPU_FNS[gpu].remote([[PREP, "extract", "--sources", src, "--t0", t0, "--out", feats]])
     elif step == "cuts":
