@@ -7,6 +7,7 @@ sys.path.insert(0, os.path.join(ROOT, "src", "neusym"))
 import cuts as C  # noqa: E402
 import sites as SI  # noqa: E402
 import fate as FT  # noqa: E402
+import policy as PO  # noqa: E402
 
 fails = []
 
@@ -78,6 +79,14 @@ check("fate: a value in the problem is unclassifiable", FT.label("47", "conseque
 check("fate: operand control follows the false claim", L("so 56 then", "operand", "56")["followed_operand"]
       and not L("42 then 56", "operand", "56")["followed_operand"])
 check("fate: 420 is not 42", L("The area is 420.")["fate"] == "bypassed")
+
+check("vote: plurality right", PO.vote([("3", True), ("3", True), ("5", False)]) == 1.0)
+check("vote: tie split evenly", PO.vote([("3", True), ("5", False)]) == 0.5)
+check("vote: no answers is wrong", PO.vote([(None, False)]) == 0.0)
+f = PO.restart_frontier([("3", True, 100), ("5", False, 300)])
+check("restart frontier: k=1 mean, k=2 tie", f[1] == (0.5, 200.0) and f[2] == (0.5, 400.0))
+check("branch: cut plus all continuation tokens", PO.branch([(50, [("3", True, 10), ("3", True, 20), ("4", False, 5)])]) == (1.0, 85.0))
+check("interpolate restart at cost", PO.at_cost([f], 300.0) == (0.5, True))
 
 print(f"\n{'all passed' if not fails else f'{len(fails)} FAILED: {fails}'}")
 sys.exit(1 if fails else 0)
