@@ -29,6 +29,7 @@ def main():
     ap.add_argument("--levels", default="3,4,5")
     ap.add_argument("--n", type=int, default=600)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--skip", type=int, default=0, help="start after this many shuffled problems (batch 2: 600)")
     a = ap.parse_args()
     df = pd.concat([pd.read_parquet(f).assign(subject=os.path.basename(os.path.dirname(f)))
                     for f in sorted(glob.glob(os.path.join(a.math, "*", "test-*.parquet")))], ignore_index=True)
@@ -40,7 +41,7 @@ def main():
     rows = [{"problem_id": str(10000 + i), "problem": r.problem, "gold": r.gold, "level": r.lv,
              "subject": r.subject, "uid": f"test/{r.subject}/{i}"} for i, r in df.iterrows()]
     random.Random(a.seed).shuffle(rows)
-    rows = rows[: a.n]
+    rows = rows[a.skip: a.skip + a.n]
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     with open(a.out, "w") as f:
         for r in rows:
