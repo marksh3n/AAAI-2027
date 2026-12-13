@@ -1,0 +1,395 @@
+{
+ "reps": 100,
+ "cases": [
+  {
+   "gap": 0,
+   "lam": 1.0,
+   "slope_sd": 0,
+   "bM": 0.9,
+   "bP": 0.9,
+   "truth": 1.0,
+   "D_M": 0.278,
+   "D_P": 0.278,
+   "probit-normal|rho2_rel": {
+    "mean": 1.0073,
+    "sd": 0.0579,
+    "pass": true
+   },
+   "probit-normal|rel_raw": {
+    "mean": 1.0707,
+    "sd": 0.061,
+    "pass": false
+   },
+   "probit-normal|rel_matched": {
+    "mean": 1.0658,
+    "sd": 0.0598,
+    "pass": false
+   },
+   "logit-normal|rho2_rel": {
+    "mean": 1.0079,
+    "sd": 0.0577,
+    "pass": true
+   },
+   "logit-normal|rel_raw": {
+    "mean": 1.0798,
+    "sd": 0.0615,
+    "pass": false
+   },
+   "logit-normal|rel_matched": {
+    "mean": 1.0814,
+    "sd": 0.0666,
+    "pass": false
+   },
+   "probit-t3|rho2_rel": {
+    "mean": 1.0075,
+    "sd": 0.0579,
+    "pass": true
+   },
+   "probit-t3|rel_raw": {
+    "mean": 1.0723,
+    "sd": 0.061,
+    "pass": false
+   },
+   "probit-t3|rel_matched": {
+    "mean": 1.0699,
+    "sd": 0.0659,
+    "pass": false
+   }
+  },
+  {
+   "gap": 0.6,
+   "lam": 1.0,
+   "slope_sd": 0,
+   "bM": 0.9,
+   "bP": 0.9,
+   "truth": 1.0,
+   "D_M": 0.278,
+   "D_P": 0.276,
+   "probit-normal|rho2_rel": {
+    "mean": 1.0091,
+    "sd": 0.0672,
+    "pass": true
+   },
+   "probit-normal|rel_raw": {
+    "mean": 1.0717,
+    "sd": 0.071,
+    "pass": false
+   },
+   "probit-normal|rel_matched": {
+    "mean": 1.0672,
+    "sd": 0.0715,
+    "pass": false
+   },
+   "logit-normal|rho2_rel": {
+    "mean": 1.0234,
+    "sd": 0.0686,
+    "pass": true
+   },
+   "logit-normal|rel_raw": {
+    "mean": 1.0942,
+    "sd": 0.0728,
+    "pass": false
+   },
+   "logit-normal|rel_matched": {
+    "mean": 1.0916,
+    "sd": 0.0811,
+    "pass": false
+   },
+   "probit-t3|rho2_rel": {
+    "mean": 1.0107,
+    "sd": 0.0677,
+    "pass": true
+   },
+   "probit-t3|rel_raw": {
+    "mean": 1.0759,
+    "sd": 0.0711,
+    "pass": false
+   },
+   "probit-t3|rel_matched": {
+    "mean": 1.0761,
+    "sd": 0.0787,
+    "pass": false
+   }
+  },
+  {
+   "gap": 1.2,
+   "lam": 1.0,
+   "slope_sd": 0,
+   "bM": 0.9,
+   "bP": 0.9,
+   "truth": 1.0,
+   "D_M": 0.278,
+   "D_P": 0.263,
+   "probit-normal|rho2_rel": {
+    "mean": 1.042,
+    "sd": 0.0886,
+    "pass": true
+   },
+   "probit-normal|rel_raw": {
+    "mean": 1.0939,
+    "sd": 0.0917,
+    "pass": false
+   },
+   "probit-normal|rel_matched": {
+    "mean": 1.0862,
+    "sd": 0.0926,
+    "pass": false
+   },
+   "logit-normal|rho2_rel": {
+    "mean": 1.098,
+    "sd": 0.0935,
+    "pass": false
+   },
+   "logit-normal|rel_raw": {
+    "mean": 1.153,
+    "sd": 0.0967,
+    "pass": false
+   },
+   "logit-normal|rel_matched": {
+    "mean": 1.1523,
+    "sd": 0.1059,
+    "pass": false
+   },
+   "probit-t3|rho2_rel": {
+    "mean": 1.0526,
+    "sd": 0.0909,
+    "pass": false
+   },
+   "probit-t3|rel_raw": {
+    "mean": 1.1074,
+    "sd": 0.0941,
+    "pass": false
+   },
+   "probit-t3|rel_matched": {
+    "mean": 1.1142,
+    "sd": 0.1083,
+    "pass": false
+   }
+  },
+  {
+   "gap": 0.6,
+   "lam": 0.8,
+   "slope_sd": 0,
+   "bM": 0.9,
+   "bP": 0.9,
+   "truth": 0.62,
+   "D_M": 0.278,
+   "D_P": 0.276,
+   "probit-normal|rho2_rel": {
+    "mean": 0.6308,
+    "sd": 0.0736,
+    "pass": true
+   },
+   "probit-normal|rel_raw": {
+    "mean": 0.6692,
+    "sd": 0.0785,
+    "pass": true
+   },
+   "probit-normal|rel_matched": {
+    "mean": 0.6673,
+    "sd": 0.0769,
+    "pass": true
+   },
+   "logit-normal|rho2_rel": {
+    "mean": 0.6416,
+    "sd": 0.0746,
+    "pass": true
+   },
+   "logit-normal|rel_raw": {
+    "mean": 0.6845,
+    "sd": 0.08,
+    "pass": true
+   },
+   "logit-normal|rel_matched": {
+    "mean": 0.6809,
+    "sd": 0.0833,
+    "pass": true
+   },
+   "probit-t3|rho2_rel": {
+    "mean": 0.6323,
+    "sd": 0.0746,
+    "pass": true
+   },
+   "probit-t3|rel_raw": {
+    "mean": 0.6726,
+    "sd": 0.0792,
+    "pass": true
+   },
+   "probit-t3|rel_matched": {
+    "mean": 0.6737,
+    "sd": 0.081,
+    "pass": true
+   }
+  },
+  {
+   "gap": 0.6,
+   "lam": 1.0,
+   "slope_sd": 0.4,
+   "bM": 0.9,
+   "bP": 0.9,
+   "truth": 1.0,
+   "D_M": 0.304,
+   "D_P": 0.299,
+   "probit-normal|rho2_rel": {
+    "mean": 0.8853,
+    "sd": 0.0715,
+    "pass": false
+   },
+   "probit-normal|rel_raw": {
+    "mean": 0.9433,
+    "sd": 0.0761,
+    "pass": false
+   },
+   "probit-normal|rel_matched": {
+    "mean": 0.9432,
+    "sd": 0.0794,
+    "pass": false
+   },
+   "logit-normal|rho2_rel": {
+    "mean": 0.9,
+    "sd": 0.0732,
+    "pass": false
+   },
+   "logit-normal|rel_raw": {
+    "mean": 0.9629,
+    "sd": 0.0776,
+    "pass": true
+   },
+   "logit-normal|rel_matched": {
+    "mean": 0.9653,
+    "sd": 0.079,
+    "pass": true
+   },
+   "probit-t3|rho2_rel": {
+    "mean": 0.8892,
+    "sd": 0.0721,
+    "pass": false
+   },
+   "probit-t3|rel_raw": {
+    "mean": 0.9486,
+    "sd": 0.0768,
+    "pass": false
+   },
+   "probit-t3|rel_matched": {
+    "mean": 0.9465,
+    "sd": 0.0779,
+    "pass": false
+   }
+  },
+  {
+   "gap": 0.6,
+   "lam": 1.0,
+   "slope_sd": 0,
+   "bM": 0.9,
+   "bP": 0.55,
+   "truth": 1.0,
+   "D_M": 0.278,
+   "D_P": 0.133,
+   "probit-normal|rho2_rel": {
+    "mean": 1.0323,
+    "sd": 0.1481,
+    "pass": true
+   },
+   "probit-normal|rel_raw": {
+    "mean": 1.0896,
+    "sd": 0.1573,
+    "pass": false
+   },
+   "probit-normal|rel_matched": {
+    "mean": 1.0709,
+    "sd": 0.1483,
+    "pass": false
+   },
+   "logit-normal|rho2_rel": {
+    "mean": 1.0589,
+    "sd": 0.1527,
+    "pass": false
+   },
+   "logit-normal|rel_raw": {
+    "mean": 1.1242,
+    "sd": 0.1632,
+    "pass": false
+   },
+   "logit-normal|rel_matched": {
+    "mean": 1.1141,
+    "sd": 0.1749,
+    "pass": false
+   },
+   "probit-t3|rho2_rel": {
+    "mean": 1.0606,
+    "sd": 0.1565,
+    "pass": false
+   },
+   "probit-t3|rel_raw": {
+    "mean": 1.1177,
+    "sd": 0.1659,
+    "pass": false
+   },
+   "probit-t3|rel_matched": {
+    "mean": 1.112,
+    "sd": 0.1557,
+    "pass": false
+   }
+  },
+  {
+   "gap": 0.6,
+   "lam": 0.8,
+   "slope_sd": 0.4,
+   "bM": 0.9,
+   "bP": 0.55,
+   "truth": 0.6249,
+   "D_M": 0.304,
+   "D_P": 0.16,
+   "probit-normal|rho2_rel": {
+    "mean": 0.543,
+    "sd": 0.0983,
+    "pass": false
+   },
+   "probit-normal|rel_raw": {
+    "mean": 0.5746,
+    "sd": 0.1042,
+    "pass": true
+   },
+   "probit-normal|rel_matched": {
+    "mean": 0.5721,
+    "sd": 0.106,
+    "pass": true
+   },
+   "logit-normal|rho2_rel": {
+    "mean": 0.5586,
+    "sd": 0.1016,
+    "pass": true
+   },
+   "logit-normal|rel_raw": {
+    "mean": 0.5928,
+    "sd": 0.1076,
+    "pass": true
+   },
+   "logit-normal|rel_matched": {
+    "mean": 0.5896,
+    "sd": 0.1045,
+    "pass": true
+   },
+   "probit-t3|rho2_rel": {
+    "mean": 0.5579,
+    "sd": 0.102,
+    "pass": true
+   },
+   "probit-t3|rel_raw": {
+    "mean": 0.589,
+    "sd": 0.1079,
+    "pass": true
+   },
+   "probit-t3|rel_matched": {
+    "mean": 0.5837,
+    "sd": 0.1076,
+    "pass": true
+   }
+  }
+ ],
+ "pass": {
+  "rho2_rel": false,
+  "rel_raw": false,
+  "rel_matched": false
+ }
+}

@@ -111,8 +111,8 @@ with sites in both directions → H2x descriptive, p = 1 in Holm.
 ## 4. H1 (co-primary, reported second): how much of the author's ceiling a peer reaches
 
 On the 168 mixed problems (plus batch 2 if run), prefixes of §1, K = 6 per model.
-- **D** (`determination.total_sums`): D̂ = Σ_p (m_p−1) σ̂²_b / Σ_p (m_p−1)(σ̂²_b + σ̂²_w), σ̂²_b the within-problem
-  split-half covariance, σ̂²_w = mean K/(K−1)·r̂(1−r̂).
+- **D** (`src/neusym/shared.py`): D̂ = Σ_p (m_p−1) σ̂²_b / Σ_p (m_p−1)(σ̂²_b + σ̂²_w), σ̂²_b the within-problem
+  split-half covariance averaged over the 10 balanced 3 + 3 splits, σ̂²_w = mean K/(K−1)·r̂(1−r̂).
 - **ρ̂²** = T1·T2 / (T3·T4) over disjoint halves (T1 = Σ S(A_M, A_P), T2 = Σ S(B_M, B_P), T3 = Σ S(A_M, B_M),
   T4 = Σ S(A_P, B_P)), each product averaged over the 10 balanced 3 + 3 splits; signed ρ̂ reported; negatives
   kept. Name: the *peer-reachable share of the author's ceiling*.
@@ -121,11 +121,21 @@ On the 168 mixed problems (plus batch 2 if run), prefixes of §1, K = 6 per mode
   D_k; Gauss–Hermite); bias-corrected as 2ρ²_ref − mean over 10 datasets simulated from the fitted shared model
   with the observed m_p and K, inside every bootstrap draw. Implied λ̄ = √ρ²_rel. Main text: probit-normal value
   and λ̄; the other references, the correction and Fieller in the appendix; the decision uses all three.
-- **Test:** problem-cluster bootstrap, 2,000 draws, references refitted per draw; BCa if |â| < 0.1, else percentile.
+- **Test:** problem-cluster bootstrap, 2,000 draws, references refitted per draw; percentile intervals.
 - **Preconditions** (else reported, not read): D_M and D_P lower bounds ≥ 0.15; < 1% of draws with T3 ≤ 0 or
   T4 ≤ 0; G-C: for every reference |mean ρ̂²_rel,bc − truth| ≤ 0.05 under full sharing (gaps 0–1.2) and ≤ 0.07 at
   λ = 0.8, also with a problem-varying slope (sd 0.4) and a flatter peer (D_P ≈ 0.2). If G-C fails, the
   bivariate-probit random-effects ML is confirmatory; if that fails too, ρ²_rel is descriptive.
+  **G-C run Dec 13** (`src/neusym/shared.py`, 100 reps per case, 168 problems, m_p 2–4, K = 6;
+  `results/neusym/gc/h1_gc.json`): ρ̂²_rel,bc is within 0.05 under full sharing at gaps 0 and 0.6 (all three
+  references), at gap 1.2 for probit-normal only, and at λ = 0.8 (all three); it **fails** at gap 1.2 for
+  logit-normal (+0.10) and probit-t₃ (+0.05), with a flatter peer for logit-normal and probit-t₃ (+0.06), and
+  with problem-varying slopes drawn independently for the two models (−0.10 to −0.12, all references). The
+  uncorrected ratio and the ratio to ρ̂² simulated under the fitted shared model are biased upward by 0.07–0.15
+  in the full-sharing cases and are not used. **Hence, by the rule above:** the bivariate-probit
+  random-effects model is implemented and put through the same G-C by the code freeze (Wed Dec 16 21:00); if it
+  passes, it is H1's confirmatory analysis with the same decision rules; if not, H1 is reported descriptively
+  (ρ̂²_rel,bc with these biases stated beside it) and the familywise statement covers H2 alone.
 - **Decision rules, in order:** (1) *predominantly shared*: lower bound > 0.5 under all three references;
   (2) *below the 0.5 product threshold*: upper bound < 0.5 under all three; attributed to the author only if the
   anchor contrast (ρ²_rel of DeepSeek at T 1.0 from re-tokenized text, minus the peer's) has lower bound > 0 at
