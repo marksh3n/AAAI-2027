@@ -60,9 +60,10 @@ def main():
     for k in ("sites", "author-out", "peer-out", "out"):
         ap.add_argument(f"--{k}", required=True)
     ap.add_argument("--boot", type=int, default=2000)
+    ap.add_argument("--peer-tag", default="peer/", help="prefix of the peer's prefix ids (llama/ for the Llama-8B peer)")
     a = ap.parse_args()
     sites = list(map(json.loads, open(a.sites)))
-    d = table(sites, successes(a.author_out), successes(a.peer_out, "peer/"))
+    d = table(sites, successes(a.author_out), successes(a.peer_out, a.peer_tag))
     c = H.contrast(d[:, :5], K, B=a.boot)
     res = {"n_sites": len(d), "n_problems": len(np.unique(d[:, 0])),
            "H2": {**{k: (list(map(float, v)) if isinstance(v, list) else float(v)) for k, v in c.items()},
