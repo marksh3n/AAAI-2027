@@ -1,0 +1,14 @@
+{
+ "prefixes": 620,
+ "canonical": 616,
+ "not_canonical": [
+  "inj/10878_4/clean",
+  "inj/10878_4/consequential",
+  "inj/11162_0/clean",
+  "inj/11162_0/consequential"
+ ],
+ "sites_affected": [
+  "10878_4",
+  "11162_0"
+ ]
+}
