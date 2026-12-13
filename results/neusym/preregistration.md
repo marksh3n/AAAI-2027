@@ -66,7 +66,11 @@ u_sk ~ N(0, σ²_k), a random intercept per site; marginal ML by Gauss–Hermite
 bootstrap, 2,000 refits, 95% interval (BCa if |â| < 0.1, else percentile); logit link as sensitivity.
 **Validation (G-C, Wed Dec 16 18:00, simulated data with the observed design):** mean δ̂_M − δ̂_P within ±0.05
 of 0 under equal δ with intercept gaps 0–1.0, and within 0.05 of 0.20 under a true gap of 0.20; else H2 is
-reported on φ only, labelled descriptive.
+reported on φ only, labelled descriptive. Run on Dec 13 with `src/neusym/harm.py` (300 reps per case, 290 sites,
+2 per problem, normal and skewed site effects): **PASS**, |bias| ≤ 0.008 in all 12 cases
+(`results/neusym/gc/h2_gc.json`); re-run on the frozen code. **Power:** the gap's SD is ≈ 0.075 probit at 290
+sites, so the 95% interval is about ±0.15 and a gap of ≈ 0.21 is detected with 80% power; smaller gaps can
+end in reading (3).
 **Decision rules, in this order:** (1) lower bound > 0: "the author pays more for the error, beyond ability";
 (2) upper bound < 0: "the peer pays more"; (3) otherwise "no difference detected", interval stated; "small at
 most" only if the interval lies within ±0.15 probit. Expectation (a guess): the author pays more.

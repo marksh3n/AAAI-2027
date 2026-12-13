@@ -1,0 +1,126 @@
+{
+ "reps": 300,
+ "cases": [
+  {
+   "case": "equal delta 0.4",
+   "intercept_gap": 0,
+   "u": "normal",
+   "truth": 0.0,
+   "mean_est": -0.0012,
+   "bias": -0.0012,
+   "sd": 0.0702,
+   "pass": true
+  },
+  {
+   "case": "equal delta 0.4",
+   "intercept_gap": 0,
+   "u": "skew",
+   "truth": 0.0,
+   "mean_est": -0.0031,
+   "bias": -0.0031,
+   "sd": 0.0671,
+   "pass": true
+  },
+  {
+   "case": "equal delta 0.4",
+   "intercept_gap": 0.5,
+   "u": "normal",
+   "truth": 0.0,
+   "mean_est": -0.0054,
+   "bias": -0.0054,
+   "sd": 0.0743,
+   "pass": true
+  },
+  {
+   "case": "equal delta 0.4",
+   "intercept_gap": 0.5,
+   "u": "skew",
+   "truth": 0.0,
+   "mean_est": 0.0001,
+   "bias": 0.0001,
+   "sd": 0.0685,
+   "pass": true
+  },
+  {
+   "case": "equal delta 0.4",
+   "intercept_gap": 1.0,
+   "u": "normal",
+   "truth": 0.0,
+   "mean_est": 0.0054,
+   "bias": 0.0054,
+   "sd": 0.0827,
+   "pass": true
+  },
+  {
+   "case": "equal delta 0.4",
+   "intercept_gap": 1.0,
+   "u": "skew",
+   "truth": 0.0,
+   "mean_est": -0.0044,
+   "bias": -0.0044,
+   "sd": 0.0769,
+   "pass": true
+  },
+  {
+   "case": "true gap 0.2",
+   "intercept_gap": 0,
+   "u": "normal",
+   "truth": 0.2,
+   "mean_est": 0.1968,
+   "bias": -0.0032,
+   "sd": 0.0741,
+   "pass": true
+  },
+  {
+   "case": "true gap 0.2",
+   "intercept_gap": 0,
+   "u": "skew",
+   "truth": 0.2,
+   "mean_est": 0.2018,
+   "bias": 0.0018,
+   "sd": 0.0665,
+   "pass": true
+  },
+  {
+   "case": "true gap 0.2",
+   "intercept_gap": 0.5,
+   "u": "normal",
+   "truth": 0.2,
+   "mean_est": 0.2064,
+   "bias": 0.0064,
+   "sd": 0.073,
+   "pass": true
+  },
+  {
+   "case": "true gap 0.2",
+   "intercept_gap": 0.5,
+   "u": "skew",
+   "truth": 0.2,
+   "mean_est": 0.1978,
+   "bias": -0.0022,
+   "sd": 0.0723,
+   "pass": true
+  },
+  {
+   "case": "true gap 0.2",
+   "intercept_gap": 1.0,
+   "u": "normal",
+   "truth": 0.2,
+   "mean_est": 0.1973,
+   "bias": -0.0027,
+   "sd": 0.0819,
+   "pass": true
+  },
+  {
+   "case": "true gap 0.2",
+   "intercept_gap": 1.0,
+   "u": "skew",
+   "truth": 0.2,
+   "mean_est": 0.1923,
+   "bias": -0.0077,
+   "sd": 0.0758,
+   "pass": true
+  }
+ ],
+ "pass": true
+}
