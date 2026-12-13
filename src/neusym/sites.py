@@ -3,11 +3,14 @@
 #                  first reuse within --horizon tokens of the edit, edit token in [min_tok, max_tok]
 #   benign:        d written nowhere else in the trace
 # then: truncate at the end of the consequential claim's line, which must end before c_p, with no reuse of d
-# before that point; per trace keep the last such site; partner = nearest earlier benign site, same digit
-# count, within --max-gap tokens (inject.pair_up); at most --per-problem traces per problem by seeded draw.
+# before that point; per trace keep the last such site; at most --per-problem traces per problem, seeded.
+# controls on the same prefix:
+#   operand: one digit of the last integer operand of the same claim changed so the claim is false while d,
+#            the value the trace reuses, stays right (non-leading digit if it has >= 2 digits)
+#   unused:  nearest earlier benign site, same digit count, within --max-gap tokens (inject.pair_up); rare
 # token positions are the stored ids, the edit swaps one digit id; inject.py's drift filter is not needed.
 #   python src/neusym/sites.py --sources <sources.jsonl> --cuts results/neusym/cuts.csv --out <dir>
-import argparse, json, os, random, sys
+import argparse, json, os, random, re, sys
 from collections import Counter
 from types import SimpleNamespace
 
@@ -16,9 +19,10 @@ import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "injection"))
 from inject import candidates, pair_up, seed_of  # noqa: E402
-from slip_scan import MAX_NEW, MODEL, THINK_END, find_claims, fmt, tag_context  # noqa: E402
+from slip_scan import MAX_NEW, MODEL, THINK_END, evaluate, find_claims, fmt, normalize, tag_context  # noqa: E402
 
 THINK_END_ID, EOS_ID = 151649, 151643
+INT = re.compile(r"(?<![\d.])\d+(?![\d.])")
 
 
 class Ids:
@@ -84,6 +88,29 @@ def line_end_tok(x, char):
     return next(k for k, (lo, hi) in enumerate(x.offsets) if lo <= nl < hi)
 
 
+def operand_edit(t, x, site, a):
+    text, s0 = t["text"], site["char_offset"]
+    eq = s0 + site["statement"].index("=")
+    for m in reversed(list(INT.finditer(text, s0, eq))):
+        lit, rng = m.group(), random.Random(seed_of(a.seed, t["trace_id"], m.start()))
+        i = rng.randrange(1, len(lit)) if len(lit) > 1 else 0
+        new = lit[:i] + rng.choice([d for d in "0123456789" if d != lit[i] and (i or d != "0")]) + lit[i + 1:]
+        lhs = text[s0:m.start()] + new + text[m.end():eq]
+        try:
+            v = evaluate(normalize(lhs))
+        except Exception:
+            continue
+        if v == int(site["value"]):
+            continue
+        ids, _ = x.encode(text[:m.start()] + new + text[m.end():])
+        diff = [k for k, (p, q) in enumerate(zip(ids, x.ids)) if p != q]
+        if len(diff) != 1 or diff[0] < a.min_tok:
+            continue
+        return {"value": lit, "edited_value": new, "digit_index": i, "value_char": m.start(), "edit_tok": diff[0],
+                "new_token": ids[diff[0]], "claim_value_after": fmt(v)}
+    return None
+
+
 def trace_site(t, x, c_p, a):
     claims = find_claims(t["text"][:t["text"].index(THINK_END)])
     tag_context(claims)
@@ -104,7 +131,8 @@ def trace_site(t, x, c_p, a):
     site = max(cons, key=lambda c: c["edit_tok"])
     ben = [c for c in cands if c["kind"] == "benign" and c["edit_tok"] < site["edit_tok"]]
     p = pair_up([site] + ben, a.max_gap, 1)
-    return {"consequential": site, "benign": p[0]["benign"] if p else None}, why
+    return {"consequential": site, "operand": operand_edit(t, x, site, a),
+            "unused": p[0]["benign"] if p else None}, why
 
 
 def select(traces, cuts, tok_bytes, digit_ids, a):
@@ -134,7 +162,8 @@ def select(traces, cuts, tok_bytes, digit_ids, a):
         out += random.Random(seed_of(a.seed, p)).sample(rows, min(a.per_problem, len(rows)))
     stats = {"excluded": dict(excluded), "skipped": dict(why.most_common()),
              "traces_with_a_site": sum(map(len, by_problem.values())), "sites": len(out),
-             "with_benign_partner": sum(r["sites"]["benign"] is not None for r in out),
+             "with_operand_control": sum(r["sites"]["operand"] is not None for r in out),
+             "with_unused_partner": sum(r["sites"]["unused"] is not None for r in out),
              "problems": len({r["problem_id"] for r in out})}
     return out, stats
 

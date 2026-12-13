@@ -40,12 +40,16 @@ out, st = SI.select([trace], {"7": 4096}, tok_bytes, digits, a)
 check("one site found", len(out) == 1, st)
 if out:
     s = out[0]["sites"]
-    cs, bn = s["consequential"], s["benign"]
+    cs, bn, op = s["consequential"], s["unused"], s["operand"]
     check("site is the reused 42", cs["value"] == "42" and text[cs["value_char"]:cs["value_char"] + 2] == "42")
     check("prefix ends after the site's line", text[out[0]["trunc_tok"] - 1] == "\n"
           and text[:out[0]["trunc_tok"]].endswith("= 42 here.\n"))
-    check("benign partner is the earlier, unused 55", bn is not None and bn["value"] == "55"
+    check("unused partner is the earlier 55", bn is not None and bn["value"] == "55"
           and bn["edit_tok"] < cs["edit_tok"])
+    check("operand control edits the 6 of 7*6 and leaves 42", op is not None and op["value"] == "6"
+          and text[op["value_char"]] == "6" and op["edit_tok"] < cs["edit_tok"]
+          and op["claim_value_after"] != "42" and op["edited_value"] not in ("6", "0"),
+          op and (op["edited_value"], op["claim_value_after"]))
     ids = SI.Ids(trace["token_ids"], text, tok_bytes, digits)
     e = text[:cs["value_char"] + cs["digit_index"]] + cs["edited_value"][cs["digit_index"]] \
         + text[cs["value_char"] + cs["digit_index"] + 1:]

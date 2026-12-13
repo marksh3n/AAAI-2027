@@ -1,26 +1,28 @@
 {
  "excluded": {
-  "truncated or no </think>": 37
+  "truncated or no </think>": 41
  },
  "skipped": {
-  "written before the claim": 6711,
-  "not a plain integer of enough digits": 5969,
-  "line ends at or after c_p": 755,
-  "value reused on its own line": 470,
-  "value also on the left side": 355,
-  "first reuse beyond the horizon": 264,
-  "edit token missing or outside [min_tok, max_tok]": 160,
-  "no unused edited value": 148
+  "not a plain integer of enough digits": 8305,
+  "written before the claim": 8116,
+  "line ends at or after c_p": 986,
+  "value reused on its own line": 615,
+  "value also on the left side": 411,
+  "first reuse beyond the horizon": 315,
+  "edit token missing or outside [min_tok, max_tok]": 163,
+  "no unused edited value": 158,
+  "written differently from its value": 3
  },
- "traces_with_a_site": 355,
- "sites": 219,
- "with_benign_partner": 7,
- "problems": 131,
+ "traces_with_a_site": 495,
+ "sites": 317,
+ "with_operand_control": 315,
+ "with_unused_partner": 8,
+ "problems": 194,
  "args": {
   "sources": "data/fresh/sources.jsonl",
   "cuts": "results/neusym/cuts.csv",
   "lists": "mixed,stratum",
-  "out": "/private/tmp/claude-501/s/068455494288/scratchpad/sites_dev",
+  "out": "/private/tmp/claude-501/s/068455494288/scratchpad/sites_dev2",
   "seed": 0,
   "min_digits": 2,
   "min_tok": 128,
