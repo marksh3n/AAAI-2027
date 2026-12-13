@@ -107,6 +107,14 @@ def on_cpu(cmds: list):
     _work(cmds)
 
 
+CAPPED_S = 28 * 60
+
+
+@app.function(gpu="H100", image=image, volumes={VOL: vol}, timeout=CAPPED_S)
+def capped_h100(cmds):
+    _work(cmds)
+
+
 @app.function(gpu="H100", image=image, volumes={VOL: vol}, timeout=3600,
               secrets=[modal.Secret.from_dict({"HF_TOKEN": os.environ.get("HF_TOKEN", "")})])
 def judge_h100(cmds):
@@ -124,12 +132,14 @@ def runner(prefix_file, out, rnd, n, ids, gpu, budget, key, extra=()):
 
 @app.local_entrypoint()
 def main(step: str, gpu: str = "h100", budget: float = 0, samples: int = 0, smoke_gpu: str = "", seed: int = 0,
-         prefixes: str = "", temp: float = 0, judge: str = "", problems: str = "problems.jsonl"):
+         prefixes: str = "", temp: float = 0, judge: str = "", problems: str = "problems.jsonl",
+         capped: bool = False):
     """step: smoke | t0 | sources | extract | cuts | bank | status | confidence. samples: source traces per problem.
     smoke_gpu: run the smoke on this GPU instead of the T4 / L4 (e.g. h100 when no L4 is free).
     seed: base of the per-prefix seed stream for sources; a new draw on problems already sampled needs a new seed.
     prefixes: a run_rollouts prefix file in /inputs (src/neusym/prefixes.py), continued --samples times each into
     /outputs/<name>_out.jsonl; temp overrides the spec temperature.
+    capped: run the prefixes step on an H100 killed after 28 minutes (a hard cost cap for small runs; no budget).
     judge: HF id of a judge model; --prefixes is then a comma-separated list of prefix files in /inputs, scored by
     src/neusym/judge.py into /outputs/judge_<model>.jsonl (H100, one hour at most; HF_TOKEN from the local env)."""
     key = f"{step}-{gpu}-{time.strftime('%Y%m%d-%H%M%S')}"
@@ -164,11 +174,12 @@ def main(step: str, gpu: str = "h100", budget: float = 0, samples: int = 0, smok
             raise SystemExit("--samples (source traces per problem) and --budget (Modal credit left, $) are required")
         GPU_FNS[gpu].remote([runner(t0, src, 0, samples, "full", gpu, budget, key, ["--seed", str(seed)])])
     elif step == "prefixes":
-        if not (prefixes and samples and budget):
-            raise SystemExit("--prefixes (file in /inputs), --samples and --budget are required")
+        if not (prefixes and samples and (budget or capped)):
+            raise SystemExit("--prefixes (file in /inputs), --samples and --budget (or --capped) are required")
         extra = ["--seed", str(seed)] + (["--temp", str(temp)] if temp else [])
         out = f"{OUT}/{prefixes.rsplit('.', 1)[0]}_out.jsonl"
-        GPU_FNS[gpu].remote([runner(f"{INP}/{prefixes}", out, 0, samples, "sha", gpu, budget, key, extra)])
+        fn = capped_h100 if capped else GPU_FNS[gpu]
+        fn.remote([runner(f"{INP}/{prefixes}", out, 0, samples, "sha", "h100" if capped else gpu, budget, key, extra)])
     elif step == "judge":
         files = [f"{INP}/{f}" for f in prefixes.split(",")]
         out = f"{OUT}/judge_{judge.split('/')[-1]}.jsonl"
