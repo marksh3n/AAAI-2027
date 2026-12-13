@@ -242,3 +242,10 @@ within-problem AUROC; the §5 probe on E2 targets is kept beside it.
 **Descriptive.** Under the §3 site rules, natural slips (one digit wrong, ≥ 2 digits, reused, not written before)
 occur 8 times in 5,361 finished DeepSeek traces (fresh-600 and E1), 6 of them in traces that end correct
 (`src/neusym/natural_slips_strict.py`): natural errors of this kind are too rare to study without injection.
+
+**Amendment 1b (Dec 13, 15:00, before any of its data).** Crossed authorship across lineages on GSM8K:
+R1-Distill-Llama-8B also authors (4 traces per problem on the 500 GSM8K problems; sites by the §3 rules, the
+one-digit edit swapping the digit-group token that holds the digit, checked canonical; the frozen MATH sites
+rebuild byte-identical under this code). DeepSeek and Qwen3 continue Llama's prefixes. With the GSM8K cell where
+Llama continues DeepSeek's prefixes this gives A(DeepSeek, Llama) = ½[(δ_D|D − δ_D|L) + (δ_L|L − δ_L|D)],
+problem-cluster bootstrap, read as in §3 H2x. Same admission gates as G; reported in G, outside Holm.
