@@ -1,0 +1,32 @@
+{
+ "excluded": {
+  "truncated or no </think>": 37
+ },
+ "skipped": {
+  "written before the claim": 6711,
+  "not a plain integer of enough digits": 5969,
+  "line ends at or after c_p": 755,
+  "value reused on its own line": 470,
+  "value also on the left side": 355,
+  "first reuse beyond the horizon": 264,
+  "edit token missing or outside [min_tok, max_tok]": 160,
+  "no unused edited value": 148
+ },
+ "traces_with_a_site": 355,
+ "sites": 219,
+ "with_benign_partner": 7,
+ "problems": 131,
+ "args": {
+  "sources": "data/fresh/sources.jsonl",
+  "cuts": "results/neusym/cuts.csv",
+  "lists": "mixed,stratum",
+  "out": "/private/tmp/claude-501/s/068455494288/scratchpad/sites_dev",
+  "seed": 0,
+  "min_digits": 2,
+  "min_tok": 128,
+  "max_tok": 16384,
+  "max_gap": 2048,
+  "horizon": 256,
+  "per_problem": 2
+ }
+}
