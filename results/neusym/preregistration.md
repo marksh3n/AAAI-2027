@@ -1,14 +1,16 @@
 # Pre-registration: what a verified error costs, and for whom
 
 **Status: DRAFT, not yet frozen.** Freeze = the commit that removes this line; its hash goes in the submission.
-Open before the freeze (team sign-off): the operand control (§3), stratum 200 (§1), the Holm family (§7),
-thresholds and hosting (§9). Everything else is fixed.
+Team sign-off (Dec 13, 2026): operand control (§3), stratum 200 (§1), Holm family (§7), thresholds and
+hosting (§9) accepted.
 
 **Seen before this file.** (i) Outcomes of the fresh-600 *selection sources* (6 DeepSeek traces per problem,
 `data/fresh/sources.jsonl`, sha256 `8d3aeba2…`), used only to choose problems and cuts. (ii) Counts of eligible
 injection sites and controls in those selection sources (`results/neusym/sites_dev_selection_sources.json`) and
-their natural-slip rates, used only to size the design. (iii) The E1 traces (§1), used only to form prefixes and
-sites. No continuation of any prefix of the problems below exists. Earlier MATH-500 work under another cohort
+their natural-slip rates, used only to size the design. (iii) The E1 traces (§1; `data/neusym/e1_sources.jsonl`, sha256 `a5b46176…`, $2.96),
+used only to form prefixes and sites: G-I passed with 310 sites from 183 problems (`results/neusym/runs/gate_GI.json`);
+prefix files and their hashes in `results/neusym/runs/MANIFEST.sha256`. (iv) Before the freeze, the MATH-500
+Qwen3 transplant smoke (G-T, F1), which uses no listed problem. No continuation of any prefix of the problems below exists. Earlier MATH-500 work under another cohort
 rule informs the expectations and enters no test.
 
 ## 1. Problems, traces, cuts, prefixes
@@ -87,9 +89,8 @@ with the same left side evaluates to d), **propagated** (d′ first; "later repa
 on *operand*, also whether the false claim's value is written before d ("followed the operand"). 50 labels
 audited by hand.
 
-**Gate G-I** (evaluated when E1 completes; at latest Mon Dec 14 21:00): ≥ 300 sites from ≥ 150 problems; 150–299
-sites: run all; < 150: H2 descriptive (fallback F3). Expected from the selection sources: ~290 sites from ~180
-problems, operand controls on 99%.
+**Gate G-I:** ≥ 300 sites from ≥ 150 problems; 150–299 sites: run all; < 150: H2 descriptive (fallback F3).
+**Passed Dec 13:** 310 sites from 183 problems (170 / 98 mixed, 140 / 85 stratum), operand controls on 309.
 
 ### H2b (Holm secondary): does it matter that the false value is reused?
 DeepSeek: φ_consequential − φ_operand > 0, paired by site, problem-cluster bootstrap. Both edits make the same
@@ -189,6 +190,6 @@ S7 (ontology injection) and the SciBench row: not run (decided Dec 13, before an
 Paper order: H2 (H2b, H2x, fate) → monitor audit → H1 → policies. Labels: "baseline-normalised", "peer re-run
 monitors", "peer-reachable share". Analysis code frozen and hashed Wed Dec 16 21:00 after tests on simulated
 data; each primary analysis is one logged run. Deviations are listed in the appendix with reasons.
-**[DECIDE] Thresholds** (0.5 on ρ²_rel; ±0.15 probit; G-C ±0.05/±0.07 and ±0.05 probit; ±5 points; D bounds
-≥ 0.15): proposed in the plan; accepted on ____ by ____.
-**[DECIDE] Hosting:** this commit's hash in the supplementary zip, plus an OSF anonymous view-only copy if made.
+**Thresholds** (0.5 on ρ²_rel; ±0.15 probit; G-C ±0.05/±0.07 and ±0.05 probit; ±5 points; D bounds ≥ 0.15):
+accepted Dec 13, 2026 by Siddhant Arora for the team.
+**Hosting:** this commit's hash, stated in the paper and the supplementary material.

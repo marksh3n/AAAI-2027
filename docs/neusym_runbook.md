@@ -1,53 +1,58 @@
-# NeusymBridge runs: who runs what, in which order
+# NeusymBridge runs for teammates (Dec 13)
 
-Every run below is one `modal run` on your own Modal account. Each run has its own spend ledger, so `--budget` is
-the cap **for that run**, not your credit: the guard stops starting new prefixes at budget − $2 and stops
-everything at budget − $0.50. Never let the sum of the hard stops of runs going at once exceed your credit.
+Everything is on branch `siddhant/neusym-v6`. Each line is one `modal run` on **your own** Modal account.
+`--budget` caps that run only: the guard stops admitting work at budget − $2 and kills the run at
+budget − $0.50. Never start runs whose hard stops add up to more than your credit. Costs are estimates from the
+E1 trace lengths ($0.23/M tokens DeepSeek, $0.68/M Qwen3 at an assumed ×1.3 length; the Qwen3 smoke running now
+will correct the Qwen3 numbers).
 
-Setup once: `uv tool install modal && modal setup`, then from the repo root on branch `siddhant/neusym-v6`.
+## Setup (once)
 
 ```bash
-ds()   { E0_TAG=-neusym "$@"; }                         # DeepSeek app, volume e0-r1-1-5b-neusym
-qwen() { E0_MODEL=qwen3-1.7b E0_TAG=-neusym "$@"; }      # Qwen3 app,   volume e0-qwen3-1-7b-neusym
-modal volume create e0-r1-1-5b-neusym; modal volume create e0-qwen3-1-7b-neusym
-put()  { modal volume put --force "$1" "$2" "/inputs/$(basename "$2")"; }   # put <volume> <local file>
+git fetch origin && git checkout siddhant/neusym-v6
+uv tool install modal && modal setup
+cd results/neusym/runs && for f in *.jsonl.gz; do gunzip -kf "$f"; done && shasum -a 256 -c MANIFEST.sha256 && cd -
+# every line must print OK
+ds()   { E0_TAG=-neusym "$@"; }                          # DeepSeek: app/volume e0-r1-1-5b-neusym
+qwen() { E0_MODEL=qwen3-1.7b E0_TAG=-neusym "$@"; }       # Qwen3:    app/volume e0-qwen3-1-7b-neusym
+put()  { modal volume put --force "$1" "$2" "/inputs/${3:-$(basename "$2")}"; }   # put <volume> <file> [name]
+modal volume create e0-r1-1-5b-neusym; modal volume create e0-qwen3-1-7b-neusym   # "already exists" is fine
+R=results/neusym/runs
 ```
 
-Costs are estimates from the selection traces' remaining lengths at $0.23/M (DeepSeek) and $0.68/M (Qwen3,
-×1.3 length, a guess the smoke replaces). Send back each run's `/outputs/*_out.jsonl` and its `.ledger.json`
-(`modal volume get <volume> /outputs ./out_<name>`).
+Use `--detach` and keep the terminal open until the run prints its app URL; it then runs without you.
+When a run ends, send back its outputs: `modal volume get <volume> /outputs ./out_<run>` and share the folder
+(the `*_out.jsonl` and `*.ledger.json` files).
 
-## Tonight, before 21:00: smokes (MATH-500 only, allowed before the pre-registration)
+## A. Now (MATH-500 smokes; allowed before the 21:00 freeze)
 
-| # | Run | Command | Hard stop | Est. |
+| # | Run | Commands | --budget | Est. |
 |---|---|---|---|---|
-| S1 | **G-T** Qwen3 transplant smoke, 20 prefixes × 6 | `put e0-qwen3-1-7b-neusym results/neusym/smoke/transplant_peer.jsonl`<br>`qwen modal run --detach scripts/replication_modal.py --step prefixes --prefixes transplant_peer.jsonl --samples 6 --budget 4.5` | $4.00 | ~$1 |
-| S2 | DeepSeek on the same 20 (|r_P − r_M|, informational) | `put e0-r1-1-5b-neusym results/neusym/smoke/transplant_author.jsonl`<br>`ds modal run --detach scripts/replication_modal.py --step prefixes --prefixes transplant_author.jsonl --samples 6 --budget 3` | $2.50 | ~$0.4 |
-| S3 | Injection smoke, 10 sites × 3 versions, both models | `put` `inject_author.jsonl` / `inject_peer.jsonl` from `results/neusym/smoke/`, then the same step with `--prefixes inject_author.jsonl` (ds) and `inject_peer.jsonl` (qwen), `--samples 6 --budget 3` each | $2.50 each | ~$1.5 |
+| A1 | DeepSeek on the 20 smoke prefixes (G-T companion) | `put e0-r1-1-5b-neusym results/neusym/smoke/transplant_author.jsonl smoke_transplant_author.jsonl`<br>`ds modal run --detach scripts/replication_modal.py --step prefixes --prefixes smoke_transplant_author.jsonl --samples 6 --budget 3` | 3 | ~$0.5 |
+| A2 | Injection smoke, 10 sites × 3 versions, author | `put e0-r1-1-5b-neusym results/neusym/smoke/inject_author.jsonl smoke_inject_author.jsonl`<br>`ds modal run --detach scripts/replication_modal.py --step prefixes --prefixes smoke_inject_author.jsonl --samples 6 --budget 3` | 3 | ~$0.5 |
+| A3 | Injection smoke, peer | `put e0-qwen3-1-7b-neusym results/neusym/smoke/inject_peer.jsonl smoke_inject_peer.jsonl`<br>`qwen modal run --detach scripts/replication_modal.py --step prefixes --prefixes smoke_inject_peer.jsonl --samples 6 --budget 3` | 3 | ~$1 |
+| A4 | Judge parse-rate check, 24B | `put e0-r1-1-5b-neusym results/neusym/smoke/problems.jsonl smoke_problems.jsonl` (A1, A2 uploads first)<br>`ds modal run scripts/replication_modal.py --step judge --judge mistralai/Mistral-Small-24B-Instruct-2501 --prefixes smoke_transplant_author.jsonl,smoke_inject_author.jsonl --problems smoke_problems.jsonl` | 1 h cap | ~$0.5 |
+| A5 | Judge parse-rate check, 8B (gated: accept the Llama 3.1 licence on HF first) | `HF_TOKEN=<your HF token>` in front of the A4 command, with `--judge meta-llama/Llama-3.1-8B-Instruct` | 1 h cap | ~$0.3 |
 
-| S4 | Judge prompt check on MATH-500 (parse rate only), both judges | `put` the four smoke files, then `ds modal run scripts/replication_modal.py --step judge --judge mistralai/Mistral-Small-24B-Instruct-2501 --prefixes transplant_author.jsonl,inject_author.jsonl --problems problems.jsonl` (put `results/neusym/smoke/problems.jsonl` too); again with `--judge meta-llama/Llama-3.1-8B-Instruct` and `HF_TOKEN=<your token>` in front (Llama is gated: accept its licence on HF first) | 1 h timeout ≈ $4.40 | ~$0.5 each |
+## B. After Siddhant posts the pre-registration freeze hash tonight (not before)
 
-G-T passes if: ≥ 95% of continuations end parseably or at the cap; $/M ≤ 0.75; mean r_P ≤ 0.95 (else F1:
-R1-Distill-Llama-8B is the peer). Injection smoke passes if ≥ 95% parseable, both models, all versions.
+In this order; if money runs out, stop at a line and say which.
 
-## After the pre-registration commit (tonight, after 21:00): confirmatory runs, in priority order
+| # | Run | Upload, then run | --budget | Est. |
+|---|---|---|---|---|
+| B1 | **I1 author** (H2, H2b): 310 sites × 3 versions | `put e0-r1-1-5b-neusym $R/inject_author.jsonl`<br>`ds modal run --detach scripts/replication_modal.py --step prefixes --prefixes inject_author.jsonl --samples 6 --budget 9.5` | 9.5 | ~$7 |
+| B2 | **I1 peer** (H2): clean + consequential | `put e0-qwen3-1-7b-neusym $R/inject_peer_2v.jsonl`<br>`qwen modal run --detach scripts/replication_modal.py --step prefixes --prefixes inject_peer_2v.jsonl --samples 6 --budget 21` | 21 | ~$17 |
+| B3 | **E13** Qwen3's own traces, 168 mixed problems (H1 stratum; H2x sites) | `modal volume put --force e0-qwen3-1-7b-neusym results/neusym/mixed_problems.jsonl /inputs/problems.jsonl`<br>`qwen modal run scripts/replication_modal.py --step t0`<br>`qwen modal run --detach scripts/replication_modal.py --step sources --samples 6 --budget 9` | 9 | ~$6 |
+| B4 | **E2** DeepSeek re-runs at c_p (H1) | `put e0-r1-1-5b-neusym $R/e2.jsonl`<br>`ds modal run --detach scripts/replication_modal.py --step prefixes --prefixes e2.jsonl --samples 6 --budget 8` | 8 | ~$6 |
+| B5 | **E3** Qwen3 continues the same prefixes (H1) | `put e0-qwen3-1-7b-neusym $R/e3.jsonl`<br>`qwen modal run --detach scripts/replication_modal.py --step prefixes --prefixes e3.jsonl --samples 6 --budget 25` | 25 | ~$21 |
+| B6 | **E2-stratum** (population D, reviewer Q4) | `put e0-r1-1-5b-neusym $R/e2_stratum.jsonl`, then B4's command with `--prefixes e2_stratum.jsonl --budget 5` | 5 | ~$3 |
+| B7 | **Judges** on all prefixes (reviewer Q3) | `put e0-r1-1-5b-neusym results/neusym/e1_problems.jsonl`, then A4 / A5 with `--prefixes e2.jsonl,inject_author.jsonl --problems e1_problems.jsonl` | 1 h cap each | ~$1–2 each |
+| B8 | **E3c** DeepSeek at T 1.0 from text (H1 anchor) | `put e0-r1-1-5b-neusym $R/e3c.jsonl`, then B4's command with `--prefixes e3c.jsonl --temp 1.0 --budget 8` | 8 | ~$6 |
+| B9 | I1 peer, operand version (H2b for the peer) | `put e0-qwen3-1-7b-neusym $R/inject_peer_operand.jsonl`, then B2's command with `--prefixes inject_peer_operand.jsonl --budget 11` | 11 | ~$9 |
+| B10 | H2x continuations | files built by Siddhant from B3's output; posted when B3 is back | — | ~$10 |
 
-Prefix files: Siddhant runs `scripts/neusym_build.sh <E1 sources.jsonl>` once E1 is done; it writes every file
-below to `results/neusym/runs/` with `MANIFEST.sha256`, committed before any launch. `put` each file on the
-volume of the model that continues it. Stop at any line if money runs out; the order is the cut order.
-
-| # | Run | Prefix file | Model | K | Hard stop | Est. |
-|---|---|---|---|---|---|---|
-| 1 | **I1 + operand control, author** (H2, H2b) | `inject_author.jsonl` | ds | 6 | $9 | ~$7 |
-| 2 | **I1, peer**, clean + consequential (H2) | `inject_peer_2v.jsonl` | qwen | 6 | $22 | ~$18 |
-| 3 | **E13** Qwen3's own sources, 168 mixed problems (both-mixed stratum, D_P precondition) | `put` `results/neusym/mixed_problems.jsonl` as `/inputs/problems.jsonl`; `qwen modal run scripts/replication_modal.py --step t0`; `qwen modal run --detach ... --step sources --samples 6 --budget 9` | qwen | 6 | $8.50 | ~$7 |
-| 4 | **E2** DeepSeek re-runs at c_p (H1, D_M) | `e2.jsonl` | ds | 6 | $8 | ~$6 |
-| 5 | **E3** Qwen3 transplant at c_p (H1) | `e3.jsonl` | qwen | 6 | $28 | ~$18–24 |
-| 6 | **E3c** DeepSeek at T 1.0 from re-tokenized text (H1 anchor; temperature row) | `e3c.jsonl`, add `--temp 1.0` | ds | 6 | $8 | ~$6 |
-| 7 | **E2-stratum** DeepSeek re-runs on the 200 non-mixed problems (population D, Cvg9 Q4) | `e2_stratum.jsonl` | ds | 6 | $4 | ~$2.5 |
-| 8 | **Judges** on every E2 prefix and injection triple (Cvg9 Q3) | `--step judge --prefixes e2.jsonl,inject_author.jsonl --problems e1_problems.jsonl`, once per judge | — | — | 1 h each | ~$1–2 each |
-| 9 | **H2x** Qwen3-authored sites from run 3: clean + consequential, Qwen3 (ids) and DeepSeek (re-tokenized) | `h2x_author.jsonl` (qwen), `h2x_peer.jsonl` (ds) | both | 6 | $12 / $5 | ~$10 |
-| 10 | I1 peer, operand version (H2b sensitivity) | `inject_peer_operand.jsonl` | qwen | 6 | $11 | ~$9 |
-
-Total for 1–9 ≈ $76–84; past the money stop, cut 9, then 6, then 10. If the G-T smoke prices Qwen3 above the guess, run E3 with at most 3 prefixes per
-problem (`e3_3pp.jsonl`) before cutting anything else.
+B1–B7 ≈ $62–64; all ≈ $87–90. If the Qwen3 smoke shows Qwen3 is dearer than assumed, run B5 with
+`e3_3pp.jsonl` (3 prefixes per problem, ~$17) instead of `e3.jsonl`.
+Two runs on the same volume at once are fine (each writes `/outputs/<input name>_out.jsonl`); don't start the same
+line twice, and never upload a different file under a name a run has already used: the runner resumes into the
+existing output file.

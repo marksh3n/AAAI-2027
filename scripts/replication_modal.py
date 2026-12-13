@@ -141,7 +141,7 @@ def main(step: str, gpu: str = "h100", budget: float = 0, samples: int = 0, smok
     /outputs/<name>_out.jsonl; temp overrides the spec temperature.
     capped: run the prefixes step on an H100 killed after 28 minutes (a hard cost cap for small runs; no budget).
     judge: HF id of a judge model; --prefixes is then a comma-separated list of prefix files in /inputs, scored by
-    src/neusym/judge.py into /outputs/judge_<model>.jsonl (H100, one hour at most; HF_TOKEN from the local env)."""
+    src/neusym/judge.py into /outputs/judge_<model>_<first prefix file>.jsonl (H100, one hour at most; HF_TOKEN from the local env)."""
     key = f"{step}-{gpu}-{time.strftime('%Y%m%d-%H%M%S')}"
     t0, src, cuts, bank, feats = (f"{OUT}/t0.jsonl", f"{OUT}/sources.jsonl", f"{OUT}/cuts.jsonl",
                                   f"{OUT}/bank.jsonl", f"{OUT}/feats")
@@ -182,7 +182,7 @@ def main(step: str, gpu: str = "h100", budget: float = 0, samples: int = 0, smok
         fn.remote([runner(f"{INP}/{prefixes}", out, 0, samples, "sha", "h100" if capped else gpu, budget, key, extra)])
     elif step == "judge":
         files = [f"{INP}/{f}" for f in prefixes.split(",")]
-        out = f"{OUT}/judge_{judge.split('/')[-1]}.jsonl"
+        out = f"{OUT}/judge_{judge.split('/')[-1]}_{prefixes.split(',')[0].rsplit('.', 1)[0]}.jsonl"
         judge_h100.remote([["/root/src/neusym/judge.py", "--prefixes", *files, "--problems", f"{INP}/{problems}",
                             "--judge", judge, "--out", out]])
     elif step == "extract":
