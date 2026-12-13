@@ -170,6 +170,14 @@ precondition or gate fails enters with p = 1.
 - **S5:** κ_M(forced answer) − κ_M(best probe) > 0.
 - Descriptive only: own- vs peer-state probes on D_M (was S3), symbolic commonality and mediated shares.
 
+## 7a. Exploratory analyses and their confirmation route
+
+Any analysis not named here may be run and reported, labelled **exploratory**, with how it was found. An
+exploratory finding becomes **confirmed** only through this route: its exact analysis (code, data subset, test,
+direction, threshold) is committed with a timestamp *before* any batch-2 continuation exists, then run once on
+batch 2 (§1); reported as "found on batch 1, confirmed / not confirmed on batch 2", whatever the result. If
+batch 2 is also used for the §3–§6 tests, those remain as written and the confirmation runs on batch 2 alone.
+
 ## 8. Not run
 
 S7 (ontology injection) and the SciBench row: not run (decided Dec 13, before any of their data existed).
