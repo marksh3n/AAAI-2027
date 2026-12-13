@@ -1,0 +1,138 @@
+# NeusymBridge paper: §1 Introduction and §7 Related work (draft, written before results)
+
+Companion to `NeusymBridge/paper_skeleton.md` (claim, abstract, Figure 1, threats box) and
+`NeusymBridge/method_draft.md` (§2–§5). Results fill [brackets]; each bracket names the pre-registered test that
+fills it. Budget: §1 ≤ 1.0 page, related work ≤ 0.6 page (skeleton §5). Density rule: ≤ 4 numbers per paragraph.
+Every number written out here is from a committed file, listed at the end.
+
+---
+
+## 1 Introduction
+
+Reasoning traces no longer stay with the model that wrote them. A small model drafts and a larger one
+finishes; agents hand partial work to each other; cascades escalate a half-finished attempt; and monitors read
+the trace to decide whether to continue it, branch from it or stop. Each of these handoffs assumes that what a
+partial trace says, right or wrong, means the same to whoever reads it next. We test that assumption on the
+simplest case we can make exact: one wrong number. When a reasoning model writes a result that is provably
+false and then reuses it, how much does that error cost the model that wrote it, how much does it cost a
+different model that continues the same text, and do monitors notice it?
+
+Answering needs two things that natural traces do not give. The first is knowing that the edit *is* an error.
+We use an exact arithmetic checker: it finds a claim "a op b = d" that the author, DeepSeek-R1-Distill-Qwen-1.5B,
+computed correctly and wrote again later, and we change one digit of d, which the checker certifies as false. Such
+slips do happen unprompted, but rarely (8 single-digit slips of a reused value in 5,361 finished traces), so only
+injection can study them at scale. The second is separating the harm of *depending* on a false value from the
+harm of reading text the model would not have written, since hand-made edits are off-policy (Macar et al. 2025).
+For this we change one digit of the claim's operand instead: the claim is now just as false, at the same
+position, but the value the trace goes on to use is still right. Both edits change one token, and the checker
+certifies both.
+
+The author and a peer, Qwen3-1.7B, each continue the clean and both edited prefixes several times, and we
+measure each edit's cost in probit units beyond each continuer's own baseline, so a model that simply solves
+more problems is not credited with robustness it did not show. Crossing authorship, with Qwen3 also writing
+prefixes that both models continue, separates "the model reading its own text" from "the weaker or more fragile
+model". A pre-registered panel repeats the contrast across [n] continuers from four model families (Qwen,
+Llama, Phi, SmolLM; 1.7–8B) and [m] datasets, with Llama-8B also writing prefixes. In every continuation the
+checker tracks the false value: repaired, carried forward or routed around. [H2 sentence: who pays more, latent
+gap with CI.] [H2b sentence: share of the harm that needs the reuse.] [H2x sentence: whether the gap follows
+authorship or the model.] [Fate sentence.]
+
+Certifying an error is not knowing what it costs. We therefore audit the readers a deployment could actually
+use (length, the model's confidence, a forced early answer, a process reward model, LLM judges at 8B and 24B,
+and probes on hidden states) on the same prefix triples: does a reader's score fall as far as the model's
+success does on the consequential edit, and does it stay put on the harmless operand edit? [Monitor sentence:
+sensitivity and operand false alarms.] Finally, without any edit, we ask how much of the author's
+prefix-to-prefix predictability a peer shares. Within a problem, the predictable share of outcome variance (D)
+is an intraclass correlation, its re-run estimate is bounded by a noise ceiling, and two re-runs recover it as
+the Spearman–Brown formula says; we use these classical tools as checks, not contributions. [H1 sentence:
+peer-reachable share W with CI, confirmatory or descriptive per the pre-registration's simulation gate.]
+
+Our contributions are:
+- **A new contrast and measurement.** A checker-certified error transplanted from its author to other
+  continuers, read as harm beyond baseline against a control edit on the same claim, with crossed authorship
+  and the error's checked fate (§3).
+- **A new measurement.** A monitor audit on certified errors that separates noticing an error from knowing its
+  cost (§4).
+- **A check.** The analysis is pre-registered and frozen before any continuation existed (hash in the
+  supplement); problems and cut points come from traces independent of the measured ones; panel cells are
+  admitted by feasibility gates fixed before any outcome, and every admitted cell is reported (§2, §5).
+
+Scope: models of 1.5–8B and arithmetic claims the checker can verify, which occur in [56]% of MATH problems
+([x]% GSM8K, [y]% SciBench, [z]% OlympiadBench).
+
+*(≈ 720 words; one AAAI page holds ≈ 850 with the contribution list. Numbers per paragraph: ¶1 0, ¶2 2, ¶3 0
+outside brackets, ¶4 0, list 0, scope 1.)*
+
+---
+
+## 7 Related work
+
+**Injected errors in a model's own reasoning.** Corrupting one step and letting the model continue is an
+established probe. Jia and Mu (2026) corrupt one step for three models, each continuing its own prefix, and
+find task difficulty explains most of the outcome: easy tasks bypass the error, hard ones propagate it. Phan et
+al. (2026) inject arithmetic errors and find models often still answer correctly; Firke and Walte (2026) find
+one corrupted step raises later errors but most traces still end correct; von Recum et al. (2026) find
+robustness to interventions in a model's own chain of thought grows with scale. Each has the model continue
+its own corrupted text. We move the same certified error to other continuers, set it against a control edit on
+the same claim, and read harm beyond each continuer's baseline.
+
+**Resampling and off-policy edits.** Thought Anchors (Bogdan et al. 2025) measures a sentence's importance
+by resampling continuations, and Thought Branches (Macar et al. 2025) shows that hand-written edits are
+off-policy and can have small, unstable effects compared with resampled ones. The second result is why our
+control edits the same claim: both prefixes are equally off-policy, and only one puts a false value on the
+path the trace was about to take.
+
+**Continuation by another model.** Cheng et al. (2026) transfer chain-of-thought prefixes between models and
+use the receiver's agreement as a stopping signal; this is a peer re-run monitor, and we credit it as one. Lu
+et al. (2025) find that reasoning chains finished by another model often keep their accuracy. A non-archival
+study (therootof3 2026) finds that resampling-based sentence importance measured on one model does not transfer
+to Qwen3-1.7B as the reader. None of these introduces a certified error or compares harm beyond baseline.
+
+**Monitors and within-problem evaluation.** Pooled AUROC of prefix monitors largely measures problem difficulty
+(Bulut 2026; EsfandyariDoulabi et al. 2026, for agents); within a problem, early prefixes rank attempts poorly
+(Srinivasan et al. 2026, for coding agents) and phase-aligned within-question probes help (He et al. 2026).
+Probes can read an imminent mention rather than the final answer, so their capture is a lower bound (Han et
+al. 2026). Process reward models (Lightman et al. 2023; EST-PRM 2026, validated with injected calculation
+errors) score steps; our audit asks a different question: whether a reader's score moves in proportion to what
+a certified error actually costs, and stays put when it costs nothing.
+
+**Symbolic verification of reasoning.** VeriCoT (2025) checks chain-of-thought steps logically, and
+neuro-symbolic PRMs (Zi et al. 2026) use a deterministic verifier as a hard filter on step validity and build
+negatives by symbolic perturbation. Here the checker has a different role: it certifies the intervention,
+fixing exactly what is wrong in the prefix and where, while the neural models' continuations measure what that
+error does.
+
+**Measurement.** D is an intraclass correlation (Shrout and Fleiss 1979), its re-run estimate is limited by a
+noise ceiling, and re-run capture follows Spearman–Brown (Spearman 1910; Brown 1910); generalizability theory
+(Brennan 2001) frames D and the peer-reachable share as variance components, as Hardy et al. (2026) do for
+benchmark scores. Duan (2026) applies a noise ceiling to per-problem RL gains; we apply it to prefixes within a
+problem.
+
+*(≈ 540 words, a little over 0.6 page; first cut if needed: the last two sentences of "Monitors", then Duan.)*
+
+---
+
+## Checks for whoever edits this
+
+- **Numbers in the text and their sources.** 8 slips in 5,361 traces: `results/neusym/natural_slips_strict.json`.
+  56% of MATH problems: skeleton bracket, to be recomputed on E1 (`results/neusym/runs/gate_GI.json`). Four
+  families and 1.7–8B: pre-registration Amendment 1 (commit `2b907e2`). Hash in the supplement: `00c64446`
+  (skeleton §5 and plan §8.5: hash only, no external hosting).
+- **Citations.** All from the opened-page tables in `NeusymBridge/revision_plan_v6.md` §2a and §4. Left out on
+  purpose because they are marked "(verify)" there: Tyen et al. 2023, DeltaBench, Kirin, Cheng et al.'s model
+  list. arXiv ids: Jia & Mu 2609.25366, Phan 2603.16331, Firke & Walte 2612.11852, von Recum 2602.07470,
+  Thought Anchors 2506.19143, Thought Branches 2510.27484, Cheng 2605.28913, Lu 2512.20647, Bulut 2609.03436,
+  EsfandyariDoulabi 2610.05572, Srinivasan 2610.35971, PAIR (He et al.) 2609.36461, Han 2611.11892, EST-PRM
+  2606.00437, VeriCoT 2511.04662, Zi 2608.26329, Hardy 2612.12308, Duan 2610.04978. Already in the shared
+  `refs.bib`: bulut2026problem, bogdan2025anchors, macar2025branches, lightman2023lets, mustahsan2025icc (ICC,
+  optional). The rest need entries.
+- **Lu et al.** lists an author who may conflict (plan §13.4): cite in the third person only, as written.
+- **The LessWrong post** is non-archival; keep the "non-archival" label, or drop the sentence if a reviewer
+  objects.
+- **Not claimed as new** (plan §4 "never claim" list): noise ceilings, ICC, Spearman–Brown, G-theory,
+  within-problem scoring, prefix transplants, peer-agreement monitors, resampling importance, error injection,
+  symbolic perturbation. The contribution bullets claim only the contrast, the audit and the checks.
+- **Own prior work** (the D paper under review elsewhere) is not cited here; if it is, do it in the third person
+  for double-blind review.
+- **H1's status** depends on the bivariate-probit simulation gate (Dec 16): the H1 bracket in ¶4 says
+  "confirmatory or descriptive" for that reason. Keep H1 out of the contribution list unless it passes.
