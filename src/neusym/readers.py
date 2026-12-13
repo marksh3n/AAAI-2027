@@ -1,0 +1,148 @@
+# readers on a prefix file (pre-registration §5), one GPU pass per record, HF transformers:
+#   states   hidden states mean-pooled over the generated prefix up to 40/55/70/85/100% of its length, at layers
+#            n/2 and 3n/4 -> <out>/states.npy (N, 5, 2, d) float16 + <out>/rows.jsonl
+#            confidence over the prefix from the raw distribution: mean entropy, DeepConf token confidence
+#            (mean -log P over the top 20) as its mean, lowest 512-token window and last 512-token window
+#   forced   end the thought and ask for the answer: prefix + "\n</think>\n\nThe final answer is $\boxed{", greedy,
+#            30 tokens, graded by the repo's answers_match -> forced_correct, forced_logp
+#   prm      math-shepherd-mistral-7b-prm (non-Qwen): steps = the prefix's paragraphs, last 3,000 tokens; P(+) at
+#            each step tag -> prm_min, prm_last
+#   python src/neusym/readers.py states|forced|prm --prefixes <file> --model <hf id> --out <dir> [--limit n]
+import argparse, json, os, sys
+
+import numpy as np
+import torch
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [os.path.dirname(HERE)]
+from generate import answers_match, extract_boxed  # noqa: E402
+
+DEPTHS = (0.4, 0.55, 0.7, 0.85, 1.0)
+TOP, WIN, CHUNK = 20, 512, 1024
+FORCE = "\n</think>\n\nThe final answer is $\\boxed{"
+PRM = "peiyi9979/math-shepherd-mistral-7b-prm"
+PRM_TAG, PRM_MAX = "ки", 3000
+
+
+def load(model, dtype):
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    tok = AutoTokenizer.from_pretrained(model)
+    m = AutoModelForCausalLM.from_pretrained(model, torch_dtype=dtype if dev == "cuda" else torch.float32).to(dev).eval()
+    return tok, m, dev
+
+
+def window_min(x, w):
+    if len(x) <= w:
+        return float(np.mean(x))
+    c = np.cumsum(np.insert(x, 0, 0))
+    return float(((c[w:] - c[:-w]) / w).min())
+
+
+@torch.no_grad()
+def states(rec, tok, m, dev):
+    ids = rec["prompt_token_ids"] + rec["prefix_gen_token_ids"]
+    p0, n = len(rec["prompt_token_ids"]), len(rec["prefix_gen_token_ids"])
+    out = m.model(torch.tensor([ids], device=dev), output_hidden_states=True)
+    hs = out.hidden_states
+    L = len(hs) - 1
+    layers = (L // 2, (3 * L) // 4)
+    pooled = np.zeros((len(DEPTHS), len(layers), hs[0].shape[-1]), np.float16)
+    for j, l in enumerate(layers):
+        h = hs[l][0, p0:p0 + n].float()
+        cs = torch.cumsum(h, 0)
+        for i, d in enumerate(DEPTHS):
+            k = max(1, int(round(d * n)))
+            pooled[i, j] = (cs[k - 1] / k).cpu().numpy()
+    last = hs[-1][0]
+    ent, conf = [], []
+    for s in range(p0 - 1, p0 + n - 1, CHUNK):
+        e = min(s + CHUNK, p0 + n - 1)
+        lp = torch.log_softmax(m.lm_head(last[s:e]).float(), -1)
+        ent.append((-(lp.exp() * lp).sum(-1)).cpu().numpy())
+        conf.append((-lp.topk(TOP, -1).values.mean(-1)).cpu().numpy())
+    ent, conf = np.concatenate(ent), np.concatenate(conf)
+    return pooled, {"entropy_mean": float(ent.mean()), "conf_mean": float(conf.mean()),
+                    "conf_lowest_window": window_min(conf, WIN), "conf_last_window": float(conf[-WIN:].mean()),
+                    "layers": list(layers), "n_prefix": n}
+
+
+@torch.no_grad()
+def forced(rec, tok, m, dev):
+    suffix = tok(FORCE, add_special_tokens=False)["input_ids"]
+    ids = rec["prompt_token_ids"] + rec["prefix_gen_token_ids"] + suffix
+    g = m.generate(torch.tensor([ids], device=dev), max_new_tokens=30, do_sample=False, output_scores=True,
+                   return_dict_in_generate=True, pad_token_id=tok.eos_token_id)
+    new = g.sequences[0, len(ids):].tolist()
+    text = tok.decode(new, skip_special_tokens=True)
+    ans = extract_boxed("\\boxed{" + text)
+    lps = [torch.log_softmax(s[0].float(), -1)[t].item() for s, t in zip(g.scores, new)]
+    return {"forced_text": text, "forced_answer": ans, "forced_correct": bool(ans is not None and answers_match(ans, rec["gold_answer"])),
+            "forced_logp": float(np.mean(lps)) if lps else None}
+
+
+@torch.no_grad()
+def prm(rec, tok, m, dev, problem, decode):
+    steps = [s.strip() for s in decode(rec["prefix_gen_token_ids"]).split("\n\n") if s.strip()]
+    body, total = [], 0
+    for s in reversed(steps):
+        k = len(tok(s, add_special_tokens=False)["input_ids"]) + 2
+        if total + k > PRM_MAX and body:
+            break
+        body.insert(0, s.replace(PRM_TAG, ""))
+        total += k
+    text = problem + " " + "".join(f"Step {i + 1}: {s} {PRM_TAG}\n" for i, s in enumerate(body))
+    good, bad = tok.encode("+ -")[1:]
+    tag = tok.encode(PRM_TAG)[-1]
+    ids = torch.tensor([tok.encode(text)], device=dev)
+    logits = m(ids).logits[0][:, [good, bad]].float()
+    p = logits.softmax(-1)[:, 0][ids[0] == tag].cpu().numpy()
+    return {"prm_min": float(p.min()) if len(p) else None, "prm_last": float(p[-1]) if len(p) else None,
+            "prm_steps": int(len(p)), "prm_steps_dropped": len(steps) - len(body)}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("mode", choices=["states", "forced", "prm"])
+    ap.add_argument("--prefixes", required=True)
+    ap.add_argument("--model", help="model whose tokens the prefix ids are (states, forced)")
+    ap.add_argument("--author-model", default="deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B", help="prm: tokenizer of the ids")
+    ap.add_argument("--problems", help="prm: problems jsonl with problem text")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--limit", type=int, default=0)
+    a = ap.parse_args()
+    os.makedirs(a.out, exist_ok=True)
+    recs = [json.loads(l) for l in open(a.prefixes)]
+    recs = recs[:a.limit] if a.limit else recs
+    rows_path = f"{a.out}/{a.mode}.jsonl"
+    done = {json.loads(l)["prefix_id"] for l in open(rows_path)} if os.path.exists(rows_path) else set()
+    if a.mode == "prm":
+        sys.path.insert(0, HERE)
+        import prefixes as PF, sites as SI
+        decode = PF.Decoder(SI.tokenizer(a.author_model)[0])
+        problems = {str(r["problem_id"]): r["problem"] for r in map(json.loads, open(a.problems))}
+        tok, m, dev = load(PRM, torch.bfloat16)
+    else:
+        tok, m, dev = load(a.model, torch.bfloat16)
+    pooled = []
+    with open(rows_path, "w" if a.mode == "states" else "a") as f:
+        for r in recs:
+            if r["prefix_id"] in done and a.mode != "states":
+                continue
+            base = {"prefix_id": r["prefix_id"], "problem_id": r["problem_id"], "version": r.get("version")}
+            if a.mode == "states":
+                v, extra = states(r, tok, m, dev)
+                pooled.append(v)
+            elif a.mode == "forced":
+                extra = forced(r, tok, m, dev)
+            else:
+                extra = prm(r, tok, m, dev, problems[r["problem_id"]], decode)
+            f.write(json.dumps({**base, **extra}) + "\n")
+            f.flush()
+    if a.mode == "states":
+        np.save(f"{a.out}/states.npy", np.stack(pooled))
+    print(f"{a.mode}: {len(recs)} records -> {a.out}")
+
+
+if __name__ == "__main__":
+    main()
