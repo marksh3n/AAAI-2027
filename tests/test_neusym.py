@@ -88,5 +88,12 @@ check("restart frontier: k=1 mean, k=2 tie", f[1] == (0.5, 200.0) and f[2] == (0
 check("branch: cut plus all continuation tokens", PO.branch([(50, [("3", True, 10), ("3", True, 20), ("4", False, 5)])]) == (1.0, 85.0))
 check("interpolate restart at cost", PO.at_cost([f], 300.0) == (0.5, True))
 
+tr = [("3", True, 1000), ("5", False, 9000)]
+check("timeout: long trace replaced by the other", PO.timeout(tr, 5000) == (1.0, (1000 + 5000 + 1000) / 2))
+pb = {"traces": tr, "prefixes": {1: (500, [("5", False, 8000), ("3", True, 900), ("5", False, 7000)])}}
+acc, cost = PO.guided(pb, j=1, cap=4096)
+check("guided: restart when the capped re-run runs long, continue when it finishes",
+      abs(acc - (2 * 1.0 + 0.0) / 3) < 1e-9)
+
 print(f"\n{'all passed' if not fails else f'{len(fails)} FAILED: {fails}'}")
 sys.exit(1 if fails else 0)

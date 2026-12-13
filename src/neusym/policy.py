@@ -63,6 +63,41 @@ def contrast(problems, B=2000, seed=0):
             "ci95": list(np.percentile(boot, [2.5, 97.5])), "p_one_sided": float((boot <= 0).mean()), "n": len(pids)}
 
 
+def guided(problem, j=2, cap=4096, rng=None):
+    # descriptive (Cvg9 Q6): at c_p run j capped re-runs of the prefix; signal = how many finish within the cap
+    # (no gold). continue the original trace if at least one does, else restart with a fresh trace.
+    # problem: {"traces": [(answer, correct, tokens)], "prefixes": {trace index: (cut, [(answer, correct, tokens)])}}
+    # returns (accuracy, mean tokens) averaged over the problem's prefixes and over random re-run subsets
+    tr = problem["traces"]
+    acc, cost = [], []
+    for t, (cut, cont) in problem["prefixes"].items():
+        others = [x for i, x in enumerate(tr) if i != t]
+        for sub in itertools.combinations(range(len(cont)), j):
+            runs = [cont[i] for i in sub]
+            spent = cut + sum(min(c[2], cap) for c in runs)
+            if any(c[2] <= cap for c in runs):
+                acc.append(float(tr[t][1]))
+                cost.append(spent + tr[t][2] - cut)
+            else:
+                acc.append(float(np.mean([o[1] for o in others])))
+                cost.append(spent + np.mean([o[2] for o in others]))
+    return float(np.mean(acc)), float(np.mean(cost))
+
+
+def timeout(traces, limit):
+    # descriptive: abandon a trace at `limit` tokens if unfinished and start one fresh trace (expected over the pool)
+    acc, cost = [], []
+    for i, (a, c, n) in enumerate(traces):
+        if n <= limit:
+            acc.append(float(c))
+            cost.append(n)
+        else:
+            others = [x for k, x in enumerate(traces) if k != i]
+            acc.append(float(np.mean([o[1] for o in others])))
+            cost.append(limit + np.mean([o[2] for o in others]))
+    return float(np.mean(acc)), float(np.mean(cost))
+
+
 def load(e1, e2, e2_out):
     tr = {}
     for r in map(json.loads, open(e1)):
