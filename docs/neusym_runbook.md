@@ -32,9 +32,9 @@ R1-Distill-Llama-8B is the peer). Injection smoke passes if ≥ 95% parseable, b
 
 ## After the pre-registration commit (tonight, after 21:00): confirmatory runs, in priority order
 
-Prefix files are built from E1 (running now) with `src/neusym/sites.py` and `src/neusym/prefixes.py` and committed
-under `results/neusym/runs/` with their hashes before launch. Stop at any line if money runs out; the order is the
-cut order.
+Prefix files: Siddhant runs `scripts/neusym_build.sh <E1 sources.jsonl>` once E1 is done; it writes every file
+below to `results/neusym/runs/` with `MANIFEST.sha256`, committed before any launch. `put` each file on the
+volume of the model that continues it. Stop at any line if money runs out; the order is the cut order.
 
 | # | Run | Prefix file | Model | K | Hard stop | Est. |
 |---|---|---|---|---|---|---|
