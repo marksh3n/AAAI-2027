@@ -69,13 +69,48 @@ CASES = [
 ]
 
 
+def coverage(g, kw, reps, B, seed=0):
+    # coverage of the confirmatory interval: problem-cluster percentile bootstrap of lambda^2
+    rng = np.random.default_rng(seed)
+    probs = np.unique(g)
+    at = {p: np.flatnonzero(g == p) for p in probs}
+    hits, lows = [], []
+    truth = kw["lam"] ** 2
+    for _ in range(reps):
+        yM, yP = world(rng, g, **kw)
+        f = BP.fit(g, yM, yP)
+        lam = []
+        for _ in range(B):
+            pick = rng.choice(probs, len(probs))
+            idx = np.concatenate([at[p] for p in pick])
+            gg = np.concatenate([np.full(len(at[p]), j) for j, p in enumerate(pick)])
+            lam.append(BP.fit(gg, yM[idx], yP[idx], f["x"])["lambda"])
+        sq = np.sign(lam) * np.square(lam)
+        lo, hi = np.percentile(sq, [2.5, 97.5])
+        hits.append(lo <= truth <= hi or (truth == 1.0 and hi >= 0.99))
+        lows.append(lo)
+    return {"coverage": float(np.mean(hits)), "mean_lower": float(np.mean(lows)), "reps": reps, "B": B}
+
+
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--coverage", action="store_true", help="bootstrap coverage on baseline, partial 0.8, everything")
+    ap.add_argument("--boot", type=int, default=200)
     ap.add_argument("--reps", type=int, default=100)
     ap.add_argument("--cases", default="")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     g = design()
+    if a.coverage:
+        res = []
+        for c in CASES:
+            if c["name"] in ("baseline", "partial 0.8", "partial 0.6", "everything"):
+                kw = {k: v for k, v in c.items() if k != "name"}
+                row = {**c, **coverage(g, kw, a.reps, a.boot)}
+                res.append(row)
+                print(json.dumps(row), flush=True)
+        json.dump({"cases": res}, open(a.out, "w"), indent=1)
+        return
     res = []
     for c in CASES:
         if a.cases and c["name"] not in a.cases.split(","):
