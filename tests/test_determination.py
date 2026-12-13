@@ -42,5 +42,46 @@ half = signal + rng.normal(0, 1, len(g))
 check("capture of signal + equal noise is about 1/2", abs(cap(half) - 0.5) < 0.1, round(cap(half), 3))
 check("capture ignores a predictor's per-problem offset", np.isclose(cap(r + 5 * base), cap(r)))
 
+
+def old_total_sums(t):
+    ok = np.stack(t.ok.values).astype(float)
+    out = {}
+    for p, idx in t.groupby("problem_id").indices.items():
+        v, n = ok[idx].ravel(), ok[idx].size
+        out[p] = (len(idx) - 1) * v.mean() * (1 - v.mean()) * n / (n - 1)
+    return pd.Series(out)
+
+
+def clustered(m, K=6, P=300, D=0.4, seed=0):
+    # r = q_p +/- delta_p within each problem, so Var(r) / (Var(r) + E[r(1-r)]) = D exactly
+    rng = np.random.default_rng(seed)
+    q = rng.uniform(0.3, 0.7, P)
+    d = np.sqrt(D * q * (1 - q))
+    g = np.repeat(np.arange(P), m)
+    r = q[g] + d[g] * rng.choice([-1, 1], len(g))
+    t = pd.DataFrame({"problem_id": g, "trace_id": np.arange(len(g))})
+    t["ok"] = list(rng.random((len(g), K)) < r[:, None])
+    return t
+
+
+def mean_d(total, m, reps=300):
+    ds = []
+    for s in range(reps):
+        t = clustered(m, seed=s)
+        A, B, _ = X.halves(t)
+        ds.append(X.sums(t.problem_id.values, A, B).sum() / total(t).sum())
+    return np.mean(ds)
+
+
+for m in (2, 3, 4):
+    new, old = mean_d(X.total_sums, m), mean_d(old_total_sums, m)
+    check(f"D = 0.4 recovered at m = {m}, K = 6", abs(new - 0.4) < 0.01, round(new, 4))
+    check(f"pooled denominator misses D = 0.4 at m = {m}, K = 6", abs(old - 0.4) > 0.01, round(old, 4))
+t = clustered(3)
+A, B, _ = X.halves(t)
+check("halves split K = 6 as 3 + 3", np.allclose(A, np.stack(t.ok.values)[:, :3].mean(1)))
+check("total_sums takes the caller's halves",
+      np.allclose(X.total_sums(t, A, B), X.total_sums(t)) and not np.allclose(X.total_sums(t, B, B), X.total_sums(t)))
+
 print(f"\n{'all passed' if not fails else f'{len(fails)} FAILED: {fails}'}")
 sys.exit(1 if fails else 0)

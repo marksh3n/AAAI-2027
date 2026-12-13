@@ -30,7 +30,7 @@ SLOTS4 = [4, 5, 6, 7]  # layers 12, 16, 20, 24 in acts_B
 
 def d_share(t, A, B, n_boot=2000):
     g = t.problem_id.values
-    fix, tot = sums(g, A, B), total_sums(t)
+    fix, tot = sums(g, A, B), total_sums(t, A, B)
     pids = fix.index.values
     f, o = fix.loc[pids].values, tot.loc[pids].values
     db = (S.problem_draws(len(pids), n_boot, 0) @ f) / (S.problem_draws(len(pids), n_boot, 0) @ o)

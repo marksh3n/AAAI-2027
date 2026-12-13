@@ -1,9 +1,10 @@
 # outcome determination D and linear capture (determination and capture tables, Figure 1): how much of the
 # within-problem outcome variance is already fixed by the prefix at 512 / 2048 / 4096, and how much of that fixed part each prefix-only predictor captures.
-# per problem p, traces i, rollout halves A (samples 0-3) and B (4-7) of prefix i:
+# per problem p, traces i, rollout halves A (first K/2 samples) and B (the rest) of prefix i:
 #   fixed part   Cov_p(r_A, r_B) across p's traces: the variance of the true r_i, since the halves' noise is
 #                independent given the prefix (no binomial correction needed)
-#   total        q(1-q) N/(N-1) over p's N pooled continuations: the variance of one continuation's outcome
+#   total        fixed part + mean_i K/(K-1) r_i(1 - r_i): the variance of one continuation's outcome from a
+#                fresh prefix. pooling p's continuations instead would shrink the fixed part by K(m-1)/(mK-1)
 #   determined   D = sum_p S_fixed / sum_p S_total, each S a within-problem sum of products (ratio of sums;
 #                negatives kept). by the law of total variance, D is the within-problem R^2 ceiling for any
 #                prefix-only predictor of a ROLLOUT outcome (not of the source outcome)
@@ -47,19 +48,19 @@ def sums(g, x, y):
 
 def halves(t):
     ok = np.stack(t.ok.values).astype(float)
-    return ok[:, :4].mean(1), ok[:, 4:].mean(1), ok.mean(1)
+    k = ok.shape[1] // 2
+    return ok[:, :k].mean(1), ok[:, k:].mean(1), ok.mean(1)
 
 
-def total_sums(t):
-    # (n_traces - 1) * unbiased Bernoulli variance of one continuation, per problem, so it sits on the same
-    # footing as the (n - 1)-weighted covariance sums
+def total_sums(t, A=None, B=None):
+    # per problem, (m - 1) * (split-half Var r + mean K/(K-1) r_hat(1 - r_hat)), on the footing of sums()
     ok = np.stack(t.ok.values).astype(float)
-    out = {}
-    for p, idx in t.groupby("problem_id").indices.items():
-        v, n = ok[idx].ravel(), ok[idx].size
-        q = v.mean()
-        out[p] = (len(idx) - 1) * q * (1 - q) * n / (n - 1)
-    return pd.Series(out)
+    if A is None:
+        A, B, _ = halves(t)
+    g = t.problem_id.values
+    K, r = ok.shape[1], ok.mean(1)
+    w = pd.Series(K / (K - 1) * r * (1 - r)).groupby(g)
+    return sums(g, A, B) + (w.count() - 1) * w.mean()
 
 
 def inner_pick(X, y, g, make, grid, score):
