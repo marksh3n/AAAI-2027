@@ -98,6 +98,9 @@ c_p from the median of those traces); clean and consequential versions continued
 the 168 mixed problems: **A = ½[(δ_{M|M} − δ_{M|P}) + (δ_{P|P} − δ_{P|M})] > 0**, bootstrap over problems shared
 by both directions. A > 0 means each model pays more on its own prefixes, which "DeepSeek is more fragile"
 cannot produce; the model main effect ½[(δ_{M|M} + δ_{M|P}) − (δ_{P|P} + δ_{P|M})] is reported beside it.
+Expected yield from Qwen3's MATH-500 traces under these rules (285 sites from 179 of 367 problems, operand
+control on all; `results/neusym/h2x_dev/`): ~130 sites from ~80 of the 168 problems. **Gate:** < 60 problems
+with sites in both directions → H2x descriptive, p = 1 in Holm.
 
 ## 4. H1 (co-primary, reported second): how much of the author's ceiling a peer reaches
 

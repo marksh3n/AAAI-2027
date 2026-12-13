@@ -21,14 +21,14 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), "injection"))
 from inject import candidates, pair_up, seed_of  # noqa: E402
 from slip_scan import MAX_NEW, MODEL, THINK_END, evaluate, find_claims, fmt, normalize, tag_context  # noqa: E402
 
-THINK_END_ID, EOS_ID = 151649, 151643
+THINK_END_ID, EOS_IDS = 151649, (151643, 151645)
 INT = re.compile(r"(?<![\d.])\d+(?![\d.])")
 
 
 class Ids:
     # stored ids of one trace, their char offsets in its text, and the one-digit-swap encoder for candidates()
     def __init__(self, ids, text, tok_bytes, digit_ids):
-        ids = ids[:-1] if ids and ids[-1] == EOS_ID else ids
+        ids = ids[:-1] if ids and ids[-1] in EOS_IDS else ids
         bs = [tok_bytes(i) for i in ids]
         raw = text.encode("utf-8")
         if b"".join(bs) != raw:
@@ -70,9 +70,9 @@ def byte_decoder():
     return {chr(c): b for b, c in zip(bs, cs)}
 
 
-def tokenizer():
+def tokenizer(model=MODEL):
     from transformers import AutoTokenizer
-    tok = AutoTokenizer.from_pretrained(MODEL)
+    tok = AutoTokenizer.from_pretrained(model)
     dec = byte_decoder()
     added = {v: k for k, v in tok.get_added_vocab().items()}
     vocab = tok.convert_ids_to_tokens
@@ -190,12 +190,13 @@ def main():
     ap.add_argument("--cuts", required=True, help="cuts.csv from cuts.py")
     ap.add_argument("--lists", default="mixed,stratum")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--model", default=MODEL, help="tokenizer of the model that wrote the sources")
     for k, v in vars(defaults()).items():
         ap.add_argument(f"--{k.replace('_', '-')}", type=int, default=v)
     a = ap.parse_args()
     cuts = pd.read_csv(a.cuts, dtype={"problem_id": str})
     cuts = cuts[cuts.list.isin(a.lists.split(","))].set_index("problem_id").c_p.to_dict()
-    tok_bytes, digit_ids = tokenizer()
+    tok_bytes, digit_ids = tokenizer(a.model)
     out, stats = select(traces_of(a.sources, set(cuts)), cuts, tok_bytes, digit_ids, a)
     os.makedirs(a.out, exist_ok=True)
     with open(f"{a.out}/sites.jsonl", "w") as f:

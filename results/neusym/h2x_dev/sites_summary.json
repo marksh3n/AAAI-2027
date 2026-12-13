@@ -1,0 +1,35 @@
+{
+ "excluded": {
+  "truncated or no </think>": 19
+ },
+ "skipped": {
+  "not a plain integer of enough digits": 11957,
+  "written before the claim": 6781,
+  "value reused on its own line": 752,
+  "line ends at or after c_p": 747,
+  "value also on the left side": 380,
+  "first reuse beyond the horizon": 265,
+  "edit token missing or outside [min_tok, max_tok]": 90,
+  "written differently from its value": 15,
+  "no unused edited value": 8
+ },
+ "traces_with_a_site": 455,
+ "sites": 285,
+ "with_operand_control": 285,
+ "with_unused_partner": 6,
+ "problems": 179,
+ "args": {
+  "sources": "data/qwen3/sources.jsonl",
+  "cuts": "/private/tmp/claude-501/s/068455494288/scratchpad/qwen_cuts.csv",
+  "lists": "mixed",
+  "out": "/private/tmp/claude-501/s/068455494288/scratchpad/h2x_dev",
+  "model": "Qwen/Qwen3-1.7B",
+  "seed": 0,
+  "min_digits": 2,
+  "min_tok": 128,
+  "max_tok": 16384,
+  "max_gap": 2048,
+  "horizon": 256,
+  "per_problem": 2
+ }
+}

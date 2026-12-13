@@ -13,7 +13,7 @@ FRACS = (0.5, 0.4)
 N_STRATUM, SEED = 200, 0
 
 
-def load(path):
+def load(path, think_end_id=THINK_END_ID):
     rows = []
     for line in open(path):
         r = json.loads(line)
@@ -23,7 +23,7 @@ def load(path):
             ids = s["token_ids"]
             rows.append({"problem_id": str(r["problem_id"]), "trace_id": f"{r['problem_id']}_{s['sample_idx']}",
                          "n_gen": s["n_gen"], "correct": bool(s["correct"]), "truncated": bool(s["truncated"]),
-                         "think_end": ids.index(THINK_END_ID) if THINK_END_ID in ids else None})
+                         "think_end": ids.index(think_end_id) if think_end_id in ids else None})
     return pd.DataFrame(rows)
 
 

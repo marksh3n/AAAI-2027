@@ -16,9 +16,9 @@ import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import sites as SI  # noqa: E402
-from cuts import THINK_END_ID  # noqa: E402
 
 MAX_NEW, PER_PROBLEM = 32768, 4
+THINK_END_IDS = {"deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B": 151649, "Qwen/Qwen3-1.7B": 151668}
 VERSIONS = ("clean", "consequential", "operand", "unused")
 
 
@@ -31,7 +31,7 @@ def traces(path):
         for s in r["samples"]:
             ids = s["token_ids"]
             out[f"{r['problem_id']}_{s['sample_idx']}"] = {
-                "problem_id": str(r["problem_id"]), "ids": ids[:-1] if ids and ids[-1] == SI.EOS_ID else ids,
+                "problem_id": str(r["problem_id"]), "ids": ids[:-1] if ids and ids[-1] in SI.EOS_IDS else ids,
                 "text": s["text"], "n_gen": s["n_gen"], "truncated": bool(s["truncated"])}
     return out
 
@@ -49,8 +49,8 @@ def record(t0, prefix_ids, prefix_id, trace_id, cut, source, **extra):
             **extra}
 
 
-def alive(t, c):
-    return t["n_gen"] > c and THINK_END_ID not in t["ids"][:c]
+def alive(t, c, think_end_id=THINK_END_IDS[SI.MODEL]):
+    return t["n_gen"] > c and think_end_id not in t["ids"][:c]
 
 
 def whole_char_cut(ids, c, tok_bytes):
@@ -65,11 +65,11 @@ def whole_char_cut(ids, c, tok_bytes):
     return c
 
 
-def e2(tr, t0, cuts, tok_bytes, seed=0):
+def e2(tr, t0, cuts, tok_bytes, seed=0, think_end_id=THINK_END_IDS[SI.MODEL]):
     by = {}
     for tid, t in sorted(tr.items()):
         c = cuts.get(t["problem_id"])
-        if c is not None and alive(t, c):
+        if c is not None and alive(t, c, think_end_id):
             by.setdefault(t["problem_id"], []).append(tid)
     out = []
     for p in sorted(by, key=int):
@@ -157,11 +157,12 @@ def main():
     ap.add_argument("--sites")
     ap.add_argument("--peer-t0")
     ap.add_argument("--tokenizer", help="HF id of the continuing model's tokenizer (peer, inject with --peer-t0)")
+    ap.add_argument("--author-model", default=SI.MODEL, help="the model that wrote the --e1 traces")
     ap.add_argument("--tag", default="e3")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     tr, t0 = traces(a.e1), t0s(a.t0)
-    tok_bytes, _ = SI.tokenizer()
+    tok_bytes, _ = SI.tokenizer(a.author_model)
     decode = Decoder(tok_bytes)
     tok = None
     if a.tokenizer:
@@ -169,7 +170,7 @@ def main():
         tok = AutoTokenizer.from_pretrained(a.tokenizer)
     if a.mode == "e2":
         cuts = pd.read_csv(a.cuts, dtype={"problem_id": str})
-        rows = e2(tr, t0, cuts[cuts.list == "mixed"].set_index("problem_id").c_p.to_dict(), tok_bytes)
+        rows = e2(tr, t0, cuts[cuts.list == "mixed"].set_index("problem_id").c_p.to_dict(), tok_bytes, think_end_id=THINK_END_IDS[a.author_model])
         write(rows, a.out)
         moved = sum(r["cut_token_idx"] != r["c_p"] for r in rows)
         print(f"e2: {len(rows)} prefixes from {len({r['problem_id'] for r in rows})} problems, "
