@@ -97,6 +97,7 @@ def main():
     ap.add_argument("--coverage", action="store_true", help="bootstrap coverage on baseline, partial 0.8, everything")
     ap.add_argument("--boot", type=int, default=200)
     ap.add_argument("--reps", type=int, default=100)
+    ap.add_argument("--ratio-slope", action="store_true")
     ap.add_argument("--cases", default="")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
@@ -120,9 +121,9 @@ def main():
         est, cover, width = [], [], []
         for _ in range(a.reps):
             yM, yP = world(rng, g, **kw)
-            f = BP.fit(g, yM, yP)
+            f = BP.fit(g, yM, yP, ratio_slope=a.ratio_slope)
             est.append(f["lambda2"] * np.sign(f["lambda"]))
-            ci = wald(g, yM, yP, f["x"])
+            ci = None if a.ratio_slope else wald(g, yM, yP, f["x"])
             if ci:
                 cover.append(ci[0] <= kw["lam"] <= ci[1] or (kw["lam"] == 1.0 and ci[1] > 0.99))
                 width.append(ci[1] - ci[0])

@@ -22,13 +22,14 @@ from inject import candidates, pair_up, seed_of  # noqa: E402
 from slip_scan import MAX_NEW, MODEL, THINK_END, evaluate, find_claims, fmt, normalize, tag_context  # noqa: E402
 
 THINK_END_ID, EOS_IDS = 151649, (151643, 151645)
+EOS_OF = {"deepseek-ai/DeepSeek-R1-Distill-Llama-8B": (128001,)}
 INT = re.compile(r"(?<![\d.])\d+(?![\d.])")
 
 
 class Ids:
     # stored ids of one trace, their char offsets in its text, and the one-digit-swap encoder for candidates()
-    def __init__(self, ids, text, tok_bytes, digit_ids):
-        ids = ids[:-1] if ids and ids[-1] in EOS_IDS else ids
+    def __init__(self, ids, text, tok_bytes, digit_ids, eos_ids=EOS_IDS):
+        ids = ids[:-1] if ids and ids[-1] in eos_ids else ids
         bs = [tok_bytes(i) for i in ids]
         raw = text.encode("utf-8")
         if b"".join(bs) != raw:
@@ -51,10 +52,14 @@ class Ids:
         if len(edited) != len(self.text) or len(diff) != 1 or not edited[diff[0]].isdigit():
             return [], []
         j = next((k for k, (lo, hi) in enumerate(self.offsets) if lo <= diff[0] < hi), None)
-        if j is None or self.offsets[j] != (diff[0], diff[0] + 1):
+        if j is None:
+            return [], []
+        lo, hi = self.offsets[j]
+        # one token for the digit, or (Llama, Phi: digits grouped in threes) for the digit group holding it
+        if not self.text[lo:hi].isdigit() or edited[lo:hi] not in self.digit_ids:
             return [], []
         out = list(self.ids)
-        out[j] = self.digit_ids[edited[diff[0]]]
+        out[j] = self.digit_ids[edited[lo:hi]]
         return out, self.offsets
 
 
@@ -77,7 +82,15 @@ def tokenizer(model=MODEL):
     added = {v: k for k, v in tok.get_added_vocab().items()}
     vocab = tok.convert_ids_to_tokens
     tok_bytes = lambda i: added[i].encode() if i in added else bytes(dec[c] for c in vocab(i))
-    return tok_bytes, {str(d): tok.convert_tokens_to_ids(str(d)) for d in range(10)}
+    digits = {}
+    for i in range(len(tok)):
+        try:
+            b = tok_bytes(i).decode()
+        except (UnicodeDecodeError, KeyError):
+            continue
+        if b.isascii() and b.isdigit():
+            digits.setdefault(b, i)
+    return tok_bytes, digits
 
 
 def line_end_tok(x, char):
@@ -135,7 +148,7 @@ def trace_site(t, x, c_p, a):
             "unused": p[0]["benign"] if p else None}, why
 
 
-def select(traces, cuts, tok_bytes, digit_ids, a):
+def select(traces, cuts, tok_bytes, digit_ids, a, eos_ids=EOS_IDS):
     why, excluded, by_problem = Counter(), Counter(), {}
     for t in traces:
         c_p = cuts.get(t["problem_id"])
@@ -145,7 +158,7 @@ def select(traces, cuts, tok_bytes, digit_ids, a):
             excluded["truncated or no </think>"] += 1
             continue
         try:
-            x = Ids(t["token_ids"], t["text"], tok_bytes, digit_ids)
+            x = Ids(t["token_ids"], t["text"], tok_bytes, digit_ids, eos_ids)
         except ValueError:
             excluded["ids do not decode to the text"] += 1
             continue
@@ -197,7 +210,7 @@ def main():
     cuts = pd.read_csv(a.cuts, dtype={"problem_id": str})
     cuts = cuts[cuts.list.isin(a.lists.split(","))].set_index("problem_id").c_p.to_dict()
     tok_bytes, digit_ids = tokenizer(a.model)
-    out, stats = select(traces_of(a.sources, set(cuts)), cuts, tok_bytes, digit_ids, a)
+    out, stats = select(traces_of(a.sources, set(cuts)), cuts, tok_bytes, digit_ids, a, EOS_OF.get(a.model, EOS_IDS))
     os.makedirs(a.out, exist_ok=True)
     with open(f"{a.out}/sites.jsonl", "w") as f:
         for r in out:

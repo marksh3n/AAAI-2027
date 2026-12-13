@@ -18,7 +18,8 @@ sys.path.insert(0, HERE)
 import sites as SI  # noqa: E402
 
 MAX_NEW, PER_PROBLEM = 32768, 4
-THINK_END_IDS = {"deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B": 151649, "Qwen/Qwen3-1.7B": 151668}
+THINK_END_IDS = {"deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B": 151649, "Qwen/Qwen3-1.7B": 151668,
+                 "deepseek-ai/DeepSeek-R1-Distill-Llama-8B": 128014}
 VERSIONS = ("clean", "consequential", "operand", "unused")
 
 
