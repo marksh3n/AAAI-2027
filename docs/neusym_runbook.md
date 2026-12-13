@@ -15,8 +15,9 @@ cd results/neusym/runs && for f in *.jsonl.gz; do gunzip -kf "$f"; done && shasu
 # every line must print OK
 ds()   { E0_TAG=-neusym "$@"; }                          # DeepSeek: app/volume e0-r1-1-5b-neusym
 qwen() { E0_MODEL=qwen3-1.7b E0_TAG=-neusym "$@"; }       # Qwen3:    app/volume e0-qwen3-1-7b-neusym
+llama() { E0_MODEL=r1-llama-8b E0_TAG=-neusym "$@"; }    # Llama-8B: app/volume e0-r1-llama-8b-neusym
 put()  { modal volume put --force "$1" "$2" "/inputs/${3:-$(basename "$2")}"; }   # put <volume> <file> [name]
-modal volume create e0-r1-1-5b-neusym; modal volume create e0-qwen3-1-7b-neusym   # "already exists" is fine
+modal volume create e0-r1-1-5b-neusym; modal volume create e0-qwen3-1-7b-neusym; modal volume create e0-r1-llama-8b-neusym   # "already exists" is fine
 R=results/neusym/runs
 ```
 
@@ -49,6 +50,7 @@ In this order; if money runs out, stop at a line and say which.
 | B7 | **Judges** on all prefixes (reviewer Q3) | `put e0-r1-1-5b-neusym results/neusym/e1_problems.jsonl`, then A4 / A5 with `--prefixes e2.jsonl,inject_author.jsonl --problems e1_problems.jsonl` | 1 h cap each | ~$1–2 each |
 | B8 | **E3c** DeepSeek at T 1.0 from text (H1 anchor) | `put e0-r1-1-5b-neusym $R/e3c.jsonl`, then B4's command with `--prefixes e3c.jsonl --temp 1.0 --budget 8` | 8 | ~$6 |
 | B9 | I1 peer, operand version (H2b for the peer) | `put e0-qwen3-1-7b-neusym $R/inject_peer_operand.jsonl`, then B2's command with `--prefixes inject_peer_operand.jsonl --budget 11` | 11 | ~$9 |
+| B9b | **Second, non-Qwen peer** (R1-Distill-Llama-8B) on I1, clean + consequential (reviewer: both models are Qwen-family) | `put e0-r1-llama-8b-neusym $R/inject_llama_2v.jsonl`<br>`llama modal run --detach scripts/replication_modal.py --step prefixes --prefixes inject_llama_2v.jsonl --samples 6 --budget 20` | 20 | ~$12–18 |
 | B10 | H2x continuations | files built by Siddhant from B3's output; posted when B3 is back | — | ~$10 |
 
 ### Readers (monitor audit), after B1/B4 files are on the volumes; ~$1–3 each, 2 h cap each

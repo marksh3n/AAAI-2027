@@ -33,6 +33,8 @@ PROFILES = {
     "qwen3-1.7b": ("Qwen/Qwen3-1.7B", "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e", "bfloat16", 20, 2048, "template"),
     "ministral3-3b": ("mistralai/Ministral-3-3B-Reasoning-2512", "4a36357c811bf511a7b625d132e12f22408aac91",
                       "bfloat16", 19, 3072, "one"),
+    "r1-llama-8b": ("deepseek-ai/DeepSeek-R1-Distill-Llama-8B", "6a6f4aa4197940add57724a7707d069478df56b1",
+                    "bfloat16", 23, 4096, "one"),
 }
 # per-profile stack and prompt. Ministral 3 needs vLLM >= 0.12 and transformers 5; vLLM 0.32.0 pins
 # transformers >= 5.16.1, < 5.20, and loads it the model card's way (Mistral tokenizer, config and weights).
