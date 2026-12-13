@@ -16,8 +16,10 @@ cd results/neusym/runs && for f in *.jsonl.gz; do gunzip -kf "$f"; done && shasu
 ds()   { E0_TAG=-neusym "$@"; }                          # DeepSeek: app/volume e0-r1-1-5b-neusym
 qwen() { E0_MODEL=qwen3-1.7b E0_TAG=-neusym "$@"; }       # Qwen3:    app/volume e0-qwen3-1-7b-neusym
 llama() { E0_MODEL=r1-llama-8b E0_TAG=-neusym "$@"; }    # Llama-8B: app/volume e0-r1-llama-8b-neusym
+phi()   { E0_MODEL=phi4-mini-r E0_TAG=-neusym "$@"; }    # Phi-4-mini-reasoning: e0-phi4-mini-r-neusym
+smol()  { E0_MODEL=smollm3-3b E0_TAG=-neusym "$@"; }     # SmolLM3-3B: e0-smollm3-3b-neusym
 put()  { modal volume put --force "$1" "$2" "/inputs/${3:-$(basename "$2")}"; }   # put <volume> <file> [name]
-modal volume create e0-r1-1-5b-neusym; modal volume create e0-qwen3-1-7b-neusym; modal volume create e0-r1-llama-8b-neusym   # "already exists" is fine
+for v in r1-1-5b qwen3-1-7b r1-llama-8b phi4-mini-r smollm3-3b; do modal volume create e0-$v-neusym; done   # "already exists" is fine
 R=results/neusym/runs
 ```
 
@@ -60,6 +62,7 @@ In this order; if money runs out, stop at a line and say which.
 | R1 | Author states + confidence | `ds modal run --detach scripts/replication_modal.py --step readers --mode states --model deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B --prefixes e2.jsonl,inject_author.jsonl` |
 | R2 | Peer states (Qwen3 reading the same text) | `qwen modal run --detach scripts/replication_modal.py --step readers --mode states --model Qwen/Qwen3-1.7B --prefixes e3.jsonl` |
 | R3 | Forced answer | R1 with `--mode forced` |
+| R5 | **Probe training states** (3,762 prefixes, 8× the old probe's data) | `put e0-r1-1-5b-neusym $R/probe_train_fresh.jsonl; put e0-r1-1-5b-neusym $R/probe_train_e1.jsonl`<br>`ds modal run --detach scripts/replication_modal.py --step readers --mode states --model deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B --prefixes probe_train_fresh.jsonl,probe_train_e1.jsonl` |
 | R4 | PRM (math-shepherd, Mistral-7B) | `put e0-r1-1-5b-neusym results/neusym/e1_problems.jsonl`, then R1 with `--mode prm --problems e1_problems.jsonl` (no `--model`) |
 
 B1–B7 ≈ $62–64; all ≈ $87–90. If the Qwen3 smoke shows Qwen3 is dearer than assumed, run B5 with
@@ -67,3 +70,22 @@ B1–B7 ≈ $62–64; all ≈ $87–90. If the Qwen3 smoke shows Qwen3 is dearer
 Two runs on the same volume at once are fine (each writes `/outputs/<input name>_out.jsonl`); don't start the same
 line twice, and never upload a different file under a name a run has already used: the runner resumes into the
 existing output file.
+
+## C. Generalization panel (pre-registration Amendment 1): more continuers, more datasets
+
+Reviewers' main complaint was scale: one benchmark, two Qwen-lineage models. C adds three non-Qwen continuers
+(Llama, Phi, SmolLM) and three datasets (GSM8K, SciBench, OlympiadBench). **Gates decide which cells run, never
+results**: each step below is cheap and tells us whether the next, dearer step is worth it. Costs for the new
+models are estimates ($0.72/M Llama-8B, ~$0.45/M Phi, ~$0.40/M SmolLM3) until C1 measures them.
+
+| # | Run | Commands | --budget | Est. |
+|---|---|---|---|---|
+| C1 | Smokes, 3 new continuers (10 MATH sites × 2 versions × 6) | `put e0-r1-llama-8b-neusym results/neusym/smoke/smoke_llama8b.jsonl; llama modal run --detach scripts/replication_modal.py --step prefixes --prefixes smoke_llama8b.jsonl --samples 6 --budget 3`<br>same with `phi` / `e0-phi4-mini-r-neusym` / `smoke_phi4.jsonl` and `smol` / `e0-smollm3-3b-neusym` / `smoke_smollm3.jsonl` | 3 each | ~$0.5–1 each |
+| C2 | DeepSeek sources on the 3 new datasets (4 per problem; one volume per dataset) | for d in gsm8k scibench olympiad: `modal volume create e0-r1-1-5b-neusym-$d; E0_TAG=-neusym-$d modal volume put --force e0-r1-1-5b-neusym-$d results/neusym/panel/${d}_problems.jsonl /inputs/problems.jsonl`<br>`E0_TAG=-neusym-$d modal run scripts/replication_modal.py --step t0`<br>`E0_TAG=-neusym-$d modal run --detach scripts/replication_modal.py --step sources --samples 4 --budget 5` | 5 each | GSM8K ~$0.5, SciBench ~$2, Olympiad ~$2–3 |
+| C3 | MATH × Llama-8B (after C1 passes) | `put e0-r1-llama-8b-neusym $R/inject_llama_2v.jsonl`<br>`llama modal run --detach scripts/replication_modal.py --step prefixes --prefixes inject_llama_2v.jsonl --samples 6 --budget 20` | 20 | ~$12–16 |
+| C4 | MATH × Phi-4-mini (after C1) | `put e0-phi4-mini-r-neusym $R/inject_phi4_2v.jsonl`<br>`phi modal run --detach scripts/replication_modal.py --step prefixes --prefixes inject_phi4_2v.jsonl --samples 6 --budget 14` | 14 | ~$8–11 |
+| C5 | MATH × SmolLM3 (after C1) | as C4 with `smol`, `e0-smollm3-3b-neusym`, `inject_smollm3_2v.jsonl` | 12 | ~$7–10 |
+| C6 | Dataset cells: author + continuers on GSM8K, SciBench, OlympiadBench | files built by Siddhant from C2 (`scripts/neusym_build_panel.sh`) and priced from the real trace lengths; GSM8K is short (~$8–12 for all 5 models), SciBench and OlympiadBench dearer | — | posted after C2 |
+
+Order if money is short (Amendment 1): C1, C2 → C3, C4 → GSM8K cells → C5 → SciBench cells → OlympiadBench.
+C1 and C2 together cost under $10 and settle what is feasible; please run them tonight with A/B.

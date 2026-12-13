@@ -204,3 +204,41 @@ data; each primary analysis is one logged run. Deviations are listed in the appe
 **Thresholds** (0.5 on ρ²_rel; ±0.15 probit; G-C ±0.05/±0.07 and ±0.05 probit; ±5 points; D bounds ≥ 0.15):
 accepted Dec 13, 2026 by Siddhant Arora for the team.
 **Hosting:** this commit's hash, stated in the paper and the supplementary material.
+
+## Amendment 1 (Sun Dec 13, 2026, 14:15 America/Edmonton; before any continuation in it exists)
+
+Reason: all three reviewers of the earlier version named scale (one benchmark, Qwen-lineage continuers, small
+probe training sets). Nothing below has been run; no H2, H1 or reader outcome has been seen.
+
+**G. Generalization panel (own family, outside the Holm family of §7).** Author DeepSeek-R1-Distill-Qwen-1.5B.
+Cells = dataset × continuer Q, each the H2 contrast δ_M − δ_Q of §3, same site rules (`sites.py`), cuts (50% of
+the per-problem median length of the dataset's own DeepSeek traces), K = 6, T 0.7, 32,768-token budget.
+- Continuers (pinned in `src/replication/spec.py`): Qwen3-1.7B, **DeepSeek-R1-Distill-Llama-8B** (Llama),
+  **Phi-4-mini-reasoning** (Phi, 3.8B), **SmolLM3-3B** (SmolLM). Prefixes re-tokenized from text; identity checks
+  (one id changed, text echo) pass for all four on I1 (Dec 13).
+- Datasets (`src/neusym/panel_problems.py`, hashes in `results/neusym/panel/`): MATH (I1, the §3 sites), GSM8K
+  (500 test problems, seed 0), SciBench (the 580 problems of Dec 10; graded by `src/scibench/grade.py`, 5%),
+  OlympiadBench OE-TO-maths-en-COMP (370 with one numeric answer). SciBench reverses §8's "not run": the
+  reason is scale; earlier SciBench results (Dec 10) concern D and capture, not injection.
+- **Admission, by feasibility only, fixed now and never revised on outcomes.** A continuer enters a dataset if
+  its 10-site smoke (clean + consequential, K = 6) has ≥ 90% samples finished or parseable, a clean success
+  rate in [0.15, 0.95], and projected cost within the funded budget. A dataset enters if DeepSeek's source
+  accuracy is in [0.25, 0.95], it yields ≥ 100 sites from ≥ 60 problems, and the median trace is ≤ 12,000
+  tokens. Cells are funded in this order and stop when money runs out: MATH × {Llama, Phi}; GSM8K × {Qwen3,
+  Llama, Phi, SmolLM3}; MATH × SmolLM3; SciBench × {Qwen3, Llama, Phi}; OlympiadBench × {Qwen3, Llama}.
+  Every admitted cell is reported; a cell that fails a gate is reported with the gate it failed.
+- **Analysis** (`src/neusym/panel.py`): per cell δ_M − δ_Q with a problem-cluster percentile bootstrap that is
+  shared by all cells of a dataset (B = 2,000); pooled gap = mean over cells, and per continuer and per dataset.
+  Reading: "pooled excess, no contradicting cell" if the pooled lower bound > 0, no cell's upper bound < 0
+  and ≥ 3/4 of cell points > 0; otherwise reported as not shown. The §3 MATH × Qwen3 result stays H2.
+
+**Probe (amends §5).** Training set: 3,762 source prefixes at c_p from 600 problems (`probe_train_fresh`,
+`probe_train_e1`), label = the trace's outcome, centred within problem; a fold's E2 problems are removed from
+training before it is scored (5 folds by problem). Representation chosen by inner grouped CV among PCA-64,
+PCA-256 and the standardized full state, ridge α in {1, …, 10⁵} (PCA-64 alone missed a planted direction in
+simulation, Dec 13). Reported: the learning curve (1/8, 1/4, 1/2, all of the training problems) of capture and
+within-problem AUROC; the §5 probe on E2 targets is kept beside it.
+
+**Descriptive.** Under the §3 site rules, natural slips (one digit wrong, ≥ 2 digits, reused, not written before)
+occur 8 times in 5,361 finished DeepSeek traces (fresh-600 and E1), 6 of them in traces that end correct
+(`src/neusym/natural_slips_strict.py`): natural errors of this kind are too rare to study without injection.
