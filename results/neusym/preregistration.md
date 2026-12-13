@@ -1,6 +1,7 @@
 # Pre-registration: what a verified error costs, and for whom
 
-**Status: DRAFT, not yet frozen.** Freeze = the commit that removes this line; its hash goes in the submission.
+**Frozen Sun Dec 13, 2026**, before any continuation of a listed problem existed. This commit's hash is the
+registration cited in the paper; any later change is a dated amendment listed in the appendix.
 Team sign-off (Dec 13, 2026): operand control (§3), stratum 200 (§1), Holm family (§7), thresholds and
 hosting (§9) accepted.
 
