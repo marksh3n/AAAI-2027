@@ -10,7 +10,7 @@ import pandas as pd
 THINK_END_ID = 151649
 STEP, FLOOR = 256, 512
 FRACS = (0.5, 0.4)
-N_STRATUM, SEED = 65, 0
+N_STRATUM, SEED = 200, 0
 
 
 def load(path):
