@@ -1,0 +1,90 @@
+{
+ "reps": 100,
+ "cases": [
+  {
+   "gap": 0,
+   "lam": 1.0,
+   "slope_sd": 0,
+   "bM": 0.9,
+   "bP": 0.9,
+   "truth_lambda2": 1.0,
+   "mean": 0.9855,
+   "median": 0.998,
+   "sd": 0.0232,
+   "pass": true
+  },
+  {
+   "gap": 0.6,
+   "lam": 1.0,
+   "slope_sd": 0,
+   "bM": 0.9,
+   "bP": 0.9,
+   "truth_lambda2": 1.0,
+   "mean": 0.9874,
+   "median": 0.998,
+   "sd": 0.0251,
+   "pass": true
+  },
+  {
+   "gap": 1.2,
+   "lam": 1.0,
+   "slope_sd": 0,
+   "bM": 0.9,
+   "bP": 0.9,
+   "truth_lambda2": 1.0,
+   "mean": 0.9882,
+   "median": 0.998,
+   "sd": 0.0243,
+   "pass": true
+  },
+  {
+   "gap": 0.6,
+   "lam": 0.8,
+   "slope_sd": 0,
+   "bM": 0.9,
+   "bP": 0.9,
+   "truth_lambda2": 0.6400000000000001,
+   "mean": 0.6814,
+   "median": 0.6734,
+   "sd": 0.0704,
+   "pass": true
+  },
+  {
+   "gap": 0.6,
+   "lam": 1.0,
+   "slope_sd": 0.4,
+   "bM": 0.9,
+   "bP": 0.9,
+   "truth_lambda2": 1.0,
+   "mean": 0.964,
+   "median": 0.986,
+   "sd": 0.0433,
+   "pass": true
+  },
+  {
+   "gap": 0.6,
+   "lam": 1.0,
+   "slope_sd": 0,
+   "bM": 0.9,
+   "bP": 0.55,
+   "truth_lambda2": 1.0,
+   "mean": 0.9752,
+   "median": 0.998,
+   "sd": 0.0493,
+   "pass": true
+  },
+  {
+   "gap": 0.6,
+   "lam": 0.8,
+   "slope_sd": 0.4,
+   "bM": 0.9,
+   "bP": 0.55,
+   "truth_lambda2": 0.6400000000000001,
+   "mean": 0.6667,
+   "median": 0.6579,
+   "sd": 0.1215,
+   "pass": true
+  }
+ ],
+ "pass": true
+}

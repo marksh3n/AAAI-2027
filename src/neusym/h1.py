@@ -51,8 +51,8 @@ def reading(lo, hi):
 
 
 def boot(g, YM, YP, YA=None, B=2000, seed=0):
-    fP = BP.fit(g, YM.sum(1), YP.sum(1))
-    fA = BP.fit(g, YM.sum(1), YA.sum(1)) if YA is not None else None
+    fP = BP.fit(g, YM.sum(1), YP.sum(1), ratio_slope=True)
+    fA = BP.fit(g, YM.sum(1), YA.sum(1), ratio_slope=True) if YA is not None else None
     probs = np.unique(g)
     rows = {p: np.flatnonzero(g == p) for p in probs}
     rng = np.random.default_rng(seed)
@@ -61,16 +61,18 @@ def boot(g, YM, YP, YA=None, B=2000, seed=0):
         pick = rng.choice(probs, len(probs))
         idx = np.concatenate([rows[p] for p in pick])
         gg = np.concatenate([np.full(len(rows[p]), j) for j, p in enumerate(pick)])
-        lp.append(BP.fit(gg, YM[idx].sum(1), YP[idx].sum(1), fP["x"])["lambda"])
+        lp.append(BP.fit(gg, YM[idx].sum(1), YP[idx].sum(1), fP["x"], ratio_slope=True)["lambda"])
         if fA:
-            la.append(BP.fit(gg, YM[idx].sum(1), YA[idx].sum(1), fA["x"])["lambda"])
+            la.append(BP.fit(gg, YM[idx].sum(1), YA[idx].sum(1), fA["x"], ratio_slope=True)["lambda"])
     sq = lambda v: np.sign(v) * np.asarray(v) ** 2
     out = {"peer": {**{k: v for k, v in fP.items() if k != "x"},
-                    "lambda2_ci": list(map(float, np.percentile(sq(lp), [2.5, 97.5])))}}
+                    "lambda2_ci": list(map(float, np.percentile(sq(lp), [2.5, 97.5]))),
+                    "boot_at_bound": float(np.mean(np.abs(lp) > 0.998))}}
     if fA:
         d = sq(la) - sq(lp)
         out["anchor"] = {**{k: v for k, v in fA.items() if k != "x"},
                          "lambda2_ci": list(map(float, np.percentile(sq(la), [2.5, 97.5]))),
+                         "boot_at_bound": float(np.mean(np.abs(la) > 0.998)),
                          "minus_peer": float(fA["lambda2"] - fP["lambda2"]),
                          "minus_peer_ci": list(map(float, np.percentile(d, [2.5, 97.5])))}
     return out
@@ -111,7 +113,7 @@ def main():
         keep = both_mixed(a.peer_sources)
         sel = np.array([probs[j] in keep for j in g])
         gs = np.unique(g[sel], return_inverse=True)[1]
-        f = BP.fit(gs, YM[sel].sum(1), YP[sel].sum(1))
+        f = BP.fit(gs, YM[sel].sum(1), YP[sel].sum(1), ratio_slope=True)
         res["both_mixed"] = {"n_problems": int(gs.max() + 1), "lambda2": f["lambda2"],
                              "agrees": (f["lambda2"] > 0.5) == (res["peer"]["lambda2"] > 0.5)}
         res["share_peer_ceiling"] = float(np.mean([YP[g == j].mean() == 1 for j in np.unique(g)]))

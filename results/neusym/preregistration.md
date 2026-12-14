@@ -249,3 +249,31 @@ one-digit edit swapping the digit-group token that holds the digit, checked cano
 rebuild byte-identical under this code). DeepSeek and Qwen3 continue Llama's prefixes. With the GSM8K cell where
 Llama continues DeepSeek's prefixes this gives A(DeepSeek, Llama) = ½[(δ_D|D − δ_D|L) + (δ_L|L − δ_L|D)],
 problem-cluster bootstrap, read as in §3 H2x. Same admission gates as G; reported in G, outside Holm.
+
+## Amendment 2 (Sun Dec 13, 2026; before any H1 continuation exists): H1's confirmatory estimator
+
+As §4 requires, the bivariate-probit random-effects model was implemented (`src/neusym/biprobit.py`) and put
+through §4's G-C (same 7 cases, 100 reps each, `results/neusym/gc/h1_biprobit_gc.json`). Its fixed-slope form
+failed the two cases with problem-varying slopes drawn independently for the two models (0.880 at truth 1;
+0.553 at 0.64). The form below adds one problem-level random effect on the ratio of the two models' slopes; it
+**passes all 7 cases** (`results/neusym/gc/h1_biprobit_rs_gc.json`: 0.986, 0.987, 0.988, 0.681, 0.964, 0.975,
+0.667 against 1, 1, 1, 0.64, 1, 1, 0.64), and the 4 hardest stress worlds on the real E2 design, including all
+departures at once (`results/neusym/gc/h1_stress_rs.json`; the 14-world stress of the fixed-slope form is in
+`h1_stress.json`). Only simulated data were used; no H1 outcome exists.
+
+- **Model:** y_ki ~ Bin(K, Φ(a_kp + b_kp z_ki)), (a_Mp, a_Pp) bivariate normal (correlation κ), (z_M, z_P)
+  standard bivariate normal with correlation λ, b_Mp = b_M e^(−s e_p / 2), b_Pp = b_P e^(s e_p / 2), e_p ~ N(0, 1);
+  ML by Gauss–Hermite (8 × 8 × 5 nodes for the problem effects, 10 × 10 for z), L-BFGS-B with exact gradients.
+- **Estimand:** λ² (signed λ reported): the share of the author's prefix-level variation that the peer's
+  prefix-level variation shares, net of ability gaps, link and slope differences. It replaces ρ²_rel; §4's
+  ratio is reported descriptively in the appendix with its G-C biases beside it.
+- **Test and rules:** §4's problem-cluster bootstrap (2,000 draws, warm-started), percentile intervals, and
+  §4's decision rules with λ² in place of ρ²_rel "under all three references": (1) lower bound > 0.5 →
+  predominantly shared; (2) upper bound < 0.5 → below threshold, attributed to the author only if the anchor
+  contrast λ²_anchor − λ²_peer has lower bound > 0; (3) else inconclusive; both-mixed stratum must agree in
+  direction. Preconditions unchanged (D_M, D_P lower bounds ≥ 0.15).
+- **Known limit, stated in advance:** when every departure is present at once the estimate is unbiased but
+  imprecise (SD 0.21 vs ~0.07), so an inconclusive reading is a likely outcome in that world; the Wald interval
+  is not used (it is degenerate at λ = 1).
+- **Diagnostic:** the share of bootstrap draws with |λ| > 0.998 (the parameter bound) is reported for the peer
+  and the anchor; a large share means the interval's upper end is the bound, not data.
