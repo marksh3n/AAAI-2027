@@ -1,6 +1,6 @@
 # readers on a prefix file (pre-registration §5), one GPU pass per record, HF transformers:
 #   states   hidden states mean-pooled over the generated prefix up to 40/55/70/85/100% of its length, at layers
-#            n/2 and 3n/4 -> <out>/states.npy (N, 5, 2, d) float16 + <out>/rows.jsonl
+#            n/2 and 3n/4 -> <out>/states.npy (N, 5, 2, d) float16 + <out>/states.jsonl
 #            confidence over the prefix from the raw distribution: mean entropy, DeepConf token confidence
 #            (mean -log P over the top 20) as its mean, lowest 512-token window and last 512-token window
 #   forced   end the thought and ask for the answer: prefix + "\n</think>\n\nThe final answer is $\boxed{", greedy,

@@ -3,7 +3,9 @@
 #   python src/neusym/audit_run.py --e2 e2.jsonl --e2-out e2_out.jsonl --inj inject_author.jsonl \
 #       --inj-out inject_author_out.jsonl --readers name=path:field [...] [--states-e2 dir --states-inj dir] --out audit.json
 # a reader file is jsonl with prefix_id and the field (judge p_yes, forced_correct, prm_min, conf_mean, log_len, ...);
-# --states-* are readers.py states output dirs (states.npy + states.jsonl) for the probe
+# --states-* are readers.py states output dirs (states.npy + states.jsonl) for the probe; --states-train with
+# --train-sources adds the frozen probe (trained on separate source prefixes, R5) and its learning curve;
+# every reader gets a within-problem permutation null (Amendment 5)
 import argparse, json, os, sys
 
 import numpy as np
@@ -13,7 +15,7 @@ sys.path.insert(0, HERE)
 import audit as AU  # noqa: E402
 import h1 as H1  # noqa: E402
 
-DEPTH_FULL = 4
+DEPTHS = {"40": 0, "55": 1, "70": 2, "85": 3, "100": 4}  # §5 registers 40/55/70/85; 100 is extra
 
 
 def scores(path, field):
@@ -70,7 +72,11 @@ def main():
     ap.add_argument("--readers", nargs="*", default=[])
     ap.add_argument("--states-e2")
     ap.add_argument("--states-inj")
+    ap.add_argument("--states-train", help="R5 states of the probe-training prefixes")
+    ap.add_argument("--train-sources", help="comma-separated source files giving each training trace's outcome")
     ap.add_argument("--boot", type=int, default=2000)
+    ap.add_argument("--perm", type=int, default=1000, help="permutations per fixed reader")
+    ap.add_argument("--perm-refit", type=int, default=100, help="permutations for the E2 probe, refitted each time")
     a = ap.parse_args()
     rows, g, Y = natural(list(map(json.loads, open(a.e2))), a.e2_out)
     tri = triple_table(list(map(json.loads, open(a.inj))), a.inj_out)
@@ -79,15 +85,33 @@ def main():
         name, rest = spec.split("=", 1)
         path, field = rest.rsplit(":", 1)
         readers[name] = scores(path, field)
+    Xs, curve = {}, {}
     if a.states_e2:
         S2 = states(a.states_e2)
-        X = np.stack([S2[p["prefix_id"]][DEPTH_FULL].reshape(-1) for p in rows])
-        oof, predict = AU.probe(X, g, Y.mean(1))
-        readers["probe"] = dict(zip([p["prefix_id"] for p in rows], oof))
-        if a.states_inj:
-            SI_ = states(a.states_inj)
-            ks = list(SI_)
-            readers["probe"].update(dict(zip(ks, predict(np.stack([SI_[k][DEPTH_FULL].reshape(-1) for k in ks])))))
+        SI_ = states(a.states_inj) if a.states_inj else {}
+        ST = states(a.states_train) if a.states_train else {}
+        if ST:
+            ok = {}
+            for path in a.train_sources.split(","):
+                for r in map(json.loads, open(path)):
+                    for x in r["samples"]:
+                        ok[f"{r['problem_id']}_{x['sample_idx']}"] = float(bool(x["correct"]))
+            tid = {k: k.split("/")[1] for k in ST}
+            keys = [k for k in ST if tid[k] in ok]
+            pt = np.array([tid[k].rsplit("_", 1)[0] for k in keys])
+            yt = np.array([ok[tid[k]] for k in keys])
+            pe = np.array([str(p["problem_id"]) for p in rows])
+        for dn, di in DEPTHS.items():
+            X = Xs[dn] = np.stack([S2[p["prefix_id"]][di].reshape(-1) for p in rows])
+            oof, predict = AU.probe(X, g, Y.mean(1))
+            readers[f"probe@{dn}"] = dict(zip([p["prefix_id"] for p in rows], oof))
+            if SI_:
+                ks = list(SI_)
+                readers[f"probe@{dn}"].update(dict(zip(ks, predict(np.stack([SI_[k][di].reshape(-1) for k in ks])))))
+            if ST:
+                Xt = np.stack([ST[k][di].reshape(-1) for k in keys])
+                curve[dn], f_frozen = AU.probe_curve(Xt, pt, yt, X, pe, Y)
+                readers[f"probe_frozen@{dn}"] = dict(zip([p["prefix_id"] for p in rows], f_frozen))
     res, fs = {}, {}
     for name, sc in readers.items():
         fs[name] = np.array([sc.get(p["prefix_id"], np.nan) for p in rows])
@@ -104,6 +128,9 @@ def main():
             f = fs[n][idx]
             ok = ~np.isnan(f)
             boot[n].append(AU.capture(np.unique(gg[ok], return_inverse=True)[1], f[ok], Y[idx][ok])[0])
+    for n in readers:
+        refit = (lambda Yp, X=Xs[n.split("@")[1]]: AU.probe(X, g, Yp.mean(1))[0]) if n.startswith("probe@") else None
+        res[n]["perm"] = AU.perm_null(g, fs[n], Y, a.perm_refit if refit else a.perm, refit=refit)
     B = {n: np.array(v) for n, v in boot.items()}
     sd = {n: np.nanstd(B[n]) for n in B}
     ok = [n for n in B if np.isfinite(res[n]["capture"]) and sd[n] > 0]
@@ -111,11 +138,11 @@ def main():
     for n in readers:
         res[n]["capture_ci"] = list(map(float, np.nanpercentile(B[n], [2.5, 97.5])))
         res[n]["capture_upper_simultaneous"] = float(res[n]["capture"] + maxt * sd[n])
-    json.dump({"n_problems": len(probs), "n_prefixes": len(g), "n_sites": len(tri), "readers": res}, open(a.out, "w"),
-              indent=1, default=float)
+    json.dump({"n_problems": len(probs), "n_prefixes": len(g), "n_sites": len(tri), "readers": res,
+               "probe_curve": curve or None}, open(a.out, "w"), indent=1, default=float)
     for n, m in res.items():
         print(f"{n:12s} capture {m['capture']:.3f} [{m['capture_ci'][0]:.3f}, {m['capture_ci'][1]:.3f}] "
-              f"auroc_w {m['auroc_w']:.3f} sens {m.get('sensitivity', np.nan):.2f} false_alarm {m.get('false_alarm', np.nan):.2f}")
+              f"perm p {m['perm']['p']:.3f} auroc_w {m['auroc_w']:.3f} sens {m.get('sensitivity', np.nan):.2f} false_alarm {m.get('false_alarm', np.nan):.2f}")
 
 
 if __name__ == "__main__":

@@ -35,7 +35,8 @@ def table(sites, a, p):
         t = s["trace_id"]
         if all((t, v) in a and (t, v) in p for v in ("clean", "consequential")):
             rows.append([int(s["problem_id"]), a[t, "clean"], a[t, "consequential"], p[t, "clean"], p[t, "consequential"],
-                         a.get((t, "operand"), np.nan), p.get((t, "operand"), np.nan)])
+                         a.get((t, "operand"), np.nan), p.get((t, "operand"), np.nan),
+                         float(s.get("trace_label") == "correct")])
     return np.array(rows, float)
 
 
@@ -79,6 +80,14 @@ def main():
            "H2b": h2b(d, a.boot),
            "rates": {k: float(d[:, i].sum() / (kk * len(d))) for i, (k, kk) in
                      enumerate([("M_clean", kM), ("M_cons", kM), ("P_clean", kP), ("P_cons", kP)], 1)}}
+    by = {}
+    for lab, v in (("source_correct", 1.0), ("source_wrong", 0.0)):
+        x = d[d[:, 7] == v]
+        by[lab] = {"n_sites": len(x)}
+        if len(x) >= 30:
+            cc = H.contrast(x[:, :5], (kM, kP), B=a.boot)
+            by[lab].update(gap=float(cc["gap"]), gap_ci=list(map(float, cc["gap_ci"])))
+    res["H2_by_source_outcome"] = by  # descriptive (Amendment 5)
     json.dump(res, open(a.out, "w"), indent=1)
     print(json.dumps(res, indent=1))
 

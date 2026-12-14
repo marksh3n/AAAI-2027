@@ -91,7 +91,7 @@ class Proj:
         if self.d is None:
             self.mu, self.sd = X.mean(0), X.std(0) + 1e-6
         else:
-            self.p = PCA(min(self.d, len(X) - 1), random_state=self.seed).fit(X)
+            self.p = PCA(min(self.d, len(X) - 1, X.shape[1]), random_state=self.seed).fit(X)
         return self
 
     def transform(self, X):
@@ -171,4 +171,30 @@ def probe_curve(Xt, pt, yt, Xe, pe, Y, fracs=(0.125, 0.25, 0.5, 1.0), dims=(64, 
         out.append({"frac": fr, "train_problems": len(use), "train_prefixes": int(sum(p in use for p in pt)),
                     "capture": float(cap), "sign": float(sign), "auroc_within": float(auroc_within(ge, f, Y.mean(1))),
                     "chosen": [[-1 if b[0] is None else b[0], float(b[1])] for b in chosen]})
-    return out
+    return out, f
+
+
+def within_perm(g, rng):
+    # a permutation of rows that moves rows only within their problem
+    idx = np.arange(len(g))
+    for p in np.unique(g):
+        at = np.flatnonzero(g == p)
+        idx[at] = rng.permutation(at)
+    return idx
+
+
+def perm_null(g, f, Y, n=1000, seed=0, refit=None):
+    # capture of a reader under re-runs shuffled among prefixes of the same problem (difficulty kept, prefix link
+    # broken). refit(Yp) -> scores for readers fitted on the labels (the E2 probe), else f is held fixed.
+    rng = np.random.default_rng(seed)
+    ok = ~np.isnan(f)
+    gi = np.unique(g[ok], return_inverse=True)[1]
+    obs = capture(gi, f[ok], Y[ok])[0]
+    null = []
+    for _ in range(n):
+        Yp = Y[within_perm(g, rng)]
+        fp = refit(Yp) if refit else f
+        null.append(capture(gi, fp[ok], Yp[ok])[0])
+    null = np.array(null)
+    return {"n": n, "refit": refit is not None, "null95": float(np.nanpercentile(null, 95)),
+            "p": float((1 + np.sum(null >= obs)) / (n + 1))}

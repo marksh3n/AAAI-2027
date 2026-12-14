@@ -309,3 +309,50 @@ simulated data sets per cell): at λ² = 0.72 the K = 6 design has SD 0.084 and 
 of runs; K = 12 has SD 0.049, bias +0.011 and 100%; doubling the problems instead (batch 2) gives SD 0.057, bias
 +0.029, at higher cost and with new sources. At λ² = 0.56 no design separates from 0.5 reliably (SD 0.050–0.061);
 that is a property of the threshold, stated as such. If the top-up cannot be funded, H1 is read at K = 6.
+
+## Amendment 5 (Mon Dec 14, 2026, 11:15 America/Edmonton; no B-run, E2, E3, reader or injection output has been downloaded or read by the analysts)
+
+Prompted by the reviews of our predecessor paper at the AAAI-27 Bench2Evidence bridge (accepted Dec 14; reviewers
+w7Eg, HQf6, mDNa), whose criticisms apply to this design. Each item names the review point it answers.
+
+**1. A restart value a monitor could reach (exploratory, analysis fixed here; mDNa).** The hindsight oracle
+(restart iff the source trace failed) uses information no monitor has. `policy.py --reach` reports instead, per E2
+prefix of source trace t at cut c: decide with half A of the K re-runs and a subset D of the problem's other source
+traces (restart iff p̂_A < r̂_D), score with the other half B and the complement E (gain = restart × (r̂_E − p̂_B);
+extra generated tokens = restart × (c + mean tokens of E − mean continuation tokens of B)), cross-fitted over both
+halves and every D/E split, so no decision sees the data that scores it. Reported beside the hindsight oracle and
+random restarts at the same rate, scored the same way; per-problem means, problem-cluster bootstrap (2,000). Read
+as what a monitor that knew each prefix's success probability to within K/2 re-runs would gain under this rule (a
+lower bound for the known-probability rule); generated tokens only (prefill and monitor cost not counted). K = 12
+if the Amendment 4 top-up runs, else 6. Checked on simulated data (`tests/test_reach_perm.py`): it recovers a
+planted value and is centred on zero without one.
+
+**2. A permutation null for every reader (HQf6).** Each reader's capture of D_M gets a null from re-runs shuffled
+among prefixes of the same problem (difficulty kept, prefix link broken): 1,000 permutations for fixed readers,
+100 for the E2-fitted probe, refitted under each. p = (1 + #null ≥ observed)/(n + 1), reported beside the
+bootstrap interval. This replaces the predecessor's single shuffled-label control. Max-T (§5) is unchanged.
+
+**3. Probe depths as registered, and a frozen probe (HQf6; corrects an implementation gap).** §5 registers probes
+at 40/55/70/85% of the prefix; the audit code had used only the full prefix. It now fits each registered depth,
+plus the full prefix labelled as an addition, all inside the max-T bound. At each depth the Amendment 1 probe,
+trained on the separate probe-training prefixes with source outcomes as labels (a fold's E2 problems removed),
+is scored on E2 without seeing any E2 re-run. It is reported first, as the monitor one could deploy; the E2-fitted
+probe stays beside it. No threshold or calibration is fitted on the rows it is scored on (the audit's slope is
+fitted on E2 and applied to injection prefixes).
+
+**4. Populations named, with the less-selected comparison (w7Eg, HQf6).** H1 and E2 use mixed problems and prefixes
+of traces still thinking at c_p (§1); H2 sites come from traces of these problems, most of which ended correct.
+Every claim names its population. D on the E2-stratum (B6) is reported beside the E2 value, and H2 is
+reported descriptively by the source trace's outcome (`H2_by_source_outcome`; an interval only where ≥ 30 sites).
+
+**5. Re-run budget (HQf6).** Checked Dec 14 on every row: author re-runs have the source's 32,768-token total
+(cut + max_tokens); every continuation from text (E3, E3c, peer injection; 1,796 rows) has 32,768 minus its own
+re-tokenized prefix, which differs from the author's cut by 1–3 tokens on 10 rows. Stated in the paper; no change.
+
+**6. Reporting rules (all three reviews).** (a) The abstract states every confirmatory result that fails or is
+inconclusive as prominently as those that pass (mDNa). (b) A result that is not significant is reported with the
+largest effect its interval excludes, never as "no effect" (w7Eg). (c) The main text carries at most one interval
+per claim; every other number goes to tables (w7Eg). (d) D is described as predictability from the prefix, never
+as determination or cause (HQf6). (e) Claims are limited to open models of ≤ 8B parameters on math and science
+questions; public benchmarks may be in training data, which the within-prefix contrasts do not remove (HQf6).
+(f) Readers not tested (attention probes, sequence models over the prefix) are named as untested (w7Eg, HQf6).
