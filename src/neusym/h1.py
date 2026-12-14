@@ -19,14 +19,23 @@ import shared as SH  # noqa: E402
 K = 6
 
 
-def outcomes(path, strip=""):
+def outcomes(paths, strip=""):
+    # comma-separated files are pooled per prefix (a top-up run uses prefix ids "k2/<id>", hence fresh seeds)
     out = {}
-    for r in map(json.loads, open(path)):
-        pid = r["prefix_id"]
-        pid = pid[len(strip):] if strip and pid.startswith(strip) else pid
-        assert len(r["samples"]) == K, pid
-        out[pid] = np.array([bool(s["correct"]) for s in sorted(r["samples"], key=lambda s: s["sample_idx"])], float)
-    return out
+    for path in paths.split(","):
+        for r in map(json.loads, open(path)):
+            pid = r["prefix_id"]
+            pid = pid[len(strip):] if strip and pid.startswith(strip) else pid
+            pid = pid[3:] if pid.startswith("k2/") else pid
+            out.setdefault(pid, []).extend(bool(s["correct"]) for s in sorted(r["samples"], key=lambda s: s["sample_idx"]))
+    return {k: np.array(v, float) for k, v in out.items()}
+
+
+def set_k(*dicts):
+    global K
+    ks = {len(v) for d in dicts if d for v in d.values()}
+    assert len(ks) == 1, f"unequal samples per prefix: {sorted(ks)}"
+    K = BP.K = ks.pop()
 
 
 def arrays(prefixes, M, P):
@@ -61,7 +70,8 @@ def draws(n, B, seed=0):
 
 def fit_chunk(args):
     # one worker's share: lambda for the peer (and the anchor) on each weight row, each fit started at the full-data fit
-    g, yM, yP, yA, xP, xA, W, rs = args
+    g, yM, yP, yA, xP, xA, W, rs, k = args
+    BP.K = k
     lp = [BP.fit(g, yM, yP, xP, ratio_slope=rs, w=w)["lambda"] for w in W]
     la = [BP.fit(g, yM, yA, xA, ratio_slope=rs, w=w)["lambda"] for w in W] if yA is not None else []
     return lp, la
@@ -83,7 +93,7 @@ def boot(g, YM, YP, YA=None, B=2000, seed=0, ratio_slope=True, time_limit=None, 
         lp, la = lambdas
     elif workers > 1 or mapper is not None:
         parts = np.array_split(np.arange(B), max(1, -(-B // chunk_rounds)) if mapper else workers * 4)
-        jobs = [(g, YM.sum(1), YP.sum(1), yA, fP["x"], xA, W[i], rs) for i in parts if len(i)]
+        jobs = [(g, YM.sum(1), YP.sum(1), yA, fP["x"], xA, W[i], rs, K) for i in parts if len(i)]
         lp, la = [], []
         ex = None
         if mapper is None:
@@ -103,7 +113,7 @@ def boot(g, YM, YP, YA=None, B=2000, seed=0, ratio_slope=True, time_limit=None, 
             if time_limit and time.time() - t0 > time_limit:
                 print(f"boot: time limit {time_limit:.0f}s reached after {b} of {B} rounds", file=log, flush=True)
                 break
-            a_, b_ = fit_chunk((g, YM.sum(1), YP.sum(1), yA, fP["x"], xA, W[b:b + 1], rs))
+            a_, b_ = fit_chunk((g, YM.sum(1), YP.sum(1), yA, fP["x"], xA, W[b:b + 1], rs, K))
             lp += a_
             la += b_
             if (b + 1) % 10 == 0 or b + 1 == B:
@@ -145,6 +155,7 @@ def main(argv=None, mapper=None):
     prefixes = list(map(json.loads, open(a.e2)))
     M, P = outcomes(a.e2_out), outcomes(a.e3_out, "e3/")
     A = outcomes(a.e3c_out, "e3c/") if a.e3c_out else None
+    set_k(M, P, A)
     if A:
         prefixes = [p for p in prefixes if p["prefix_id"] in A]
     g, YM, YP, probs = arrays(prefixes, M, P)

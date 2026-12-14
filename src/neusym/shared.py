@@ -15,6 +15,10 @@ from scipy.special import expit, ndtr
 K = 6
 VARIANTS = ("rho2_rel", "rel_raw", "rel_matched")
 SPLITS = [s for s in itertools.combinations(range(K), K // 2) if 0 in s]
+
+
+def splits(k):
+    return SPLITS if k == K else [s for s in itertools.combinations(range(k), k // 2) if 0 in s]
 GRID = (np.arange(160) + 0.5) / 160
 REFS = {
     "probit-normal": (ndtr, stats.norm.ppf(GRID)),
@@ -31,26 +35,28 @@ def wsum(g, x, y, n):
 
 
 def halves(Y, s):
-    o = [j for j in range(K) if j not in s]
+    o = [j for j in range(Y.shape[1]) if j not in s]
     return Y[:, list(s)].mean(1), Y[:, o].mean(1)
 
 
 def rho2(g, YM, YP):
     n = g.max() + 1
     num = den = 0.0
-    for s in SPLITS:
+    S = splits(YM.shape[1])
+    for s in S:
         AM, BM = halves(YM, s)
         AP, BP = halves(YP, s)
         num += wsum(g, AM, AP, n) * wsum(g, BM, BP, n)
         den += wsum(g, AM, BM, n) * wsum(g, AP, BP, n)
-    return num / den, num / len(SPLITS), den / len(SPLITS)
+    return num / den, num / len(S), den / len(S)
 
 
 def d_hat(g, Y):
     n = g.max() + 1
-    fixed = np.mean([wsum(g, *halves(Y, s), n) for s in SPLITS])
+    k = Y.shape[1]
+    fixed = np.mean([wsum(g, *halves(Y, s), n) for s in splits(k)])
     r = Y.mean(1)
-    w = K / (K - 1) * r * (1 - r)
+    w = k / (k - 1) * r * (1 - r)
     m = np.bincount(g, None, n)
     return fixed / (fixed + float(((m - 1) * np.bincount(g, w, n) / m).sum()))
 
@@ -73,7 +79,7 @@ def fit_ref(g, YM, YP, ref):
     w = m - 1
     out = {}
     for k, Y in (("M", YM), ("P", YP)):
-        rbar = (np.bincount(g, Y.sum(1), n) + .5) / (K * m + 1)
+        rbar = (np.bincount(g, Y.sum(1), n) + .5) / (Y.shape[1] * m + 1)
         D = d_hat(g, Y)
         tot = (w * rbar * (1 - rbar)).sum()
 

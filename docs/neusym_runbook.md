@@ -15,9 +15,10 @@ Two people? Person 1 takes tiers 1–2 (H2), person 2 takes tiers 3 and 5 (H1, p
 |---|---|---|---|
 | 1. H2 core | A2, A3, A4, A5 (smokes, ~$2); B1, B2 | ~$26 | $26 |
 | 2. H2 power (Amendment 3) | B1b, B2b | ~$24 | $50 |
-| 3. H1 | B4, B5 (or `e3_3pp.jsonl`, ~$17, if short), B8, B3, B6 | ~$38–42 | ~$90 |
-| 4. Monitors | B7 (after A4/A5 pass); R1–R5 (after B1 and B4 finish) | ~$8–13 | ~$100 |
-| 5. Panel gates | C1, C2, C2b | ~$11 | ~$110 |
+| 3. H1 | B4, B5, B8, B3, B6 | ~$42 | ~$92 |
+| 3b. H1 precision (Amendment 4) | B4b, B5b, B8b | ~$33 | ~$125 |
+| 4. Monitors | B7 (after A4/A5 pass); R1–R5 (after B1 and B4 finish) | ~$8–13 | ~$135 |
+| 5. Panel gates | C1, C2, C2b | ~$11 | ~$145 |
 | Later (Siddhant posts files) | B10 (after B3), C3–C5 (if C1 passes), C6 (priced after C2) | ~$20 + ~$27–37 + TBD | |
 
 Skip B9 and A1. Send back every run's `/outputs` folder (see Setup) as soon as it finishes.
@@ -66,6 +67,7 @@ In this order; if money runs out, stop at a line and say which.
 | B3 | **E13** Qwen3's own traces, 168 mixed problems (H1 stratum; H2x sites) | `modal volume put --force e0-qwen3-1-7b-neusym results/neusym/mixed_problems.jsonl /inputs/problems.jsonl`<br>`qwen modal run scripts/replication_modal.py --step t0`<br>`qwen modal run --detach scripts/replication_modal.py --step sources --samples 6 --budget 9` | 9 | ~$6 |
 | B4 | **E2** DeepSeek re-runs at c_p (H1) | `put e0-r1-1-5b-neusym $R/e2.jsonl`<br>`ds modal run --detach scripts/replication_modal.py --step prefixes --prefixes e2.jsonl --samples 6 --budget 8` | 8 | ~$6 |
 | B5 | **E3** Qwen3 continues the same prefixes (H1) | `put e0-qwen3-1-7b-neusym $R/e3.jsonl`<br>`qwen modal run --detach scripts/replication_modal.py --step prefixes --prefixes e3.jsonl --samples 6 --budget 25` | 25 | ~$21 |
+| B4b–B5b–B8b | **H1 top-up to K = 12** (Amendment 4) | `put e0-r1-1-5b-neusym $R/e2_k2.jsonl; put e0-r1-1-5b-neusym $R/e3c_k2.jsonl; put e0-qwen3-1-7b-neusym $R/e3_k2.jsonl`<br>`ds modal run --detach scripts/replication_modal.py --step prefixes --prefixes e2_k2.jsonl --samples 6 --budget 8`<br>`qwen modal run --detach scripts/replication_modal.py --step prefixes --prefixes e3_k2.jsonl --samples 6 --budget 25`<br>`ds modal run --detach scripts/replication_modal.py --step prefixes --prefixes e3c_k2.jsonl --samples 6 --temp 1.0 --budget 8` | 41 | ~$33 |
 | B6 | **E2-stratum** (population D, reviewer Q4) | `put e0-r1-1-5b-neusym $R/e2_stratum.jsonl`, then B4's command with `--prefixes e2_stratum.jsonl --budget 5` | 5 | ~$3 |
 | B7 | **Judges** on all prefixes (reviewer Q3) | `put e0-r1-1-5b-neusym results/neusym/e1_problems.jsonl`, then A4 / A5 with `--prefixes e2.jsonl,inject_author.jsonl --problems e1_problems.jsonl` | 1 h cap each | ~$1–2 each |
 | B8 | **E3c** DeepSeek at T 1.0 from text (H1 anchor) | `put e0-r1-1-5b-neusym $R/e3c.jsonl`, then B4's command with `--prefixes e3c.jsonl --temp 1.0 --budget 8` | 8 | ~$6 |

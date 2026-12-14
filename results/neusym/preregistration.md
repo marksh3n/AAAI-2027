@@ -298,3 +298,14 @@ unchanged. If the top-up cannot be funded, H2 is read at K = 6 and the power abo
 **H2x likewise at K = 12** (its files are built from E13, not yet run): at the calibrated baselines with ~130
 sites per author, K = 6 gives SD 0.127 and power ≈ 0.40 at A = 0.2; K = 12 gives SD 0.082 and ≈ 0.67. B10 is
 run with 12 samples per prefix.
+
+## Amendment 4 (Sun Dec 13, 2026, 22:30 America/Edmonton; before any E2, E3 or E3c continuation exists)
+
+**H1 at K = 12.** E2, E3 and E3c each get a second run of 6 samples on the same prefixes under new prefix ids
+(`k2/…`, hence fresh seeds; `e2_k2`, `e3_k2`, `e3c_k2` in `results/neusym/runs/`, hashes in the manifest). `h1.py`
+pools the two runs per prefix and refuses unequal sample counts; the model, threshold and reading rules of §4 and
+Amendment 2 are unchanged. Reason (`src/neusym/h1_precision.py`, `results/neusym/gc/h1_precision_{0,1,2}.json`, 40
+simulated data sets per cell): at λ² = 0.72 the K = 6 design has SD 0.084 and bias +0.039 and reads "shared" in 88%
+of runs; K = 12 has SD 0.049, bias +0.011 and 100%; doubling the problems instead (batch 2) gives SD 0.057, bias
++0.029, at higher cost and with new sources. At λ² = 0.56 no design separates from 0.5 reliably (SD 0.050–0.061);
+that is a property of the threshold, stated as such. If the top-up cannot be funded, H1 is read at K = 6.

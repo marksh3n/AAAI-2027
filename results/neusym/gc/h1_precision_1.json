@@ -1,0 +1,27 @@
+{
+ "reps": 40,
+ "cases": [
+  {
+   "design": "K 12",
+   "problems": 168,
+   "prefixes": 584,
+   "K": 12,
+   "truth": 0.5625,
+   "mean": 0.5796,
+   "sd": 0.0498,
+   "width95": 0.195,
+   "share_reads_shared": 0.35
+  },
+  {
+   "design": "K 12",
+   "problems": 168,
+   "prefixes": 584,
+   "K": 12,
+   "truth": 0.7224999999999999,
+   "mean": 0.733,
+   "sd": 0.0493,
+   "width95": 0.193,
+   "share_reads_shared": 1.0
+  }
+ ]
+}

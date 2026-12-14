@@ -1,0 +1,27 @@
+{
+ "reps": 40,
+ "cases": [
+  {
+   "design": "current (168 problems, K 6)",
+   "problems": 168,
+   "prefixes": 584,
+   "K": 6,
+   "truth": 0.5625,
+   "mean": 0.5931,
+   "sd": 0.0614,
+   "width95": 0.241,
+   "share_reads_shared": 0.325
+  },
+  {
+   "design": "current (168 problems, K 6)",
+   "problems": 168,
+   "prefixes": 584,
+   "K": 6,
+   "truth": 0.7224999999999999,
+   "mean": 0.7613,
+   "sd": 0.0836,
+   "width95": 0.328,
+   "share_reads_shared": 0.875
+  }
+ ]
+}

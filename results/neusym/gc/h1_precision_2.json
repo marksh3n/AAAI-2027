@@ -1,0 +1,27 @@
+{
+ "reps": 40,
+ "cases": [
+  {
+   "design": "336 problems (batch 2)",
+   "problems": 336,
+   "prefixes": 1155,
+   "K": 6,
+   "truth": 0.5625,
+   "mean": 0.5872,
+   "sd": 0.0523,
+   "width95": 0.205,
+   "share_reads_shared": 0.325
+  },
+  {
+   "design": "336 problems (batch 2)",
+   "problems": 336,
+   "prefixes": 1155,
+   "K": 6,
+   "truth": 0.7224999999999999,
+   "mean": 0.7512,
+   "sd": 0.0573,
+   "width95": 0.225,
+   "share_reads_shared": 1.0
+  }
+ ]
+}
