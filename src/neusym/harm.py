@@ -43,15 +43,20 @@ def contrast(d, K, B=2000, seed=0):
         x = d[idx]
         kM, kP = K if isinstance(K, tuple) else (K, K)
         fm, fp = fit(x[:, 1], x[:, 2], kM), fit(x[:, 3], x[:, 4], kP)
-        return fm["delta"] - fp["delta"], fm["delta"], fp["delta"], phi(x[:, 1], x[:, 2]), phi(x[:, 3], x[:, 4])
+        bad = sum((not f["ok"]) or abs(f["delta"]) > 5.99 or not 0.051 < f["sigma"] < 4.99 for f in (fm, fp))
+        pm, pp = phi(x[:, 1], x[:, 2]), phi(x[:, 3], x[:, 4])
+        return fm["delta"] - fp["delta"], fm["delta"], fp["delta"], pm, pp, pm - pp, bad
     est = one(np.arange(len(d)))
     probs = np.unique(d[:, 0])
     rows = {p: np.flatnonzero(d[:, 0] == p) for p in probs}
     rng = np.random.default_rng(seed)
     boot = np.array([one(np.concatenate([rows[p] for p in rng.choice(probs, len(probs))])) for _ in range(B)])
     lo, hi = np.percentile(boot[:, 0], [2.5, 97.5])
+    # phi_gap: the plain-loss gap on the same draws; Amendment 6 reads "author/peer pays more" only where it agrees
     return {"gap": est[0], "delta_M": est[1], "delta_P": est[2], "phi_M": est[3], "phi_P": est[4],
-            "gap_ci": [lo, hi], "boot_sd": boot[:, 0].std()}
+            "gap_ci": [lo, hi], "boot_sd": boot[:, 0].std(), "phi_gap": est[5],
+            "phi_gap_ci": list(np.percentile(boot[:, 5], [2.5, 97.5])), "full_fit_flags": int(est[6]),
+            "boot_fits_failed_or_at_bound": float(boot[:, 6].sum() / (2 * B))}
 
 
 def simulate(rng, n_sites, per_problem, K, mu, delta, sigma, u_draw="normal"):

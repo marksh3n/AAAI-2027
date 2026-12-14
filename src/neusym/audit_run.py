@@ -26,9 +26,13 @@ def scores(path, field):
     return out
 
 
-def states(d):
-    ids = [json.loads(l)["prefix_id"] for l in open(f"{d}/states.jsonl")]
-    return dict(zip(ids, np.load(f"{d}/states.npy").astype(np.float32)))
+def states(dirs):
+    # one or more readers.py states dirs, comma-separated (R5 writes one per prefix file)
+    out = {}
+    for d in dirs.split(","):
+        ids = [json.loads(l)["prefix_id"] for l in open(f"{d}/states.jsonl")]
+        out.update(zip(ids, np.load(f"{d}/states.npy").astype(np.float32)))
+    return out
 
 
 def natural(prefixes, out):
@@ -40,11 +44,18 @@ def natural(prefixes, out):
 
 
 def triple_table(inj, out):
-    Y = H1.outcomes(out)
+    # out: the author's injection outputs, comma-separated (K = 6 run and its inj2/ top-up pooled per site/version)
+    succ, n = {}, {}
+    for path in out.split(","):
+        for r in map(json.loads, open(path)):
+            key = tuple(r["prefix_id"].split("/")[-2:])
+            succ[key] = succ.get(key, 0) + sum(bool(x["correct"]) for x in r["samples"])
+            n[key] = n.get(key, 0) + len(r["samples"])
     t = {}
     for p in inj:
-        if p["prefix_id"] in Y:
-            t.setdefault(p["trace_id"], {})[p["version"]] = (p["prefix_id"], Y[p["prefix_id"]].mean())
+        key = (p["trace_id"], p["version"])
+        if key in n:
+            t.setdefault(p["trace_id"], {})[p["version"]] = (p["prefix_id"], succ[key] / n[key])
     return {k: v for k, v in t.items() if "clean" in v and "consequential" in v}
 
 
@@ -73,7 +84,9 @@ def main():
     ap.add_argument("--states-e2")
     ap.add_argument("--states-inj")
     ap.add_argument("--states-train", help="R5 states of the probe-training prefixes")
-    ap.add_argument("--train-sources", help="comma-separated source files giving each training trace's outcome")
+    ap.add_argument("--train-sources", help="tag=file pairs, comma-separated, giving each training trace's outcome by "
+                    "its prefix tag (ptf=fresh sources, pte=E1 sources: trace ids repeat across the two)")
+    ap.add_argument("--forced", default="forced", help="reader name of the forced answer, for S5")
     ap.add_argument("--boot", type=int, default=2000)
     ap.add_argument("--perm", type=int, default=1000, help="permutations per fixed reader")
     ap.add_argument("--perm-refit", type=int, default=100, help="permutations for the E2 probe, refitted each time")
@@ -92,13 +105,14 @@ def main():
         ST = states(a.states_train) if a.states_train else {}
         if ST:
             ok = {}
-            for path in a.train_sources.split(","):
+            for spec in a.train_sources.split(","):
+                tag, path = spec.split("=", 1)
                 for r in map(json.loads, open(path)):
                     for x in r["samples"]:
-                        ok[f"{r['problem_id']}_{x['sample_idx']}"] = float(bool(x["correct"]))
-            tid = {k: k.split("/")[1] for k in ST}
+                        ok[tag, f"{r['problem_id']}_{x['sample_idx']}"] = float(bool(x["correct"]))
+            tid = {k: tuple(k.split("/")[:2]) for k in ST}
             keys = [k for k in ST if tid[k] in ok]
-            pt = np.array([tid[k].rsplit("_", 1)[0] for k in keys])
+            pt = np.array([tid[k][1].rsplit("_", 1)[0] for k in keys])
             yt = np.array([ok[tid[k]] for k in keys])
             pe = np.array([str(p["problem_id"]) for p in rows])
         for dn, di in DEPTHS.items():
@@ -132,6 +146,15 @@ def main():
         refit = (lambda Yp, X=Xs[n.split("@")[1]]: AU.probe(X, g, Yp.mean(1))[0]) if n.startswith("probe@") else None
         res[n]["perm"] = AU.perm_null(g, fs[n], Y, a.perm_refit if refit else a.perm, refit=refit)
     B = {n: np.array(v) for n, v in boot.items()}
+    probes = [n for n in B if n.startswith("probe")]
+    s5 = None
+    if a.forced in B and probes:
+        # S5 (§7): kappa_M(forced answer) - kappa_M(best probe), the best probe chosen within each draw
+        best = lambda caps: max(caps[n] for n in probes)
+        d0 = res[a.forced]["capture"] - best({n: res[n]["capture"] for n in probes})
+        db = B[a.forced] - np.nanmax(np.stack([B[n] for n in probes]), 0)
+        s5 = {"diff": float(d0), "ci95": list(map(float, np.nanpercentile(db, [2.5, 97.5]))),
+              "p_one_sided": float(np.nanmean(db <= 0)), "probes": probes}
     sd = {n: np.nanstd(B[n]) for n in B}
     ok = [n for n in B if np.isfinite(res[n]["capture"]) and sd[n] > 0]
     maxt = np.nanpercentile(np.nanmax(np.stack([(B[n] - res[n]["capture"]) / sd[n] for n in ok]), 0), 95) if ok else np.nan
@@ -139,7 +162,7 @@ def main():
         res[n]["capture_ci"] = list(map(float, np.nanpercentile(B[n], [2.5, 97.5])))
         res[n]["capture_upper_simultaneous"] = float(res[n]["capture"] + maxt * sd[n])
     json.dump({"n_problems": len(probs), "n_prefixes": len(g), "n_sites": len(tri), "readers": res,
-               "probe_curve": curve or None}, open(a.out, "w"), indent=1, default=float)
+               "probe_curve": curve or None, "S5": s5}, open(a.out, "w"), indent=1, default=float)
     for n, m in res.items():
         print(f"{n:12s} capture {m['capture']:.3f} [{m['capture_ci'][0]:.3f}, {m['capture_ci'][1]:.3f}] "
               f"perm p {m['perm']['p']:.3f} auroc_w {m['auroc_w']:.3f} sens {m.get('sensitivity', np.nan):.2f} false_alarm {m.get('false_alarm', np.nan):.2f}")

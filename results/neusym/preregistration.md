@@ -356,3 +356,77 @@ per claim; every other number goes to tables (w7Eg). (d) D is described as predi
 as determination or cause (HQf6). (e) Claims are limited to open models of ≤ 8B parameters on math and science
 questions; public benchmarks may be in training data, which the within-prefix contrasts do not remove (HQf6).
 (f) Readers not tested (attention probes, sequence models over the prefix) are named as untested (w7Eg, HQf6).
+
+## Amendment 6 (Mon Dec 14, 2026; no B-run, E2, E3, reader or injection output has been downloaded or read by the analysts; the commit time is the record)
+
+Prompted by an internal red-team review of the code against this registration (Dec 14). Every item below was
+fixed in code before any output it governs was read.
+
+**1. H2 read on two scales (amends §3's wording, not its test).** A latent-scale gap can come from a baseline
+difference when the probit model is wrong. In simulation at the calibrated design (`src/neusym/h2_misspec.py`,
+`results/neusym/gc/h2_misspec.json`, 200 reps, MC SE ≤ 0.035): with equal baselines and no true gap, δ alone reads
+"author pays more" in 0.02–0.05 of runs; with the author's baseline 0.5 above the peer's and errors that derail a
+share of continuations outright, in 0.18–0.29. Requiring the plain-loss gap φ_M − φ_P (same bootstrap draws) to
+exclude 0 in the same direction brings every such world to ≤ 0.02. The test and its error rate are unchanged;
+the reading is "author (peer) pays more" only if both intervals agree, else "… on the latent scale only (not
+robust to the harm scale)". The price is power where the model is right and baselines differ (gap 0.2: 0.77 by δ,
+0.095 with φ); both readings are reported. The same rule applies to H2x's A (A_φ) and the panel (pooled φ).
+
+**2. Scope of the H2 claim.** H2 says "verified errors" only if the gap keeps its sign on the sites where both
+models' clean continuations reuse the value (fate "reused" in ≥ 50% of each model's clean runs) and on the sites
+from source traces that ended wrong; otherwise "errors on the author's own path". Reported beside it: the gap on
+the 168 mixed problems only (`H2_mixed_only`). All in `src/neusym/h2.py`.
+
+**3. H1's preconditions are enforced in code.** `h1.py` bootstraps D_M and D_P (problem clusters, 2,000) and
+writes "not read" if either lower bound is < 0.15 or the bootstrap stopped early; a disagreeing both-mixed stratum
+appends §4's "not robust to peer difficulty". Failed bootstrap fits are counted and reported, never dropped.
+**Coverage check:** `src/neusym/h1_coverage.py` runs the slope-ratio model with the bootstrap exactly as `h1.py`
+does, at λ² = 0.5 and 0.72, K = 12. If the share of runs read "predominantly shared" at λ² = 0.5 exceeds 0.05 by
+more than 2 MC SE, the bias-corrected percentile interval (`lambda2_ci_bc`, already in the output) replaces the
+percentile interval for the reading. If the check is not run (it needs ~$5–10 of Modal), the percentile interval
+stands and the paper says the coverage was not checked. `src/neusym/h2_coverage.py` does the same for H2
+(`results/neusym/gc/h2_coverage.json`): if the false "author pays more" rate at gap 0 exceeds 0.05 by more than
+2 MC SE, H2's reading uses a bias-corrected interval too.
+
+**4. The secondaries are coded (`src/neusym/secondaries.py`).** H2x: A and the model main effect on the 168 mixed
+problems with A_φ beside them, bootstrap over problems with sites in both directions; gate < 60 → p = 1. The same
+code gives Amendment 1b's A(DeepSeek, Llama). S4: g is isotonic regression (monotone, like §7's monotone spline,
+and needs no knots: the one change), cross-fitted by 5 problem folds; κ_e from independent halves of both models'
+re-runs; probes at the 85% depth; precondition: lower bound of Var(e) ≥ 0.05 of the author's within-problem
+outcome variance, else p = 1. S5 (`audit_run.py`): forced answer minus the best probe, the best taken over every
+probe reader (all depths, E2-fitted and frozen) within each bootstrap draw. Holm (`secondaries.py holm`): a
+missing result or a failed gate enters with p = 1.
+
+**5. Deadline.** Anything registered that is not coded and tested by the code freeze (Wed Dec 16, 21:00) is
+reported as not run; a Holm secondary among them enters with p = 1.
+
+**6. Panel (amends Amendment 1).** The admission gates are now in `panel.py` (a failed cell is reported with its
+gate and left out of the pools). The pools are descriptive. A cell with < 30 informative sites (the continuer's
+clean success > 0) cannot count as non-contradicting: the reading also needs ≥ 3/4 of cells informative and the
+pooled φ lower bound > 0.
+
+**7. S6 at K = 6.** S6 was registered before the Amendment 4 top-up and reads the first E2 run only (`policy.py`
+refuses more). Its descriptive companions (§6) are coded: timeout at 4,096, 8,192 and 16,384 tokens, and the
+restart guided by 1 or 2 re-runs capped at 4,096 tokens (`policy.py --companions`).
+
+**8. Probe details.** States are mean-pooled at layers ⌊L/2⌋ and ⌊3L/4⌋, concatenated (`readers.py`); the
+representation is chosen as in Amendment 1 (PCA-64, PCA-256, full state). Training labels are keyed by the
+training file's tag (`ptf/` fresh, `pte/` E1), because 977 trace ids occur in both files. The audit triples pool
+the injection run and its `inj2/` top-up.
+
+**9. Errata.**
+(a) Amendment 3 quoted K = 12 figures (SD 0.083 vs 0.122, power ≈ 0.63; H2x SD 0.127 → 0.082, power 0.40 → 0.67)
+from a simulation that was never committed. Committed now (`src/neusym/h2_power.py --K/--crossed`, 200 reps per
+case; the K = 6 rerun reproduces `h2_power_calibrated.json` exactly): H2 at K = 6, SD 0.108–0.117 and power
+0.40–0.49 at a 0.2 gap; at K = 12, SD 0.075–0.083, power 0.69–0.73 at 0.2 and 0.93–0.98 at 0.3
+(`results/neusym/gc/h2_power_k12.json`). H2x with 130 sites per author: K = 6, SD 0.109–0.135, power 0.28–0.43 at
+A = 0.2; K = 12, SD 0.078–0.095, power 0.57–0.68 (`h2x_power_k6.json`, `h2x_power_k12.json`). These are δ-only;
+item 1's reading lowers them where baselines differ. Every simulated rate in the paper carries its MC SE.
+(b) Times. The header times of Amendments 1, 3, 4 and 5 are later than their commits, and name
+America/Edmonton (UTC−7) while the commits carry UTC−6; the commits are the record: 1 `2b907e2` Dec 13 14:07, 1b `b783d0f` 14:10, 2 `51df27a` 20:51,
+3 `e129327` 21:24, 4 `ecaccda` 22:06, 5 `206d540` Dec 14 11:14. The runbook committed at 21:27 (`845b28c`) already
+listed the E2/E3/E3c runs, so Amendment 4's "before any continuation exists" is replaced by "before any output
+was downloaded or read"; the start times of those runs on the Modal ledger will be stated in the paper.
+(c) Amendment 5 item 1's token count double-counted the cut: extra generated tokens = restart × (mean tokens of
+E − mean continuation tokens of B). The code had the same error and is fixed.
+(d) Amendment 5 item 6(e): "math and science" becomes "math" unless a SciBench panel cell is admitted and run.

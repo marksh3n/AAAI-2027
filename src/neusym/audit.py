@@ -31,10 +31,16 @@ def wsum(g, x, y):
     return float((centred(g, x) * centred(g, y)).sum())
 
 
+def splits(k):
+    return SPLITS if k == K else [s for s in itertools.combinations(range(k), k // 2) if 0 in s]
+
+
 def capture(g, f, Y):
+    # split-half over all of Y's columns (K = 12 after a top-up uses every re-run)
     num = den = 0.0
-    for s in SPLITS:
-        o = [j for j in range(K) if j not in s]
+    k = Y.shape[1]
+    for s in splits(k):
+        o = [j for j in range(k) if j not in s]
         A, B = Y[:, list(s)].mean(1), Y[:, o].mean(1)
         num += wsum(g, f, A) * wsum(g, f, B)
         den += wsum(g, f, f) * wsum(g, A, B)
@@ -98,7 +104,7 @@ class Proj:
         return (X - self.mu) / self.sd if self.d is None else self.p.transform(X)
 
 
-def probe(X, g, r, folds=5, seed=0, dims=(64, None)):
+def probe(X, g, r, folds=5, seed=0, dims=(64, 256, None)):
     # X: (n, d) pooled states of E2 prefixes; returns out-of-fold scores and a fit on all rows
     Xc = X - np.stack([X[g == p].mean(0) for p in range(g.max() + 1)])[g]
     rc = centred(g, r)

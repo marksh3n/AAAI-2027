@@ -14,10 +14,9 @@ import sys
 sys.path.insert(0, "src/neusym")
 import cuts as C
 src = C.load(sys.argv[1], 151668)
-c = src.groupby("problem_id").n_gen.median().map(lambda m: C.cut_of(m, 0.5))
-al = C.alive(src.n_gen, src.think_end.astype(float), src.problem_id.map(c))
+frac, c, al = C.choose(src)
 c.rename("c_p").to_frame().assign(list="mixed").to_csv(f"{sys.argv[2]}/cuts_qwen3.csv")
-print(f"qwen3 cuts: {len(c)} problems, alive share at 50% {al.mean():.3f}")
+print(f"qwen3 cuts: {len(c)} problems, fraction {frac}, alive share {al.mean():.3f}")
 EOF
 $PY src/neusym/sites.py --sources "$SRC" --cuts $O/cuts_qwen3.csv --lists mixed --model Qwen/Qwen3-1.7B --out $O/sites
 $PY src/neusym/prefixes.py inject --sites $O/sites/sites.jsonl --e1 "$SRC" --author-model Qwen/Qwen3-1.7B --t0 "$QT0" \

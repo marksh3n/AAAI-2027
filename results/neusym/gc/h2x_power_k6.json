@@ -1,0 +1,121 @@
+{
+ "K": 6,
+ "sites": 130,
+ "crossed": true,
+ "reps": 200,
+ "peer_calibration": {
+  "mu": 2.471851878908943,
+  "sd": 2.833214064166329,
+  "source": "results/neusym/smoke/gt/transplant_peer_out.jsonl"
+ },
+ "cases": [
+  {
+   "mu_M": 2.47,
+   "delta_P": 0.4,
+   "gap": 0.0,
+   "mean": 0.0097,
+   "bias": 0.0097,
+   "sd": 0.1089,
+   "share_detected": 0.015
+  },
+  {
+   "mu_M": 2.47,
+   "delta_P": 0.4,
+   "gap": 0.2,
+   "mean": 0.1929,
+   "bias": -0.0071,
+   "sd": 0.1126,
+   "share_detected": 0.43
+  },
+  {
+   "mu_M": 2.47,
+   "delta_P": 0.4,
+   "gap": 0.3,
+   "mean": 0.2914,
+   "bias": -0.0086,
+   "sd": 0.1194,
+   "share_detected": 0.675
+  },
+  {
+   "mu_M": 2.47,
+   "delta_P": 0.8,
+   "gap": 0.0,
+   "mean": 0.0002,
+   "bias": 0.0002,
+   "sd": 0.1302,
+   "share_detected": 0.015
+  },
+  {
+   "mu_M": 2.47,
+   "delta_P": 0.8,
+   "gap": 0.2,
+   "mean": 0.2148,
+   "bias": 0.0148,
+   "sd": 0.1248,
+   "share_detected": 0.395
+  },
+  {
+   "mu_M": 2.47,
+   "delta_P": 0.8,
+   "gap": 0.3,
+   "mean": 0.3143,
+   "bias": 0.0143,
+   "sd": 0.1236,
+   "share_detected": 0.695
+  },
+  {
+   "mu_M": 2.97,
+   "delta_P": 0.4,
+   "gap": 0.0,
+   "mean": -0.0069,
+   "bias": -0.0069,
+   "sd": 0.1263,
+   "share_detected": 0.02
+  },
+  {
+   "mu_M": 2.97,
+   "delta_P": 0.4,
+   "gap": 0.2,
+   "mean": 0.2045,
+   "bias": 0.0045,
+   "sd": 0.1333,
+   "share_detected": 0.38
+  },
+  {
+   "mu_M": 2.97,
+   "delta_P": 0.4,
+   "gap": 0.3,
+   "mean": 0.3059,
+   "bias": 0.0059,
+   "sd": 0.1334,
+   "share_detected": 0.635
+  },
+  {
+   "mu_M": 2.97,
+   "delta_P": 0.8,
+   "gap": 0.0,
+   "mean": 0.0007,
+   "bias": 0.0007,
+   "sd": 0.1345,
+   "share_detected": 0.035
+  },
+  {
+   "mu_M": 2.97,
+   "delta_P": 0.8,
+   "gap": 0.2,
+   "mean": 0.1915,
+   "bias": -0.0085,
+   "sd": 0.1306,
+   "share_detected": 0.28
+  },
+  {
+   "mu_M": 2.97,
+   "delta_P": 0.8,
+   "gap": 0.3,
+   "mean": 0.2974,
+   "bias": -0.0026,
+   "sd": 0.1282,
+   "share_detected": 0.67
+  }
+ ]
+}

@@ -122,13 +122,14 @@ def fit(g, yM, yP, x0=None, ratio_slope=False, w=None):
             "mu_M": muM, "mu_P": muP, "ok": bool(res.success), "x": res.x}
 
 
-def bootstrap(g, yM, yP, B=2000, seed=0):
-    est = fit(g, yM, yP)
+def bootstrap(g, yM, yP, B=2000, seed=0, ratio_slope=True):
+    # the registered model is the slope-ratio fit (Amendment 2); ratio_slope=False only for the G-C comparison
+    est = fit(g, yM, yP, ratio_slope=ratio_slope)
     n = int(np.max(g)) + 1
     rng = np.random.default_rng(seed)
     lam = []
     for _ in range(B):
-        lam.append(fit(g, yM, yP, est["x"], w=cluster_weights(rng, n))["lambda"])
+        lam.append(fit(g, yM, yP, est["x"], ratio_slope=ratio_slope, w=cluster_weights(rng, n))["lambda"])
     lam = np.array(lam)
     return {**{k: v for k, v in est.items() if k != "x"}, "lambda_ci": list(np.percentile(lam, [2.5, 97.5])),
             "lambda2_ci": list(np.percentile(lam ** 2 * np.sign(lam), [2.5, 97.5]))}

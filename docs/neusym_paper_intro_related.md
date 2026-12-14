@@ -2,7 +2,7 @@
 
 Companion to `NeusymBridge/paper_skeleton.md` (claim, abstract, Figure 1, threats box) and
 `NeusymBridge/method_draft.md` (§2–§5). Results fill [brackets]; each bracket names the pre-registered test that
-fills it. Budget: §1 ≤ 1.0 page, related work ≤ 0.6 page (skeleton §5). Density rule: ≤ 4 numbers per paragraph.
+fills it. Budget: §1 ≤ 1.0 page, related work ≤ 0.6 page (skeleton §5). Density rule: ≤ 3 numbers per paragraph.
 Every number written out here is from a committed file, listed at the end.
 
 ---
@@ -23,13 +23,14 @@ computed correctly and wrote again later, and we change one digit of d, which th
 slips do happen unprompted, but rarely (8 single-digit slips of a reused value in 5,361 finished traces), so only
 injection can study them at scale. The second is separating the harm of *depending* on a false value from the
 harm of reading text the model would not have written, since hand-made edits are off-policy (Macar et al. 2025).
-For this we change one digit of the claim's operand instead: the claim is now just as false, at the same
-position, but the value the trace goes on to use is still right. Both edits change one token, and the checker
-certifies both.
+For this we change one digit of the claim's operand instead: the claim is now false too, in the same line, but
+the value the trace goes on to use is still right. Both are one-digit hand edits of the same claim, and the
+checker certifies both as false; whether the operand edit costs anything is itself measured (H2b), not assumed.
 
 The author and a peer, Qwen3-1.7B, each continue the clean and both edited prefixes several times, and we
-measure each edit's cost in probit units beyond each continuer's own baseline, so a model that simply solves
-more problems is not credited with robustness it did not show. Crossing authorship, with Qwen3 also writing
+measure each edit's cost in probit units beyond each continuer's own baseline. Because a latent-scale gap alone
+can come from a baseline difference when the model is misspecified (supplement), we read a gap only when the
+plain share of successes lost agrees with it. Crossing authorship, with Qwen3 also writing
 prefixes that both models continue, separates "the model reading its own text" from "the weaker or more fragile
 model". A pre-registered panel repeats the contrast across [n] continuers from four model families (Qwen,
 Llama, Phi, SmolLM; 1.7–8B) and [m] datasets, with Llama-8B also writing prefixes. In every continuation the
@@ -40,12 +41,12 @@ authorship or the model.] [Fate sentence.]
 Certifying an error is not knowing what it costs. We therefore audit the readers a deployment could actually
 use (length, the model's confidence, a forced early answer, a process reward model, LLM judges at 8B and 24B,
 and probes on hidden states) on the same prefix triples: does a reader's score fall as far as the model's
-success does on the consequential edit, and does it stay put on the harmless operand edit? [Monitor sentence:
+success does on the consequential edit, and does it move only as far as success does on the operand edit? [Monitor sentence:
 sensitivity and operand false alarms.] Finally, without any edit, we ask how much of the author's
 prefix-to-prefix predictability a peer shares. Within a problem, the predictable share of outcome variance (D)
 is an intraclass correlation, its re-run estimate is bounded by a noise ceiling, and two re-runs recover it as
 the Spearman–Brown formula says; we use these classical tools as checks, not contributions. [H1 sentence:
-peer-reachable share W with CI, confirmatory or descriptive per the pre-registration's simulation gate.]
+shared share λ² with CI, or "not read" if a precondition fails (Amendments 2, 4, 6).]
 
 Our contributions are:
 - **A new contrast and measurement.** A checker-certified error transplanted from its author to other
@@ -57,8 +58,9 @@ Our contributions are:
   supplement); problems and cut points come from traces independent of the measured ones; panel cells are
   admitted by feasibility gates fixed before any outcome, and every admitted cell is reported (§2, §5).
 
-Scope: models of 1.5–8B and arithmetic claims the checker can verify, which occur in [56]% of MATH problems
-([x]% GSM8K, [y]% SciBench, [z]% OlympiadBench).
+Scope: models of 1.5–8B and arithmetic claims the checker can verify, which occur in [s]% of MATH problems
+([x]% GSM8K; SciBench and OlympiadBench only if their panel cells are admitted). [s] comes from
+`results/neusym/runs/gate_GI.json`; it is not yet computed.
 
 *(≈ 720 words; one AAAI page holds ≈ 850 with the contribution list. Numbers per paragraph: ¶1 0, ¶2 2, ¶3 0
 outside brackets, ¶4 0, list 0, scope 1.)*
@@ -79,14 +81,23 @@ the same claim, and read harm beyond each continuer's baseline.
 **Resampling and off-policy edits.** Thought Anchors (Bogdan et al. 2025) measures a sentence's importance
 by resampling continuations, and Thought Branches (Macar et al. 2025) shows that hand-written edits are
 off-policy and can have small, unstable effects compared with resampled ones. The second result is why our
-control edits the same claim: both prefixes are equally off-policy, and only one puts a false value on the
-path the trace was about to take.
+control edits the same claim: both prefixes are one-digit hand edits, and only one puts a false value on the
+path the trace was about to take. Being edits of the same kind does not make them equally surprising to the
+model; [if funded: the author's log-probability of each edited token, reported beside H2b].
 
 **Continuation by another model.** Cheng et al. (2026) transfer chain-of-thought prefixes between models and
 use the receiver's agreement as a stopping signal; this is a peer re-run monitor, and we credit it as one. Lu
 et al. (2025) find that reasoning chains finished by another model often keep their accuracy. A non-archival
 study (therootof3 2026) finds that resampling-based sentence importance measured on one model does not transfer
-to Qwen3-1.7B as the reader. None of these introduces a certified error or compares harm beyond baseline.
+to Qwen3-1.7B as the reader. Ballon et al. (2026) truncate traces and re-inject them into other models: stronger
+targets often repeat a weaker source's wrong answer, less so when they may keep reasoning. Their errors are
+natural and scored on the final answer; ours is one certified edit with a control edit on the same claim.
+
+**Own versus external errors.** Tsui (2025) places the same wrong answer in the assistant or the user turn and
+finds models fix it far less often in their own turn; Chen et al. (2026) hold a wrong claim byte-identical and
+vary only its role tag, and find much of that gap follows the label. Both vary who the text is *said* to be
+from, inside one model. We vary which model actually wrote it: the same tokens, continued by their author and
+by a peer, with no role label in either case.
 
 **Monitors and within-problem evaluation.** Pooled AUROC of prefix monitors largely measures problem difficulty
 (Bulut 2026; EsfandyariDoulabi et al. 2026, for agents); within a problem, early prefixes rank attempts poorly
@@ -108,7 +119,7 @@ noise ceiling, and re-run capture follows Spearman–Brown (Spearman 1910; Brown
 benchmark scores. Duan (2026) applies a noise ceiling to per-problem RL gains; we apply it to prefixes within a
 problem.
 
-*(≈ 540 words, a little over 0.6 page; first cut if needed: the last two sentences of "Monitors", then Duan.)*
+*(≈ 680 words, over the 0.6 page: first cuts, in order: the last two sentences of "Monitors", Duan, the therootof3 sentence.)*
 
 ---
 
@@ -132,7 +143,13 @@ problem.
 - **Not claimed as new** (plan §4 "never claim" list): noise ceilings, ICC, Spearman–Brown, G-theory,
   within-problem scoring, prefix transplants, peer-agreement monitors, resampling importance, error injection,
   symbolic perturbation. The contribution bullets claim only the contrast, the audit and the checks.
-- **Own prior work** (the D paper under review elsewhere) is not cited here; if it is, do it in the third person
-  for double-blind review.
-- **H1's status** depends on the bivariate-probit simulation gate (Dec 16): the H1 bracket in ¶4 says
-  "confirmatory or descriptive" for that reason. Keep H1 out of the contribution list unless it passes.
+- **Own prior work** (the D paper, accepted at the AAAI-27 Bench2Evidence Bridge, non-archival): cite it in the
+  third person for double-blind review, and say what this paper adds beyond D (the certified error, the control
+  edit, crossed authorship, the audit).
+- **H1's status**: confirmatory under Amendments 2 and 4 (slope-ratio bivariate probit, K = 12), read only if the
+  D lower bounds are ≥ 0.15, the bootstrap ran in full and the both-mixed stratum agrees (Amendment 6). Keep it
+  out of the contribution list unless it is read.
+- **New citations (read Dec 14):** Tsui 2025, arXiv 2507.02778 (Self-Correction Bench, COLM 2026); Chen, Su, Lin,
+  Li, Chiang 2026, arXiv 2606.05976; Ballon, Verbeken, Ginis, Algaba 2026, arXiv 2601.23163 (NeurIPS 2026 E&D).
+  None plants a checker-certified error with a control edit; none varies the actual author with the text fixed.
+  Do not claim "first": say what differs.

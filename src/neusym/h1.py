@@ -53,6 +53,21 @@ def arrays(prefixes, M, P):
     return g, YM, YP, probs
 
 
+def d_bounds(g, YM, YP, B=2000, seed=2):
+    # problem-cluster bootstrap of D_M and D_P for §4's precondition (lower bounds >= 0.15)
+    n = g.max() + 1
+    at = [np.flatnonzero(g == j) for j in range(n)]
+    rng = np.random.default_rng(seed)
+    bm, bp = [], []
+    for _ in range(B):
+        pick = rng.choice(n, n)
+        idx = np.concatenate([at[j] for j in pick])
+        gg = np.concatenate([np.full(len(at[j]), i) for i, j in enumerate(pick)])
+        bm.append(SH.d_hat(gg, YM[idx]))
+        bp.append(SH.d_hat(gg, YP[idx]))
+    return list(map(float, np.percentile(bm, [2.5, 97.5]))), list(map(float, np.percentile(bp, [2.5, 97.5])))
+
+
 def reading(lo, hi):
     if lo > 0.5:
         return "predominantly shared"
@@ -72,9 +87,10 @@ def fit_chunk(args):
     # one worker's share: lambda for the peer (and the anchor) on each weight row, each fit started at the full-data fit
     g, yM, yP, yA, xP, xA, W, rs, k = args
     BP.K = k
-    lp = [BP.fit(g, yM, yP, xP, ratio_slope=rs, w=w)["lambda"] for w in W]
-    la = [BP.fit(g, yM, yA, xA, ratio_slope=rs, w=w)["lambda"] for w in W] if yA is not None else []
-    return lp, la
+    # failed fits are counted, not dropped: the interval is over all draws as registered (Amendment 6 reports the count)
+    fp = [BP.fit(g, yM, yP, xP, ratio_slope=rs, w=w) for w in W]
+    fa = [BP.fit(g, yM, yA, xA, ratio_slope=rs, w=w) for w in W] if yA is not None else []
+    return [f["lambda"] for f in fp], [f["lambda"] for f in fa], sum(not f["ok"] for f in fp + fa)
 
 
 def boot(g, YM, YP, YA=None, B=2000, seed=0, ratio_slope=True, time_limit=None, log=sys.stderr, workers=1,
@@ -89,39 +105,50 @@ def boot(g, YM, YP, YA=None, B=2000, seed=0, ratio_slope=True, time_limit=None, 
     yA = YA.sum(1) if fA else None
     xA = fA["x"] if fA else None
     t0 = time.time()
+    nfail = None
     if lambdas is not None:
         lp, la = lambdas
     elif workers > 1 or mapper is not None:
         parts = np.array_split(np.arange(B), max(1, -(-B // chunk_rounds)) if mapper else workers * 4)
         jobs = [(g, YM.sum(1), YP.sum(1), yA, fP["x"], xA, W[i], rs, K) for i in parts if len(i)]
-        lp, la = [], []
+        lp, la, nfail = [], [], 0
         ex = None
         if mapper is None:
             import multiprocessing as mp
             from concurrent.futures import ProcessPoolExecutor
             ex = ProcessPoolExecutor(workers, mp_context=mp.get_context("spawn"))
             mapper = lambda js: ex.map(fit_chunk, js)
-        for a, b in mapper(jobs):
-            lp += a
-            la += b
+        for r in mapper(jobs):
+            lp += r[0]
+            la += r[1]
+            nfail += r[2] if len(r) > 2 else 0
             print(f"boot: {len(lp)}/{B} rounds, {time.time() - t0:.0f}s", file=log, flush=True)
         if ex:
             ex.shutdown()
     else:
-        lp, la = [], []
+        lp, la, nfail = [], [], 0
         for b in range(B):
             if time_limit and time.time() - t0 > time_limit:
                 print(f"boot: time limit {time_limit:.0f}s reached after {b} of {B} rounds", file=log, flush=True)
                 break
-            a_, b_ = fit_chunk((g, YM.sum(1), YP.sum(1), yA, fP["x"], xA, W[b:b + 1], rs, K))
+            a_, b_, f_ = fit_chunk((g, YM.sum(1), YP.sum(1), yA, fP["x"], xA, W[b:b + 1], rs, K))
             lp += a_
             la += b_
+            nfail += f_
             if (b + 1) % 10 == 0 or b + 1 == B:
                 el = time.time() - t0
                 print(f"boot: {b + 1}/{B} rounds, {el:.0f}s, ~{el / (b + 1) * (B - b - 1):.0f}s left", file=log, flush=True)
     sq = lambda v: np.sign(v) * np.asarray(v) ** 2
-    out = {"boot_rounds": len(lp), "boot_truncated": len(lp) < B, "peer": {**{k: v for k, v in fP.items() if k != "x"},
+
+    def bc(draws, est):
+        # bias-corrected percentile interval (Amendment 6: used instead of the percentile interval if the coverage
+        # check finds the false "predominantly shared" rate at lambda^2 = 0.5 above 0.05)
+        from scipy.stats import norm
+        z0 = norm.ppf(np.clip(np.mean(draws < est), 1e-3, 1 - 1e-3))
+        return list(map(float, np.percentile(draws, [100 * norm.cdf(2 * z0 - 1.96), 100 * norm.cdf(2 * z0 + 1.96)])))
+    out = {"boot_rounds": len(lp), "boot_truncated": len(lp) < B, "boot_fits_failed": nfail, "peer": {**{k: v for k, v in fP.items() if k != "x"},
                     "lambda2_ci": list(map(float, np.percentile(sq(lp), [2.5, 97.5]))),
+                    "lambda2_ci_bc": bc(sq(lp), fP["lambda2"]),
                     "boot_at_bound": float(np.mean(np.abs(lp) > 0.998))}}
     if fA:
         d = sq(la) - sq(lp)
@@ -165,7 +192,12 @@ def main(argv=None, mapper=None):
            **boot(g, YM, YP, YA, a.boot, ratio_slope=not a.fixed_slope, time_limit=a.time_limit,
                  workers=a.workers, mapper=mapper)}
     lo, hi = res["peer"]["lambda2_ci"]
+    res["D_M_ci"], res["D_P_ci"] = d_bounds(g, YM, YP)
     res["reading"] = reading(lo, hi)
+    if res["D_M_ci"][0] < 0.15 or res["D_P_ci"][0] < 0.15:
+        res["reading"] = "not read: a D lower bound is below 0.15 (§4 precondition)"
+    if res.get("boot_truncated"):
+        res["reading"] = "not read: the bootstrap stopped early (time limit)"
     if res["reading"].startswith("below") and "anchor" in res:
         res["attribution"] = "author" if res["anchor"]["minus_peer_ci"][0] > 0 else "open"
     rng = np.random.default_rng(1)
@@ -178,6 +210,8 @@ def main(argv=None, mapper=None):
         res["both_mixed"] = {"n_problems": int(gs.max() + 1), "lambda2": f["lambda2"],
                              "agrees": (f["lambda2"] > 0.5) == (res["peer"]["lambda2"] > 0.5)}
         res["share_peer_ceiling"] = float(np.mean([YP[g == j].mean() == 1 for j in np.unique(g)]))
+        if not res["both_mixed"]["agrees"] and not res["reading"].startswith("not read"):
+            res["reading"] += " (not robust to peer difficulty: the both-mixed stratum disagrees, §4)"
     json.dump(res, open(a.out, "w"), indent=1, default=float)
     print(json.dumps({k: v for k, v in res.items() if k != "descriptive_ratio"}, indent=1, default=float))
 

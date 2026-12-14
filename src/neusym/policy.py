@@ -103,6 +103,7 @@ def reach_prefix(traces, t, cut, cont, source_ok):
     # rule: restart iff p_A < r_D, from half A of the re-runs and a subset D of the other traces; its value is scored
     # on the held-out half B and the complement E (cross-fitted over both halves and every D/E split), so the
     # decision never sees the data that scores it. Returns per policy (gain in success probability, extra tokens).
+    # the cut is spent either way, so a restart's extra generated tokens are a fresh trace's minus the continuation's
     others = [x for i, x in enumerate(traces) if i != t]
     h = len(cont) // 2
     halves = (cont[:h], cont[h:])
@@ -117,9 +118,9 @@ def reach_prefix(traces, t, cut, cont, source_ok):
             rD = np.mean([others[i][1] for i in D])
             rE, tok_new = np.mean([e[1] for e in E]), np.mean([e[2] for e in E])
             go = float(pA < rD)
-            acc["reach"].append((go * (rE - pB), go * (cut + tok_new - tok_cont)))
-            acc["hindsight"].append(((not source_ok) * (rE - pB), (not source_ok) * (cut + tok_new - tok_cont)))
-            acc["diff"].append((rE - pB, cut + tok_new - tok_cont))
+            acc["reach"].append((go * (rE - pB), go * (tok_new - tok_cont)))
+            acc["hindsight"].append(((not source_ok) * (rE - pB), (not source_ok) * (tok_new - tok_cont)))
+            acc["diff"].append((rE - pB, tok_new - tok_cont))
             acc["rate"].append(go)
     return {k: np.mean(v, 0) for k, v in acc.items()}
 
@@ -188,13 +189,42 @@ def load(e1, e2, e2_out):
     return {pid: {"restart": restart_frontier(tr[pid]), "branch": branch(br[pid])} for pid in br if pid in tr}
 
 
+def companions(probs, limits=(4096, 8192, 16384), js=(1, 2), cap=4096):
+    # descriptive companions of S6 (Amendment 6): timeout at fixed limits and the re-run-guided restart, each as
+    # (accuracy, mean tokens) pooled over mixed problems, beside the restart frontier's accuracy at the same cost
+    out = {}
+    tr = {q: rows[0][0] for q, rows in probs.items()}
+    fr = [restart_frontier(t) for t in tr.values()]
+    for lim in limits:
+        acc, cost = zip(*[timeout(t, lim) for t in tr.values()])
+        out[f"timeout@{lim}"] = {"acc": float(np.mean(acc)), "cost": float(np.mean(cost)),
+                                 "restart_acc_at_cost": at_cost(fr, float(np.mean(cost)))[0]}
+    for j in js:
+        g = [guided({"traces": rows[0][0], "prefixes": {t: (cut, cont) for _, t, cut, cont, _ in rows}}, j, cap)
+             for rows in probs.values() if all(len(r[3]) >= j for r in rows)]
+        if g:
+            acc, cost = zip(*g)
+            out[f"guided@j{j}_cap{cap}"] = {"acc": float(np.mean(acc)), "cost": float(np.mean(cost)),
+                                            "n_problems": len(g),
+                                            "restart_acc_at_cost": at_cost(fr, float(np.mean(cost)))[0]}
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     for k in ("e1", "e2", "e2-out", "out"):
         ap.add_argument(f"--{k}", required=True)
     ap.add_argument("--reach", action="store_true", help="the reachable restart value (Amendment 5) instead of S6")
+    ap.add_argument("--companions", action="store_true", help="timeout and guided companions (descriptive)")
     a = ap.parse_args()
-    res = reach(load_reach(a.e1, a.e2, a.e2_out)) if a.reach else contrast(load(a.e1, a.e2, a.e2_out))
+    if a.reach:
+        res = reach(load_reach(a.e1, a.e2, a.e2_out))
+    elif a.companions:
+        res = companions(load_reach(a.e1, a.e2, a.e2_out))
+    else:
+        # S6 is registered at K = 6: give the first E2 run only, not its k2/ top-up (Amendment 6)
+        assert "," not in a.e2_out, "S6 reads the first E2 run only"
+        res = contrast(load(a.e1, a.e2, a.e2_out))
     json.dump(res, open(a.out, "w"), indent=1)
     print(json.dumps(res, indent=1))
 

@@ -28,21 +28,28 @@ def calibrate(y, K=6):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--reps", type=int, default=200)
+    ap.add_argument("--K", type=int, default=6, help="samples per prefix (12 after the Amendment 3 top-up)")
+    ap.add_argument("--sites", type=int, default=310, help="sites (per author with --crossed)")
+    ap.add_argument("--crossed", action="store_true",
+                    help="H2x: A = 1/2 (gap on a's prefixes + gap on b's prefixes), two independent site sets")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     mu_P, s_P = calibrate(GT)
     print(f"peer clean baseline: mu {mu_P:.2f}, sd {s_P:.2f} (probit)", flush=True)
     rng = np.random.default_rng(7)
-    out = {"peer_calibration": {"mu": mu_P, "sd": s_P, "source": "results/neusym/smoke/gt/transplant_peer_out.jsonl"},
+    out = {"K": a.K, "sites": a.sites, "crossed": a.crossed, "reps": a.reps, "peer_calibration": {"mu": mu_P, "sd": s_P, "source": "results/neusym/smoke/gt/transplant_peer_out.jsonl"},
            "cases": []}
     for mu_M in (mu_P, mu_P + 0.5):
         for dP in (0.4, 0.8):
             for gap in (0.0, 0.2, 0.3):
                 est = []
                 for _ in range(a.reps):
-                    d = H.simulate(rng, 310, 2, 6, {"M": mu_M, "P": mu_P}, {"M": dP + gap, "P": dP},
-                                   {"M": s_P, "P": s_P})
-                    est.append(H.fit(d[:, 1], d[:, 2], 6)["delta"] - H.fit(d[:, 3], d[:, 4], 6)["delta"])
+                    one = []
+                    for _ in range(2 if a.crossed else 1):
+                        d = H.simulate(rng, a.sites, 2, a.K, {"M": mu_M, "P": mu_P}, {"M": dP + gap, "P": dP},
+                                       {"M": s_P, "P": s_P})
+                        one.append(H.fit(d[:, 1], d[:, 2], a.K)["delta"] - H.fit(d[:, 3], d[:, 4], a.K)["delta"])
+                    est.append(np.mean(one))
                 est = np.array(est)
                 row = {"mu_M": round(mu_M, 2), "delta_P": dP, "gap": gap, "mean": round(float(est.mean()), 4),
                        "bias": round(float(est.mean() - gap), 4), "sd": round(float(est.std()), 4),
