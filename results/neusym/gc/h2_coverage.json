@@ -1,0 +1,43 @@
+{
+ "K": 12,
+ "reps": 200,
+ "boot": 300,
+ "cases": [
+  {
+   "mu_M_minus_mu_P": 0.0,
+   "gap": 0.0,
+   "coverage_delta_gap": 0.94,
+   "coverage_phi_gap": 0.93,
+   "wrong_direction_or_false_positive": 0.04,
+   "mc_se_coverage": 0.015411035007422441,
+   "boot_fits_flagged": 0.0
+  },
+  {
+   "mu_M_minus_mu_P": 0.0,
+   "gap": 0.2,
+   "coverage_delta_gap": 0.895,
+   "coverage_phi_gap": 0.94,
+   "wrong_direction_or_false_positive": 0.0,
+   "mc_se_coverage": 0.015411035007422441,
+   "boot_fits_flagged": 0.0
+  },
+  {
+   "mu_M_minus_mu_P": 0.5,
+   "gap": 0.0,
+   "coverage_delta_gap": 0.955,
+   "coverage_phi_gap": 0.95,
+   "wrong_direction_or_false_positive": 0.025,
+   "mc_se_coverage": 0.015411035007422441,
+   "boot_fits_flagged": 0.0
+  },
+  {
+   "mu_M_minus_mu_P": 0.5,
+   "gap": 0.2,
+   "coverage_delta_gap": 0.965,
+   "coverage_phi_gap": 0.96,
+   "wrong_direction_or_false_positive": 0.0,
+   "mc_se_coverage": 0.015411035007422441,
+   "boot_fits_flagged": 0.0
+  }
+ ]
+}
