@@ -14,14 +14,19 @@ import harm as H  # noqa: E402
 K = 6
 
 
-def successes(path, strip=""):
-    out = {}
-    for r in map(json.loads, open(path)):
-        pid = r["prefix_id"][len(strip):] if r["prefix_id"].startswith(strip) else r["prefix_id"]
-        _, trace, v = pid.split("/")
-        assert len(r["samples"]) == K, pid
-        out[trace, v] = sum(bool(s["correct"]) for s in r["samples"])
-    return out
+def successes(paths, strip=""):
+    # paths: one output file or several, comma-separated (a K = 6 run and its top-up with fresh seeds, Amendment 3);
+    # returns successes per (trace, version) summed over files, and K, the samples per prefix, equal for all
+    out, n = {}, {}
+    for path in paths.split(","):
+        for r in map(json.loads, open(path)):
+            pid = r["prefix_id"][len(strip):] if r["prefix_id"].startswith(strip) else r["prefix_id"]
+            _, trace, v = pid.split("/")
+            out[trace, v] = out.get((trace, v), 0) + sum(bool(s["correct"]) for s in r["samples"])
+            n[trace, v] = n.get((trace, v), 0) + len(r["samples"])
+    ks = set(n.values())
+    assert len(ks) == 1, f"samples per prefix differ across prefixes: {sorted(ks)} ({paths})"
+    return out, ks.pop()
 
 
 def table(sites, a, p):
@@ -44,6 +49,8 @@ def reading(lo, hi):
 
 def h2b(d, B=2000, seed=0):
     d = d[~np.isnan(d[:, 5])]
+    if not len(d):
+        return None
     def one(x):
         return H.phi(x[:, 1], x[:, 2]) - H.phi(x[:, 1], x[:, 5])
     probs = np.unique(d[:, 0])
@@ -58,19 +65,20 @@ def h2b(d, B=2000, seed=0):
 def main():
     ap = argparse.ArgumentParser()
     for k in ("sites", "author-out", "peer-out", "out"):
-        ap.add_argument(f"--{k}", required=True)
+        ap.add_argument(f"--{k}", required=True, help="output files may be comma-separated (run + top-up)" if "out" in k else None)
     ap.add_argument("--boot", type=int, default=2000)
     ap.add_argument("--peer-tag", default="peer/", help="prefix of the peer's prefix ids (llama/ for the Llama-8B peer)")
     a = ap.parse_args()
     sites = list(map(json.loads, open(a.sites)))
-    d = table(sites, successes(a.author_out), successes(a.peer_out, a.peer_tag))
-    c = H.contrast(d[:, :5], K, B=a.boot)
-    res = {"n_sites": len(d), "n_problems": len(np.unique(d[:, 0])),
+    (A, kM), (P, kP) = successes(a.author_out), successes(a.peer_out, a.peer_tag)
+    d = table(sites, A, P)
+    c = H.contrast(d[:, :5], (kM, kP), B=a.boot)
+    res = {"n_sites": len(d), "n_problems": len(np.unique(d[:, 0])), "K_author": kM, "K_peer": kP,
            "H2": {**{k: (list(map(float, v)) if isinstance(v, list) else float(v)) for k, v in c.items()},
                   "reading": reading(*c["gap_ci"])},
            "H2b": h2b(d, a.boot),
-           "rates": {k: float(d[:, i].sum() / (K * len(d))) for i, k in
-                     enumerate(["M_clean", "M_cons", "P_clean", "P_cons"], 1)}}
+           "rates": {k: float(d[:, i].sum() / (kk * len(d))) for i, (k, kk) in
+                     enumerate([("M_clean", kM), ("M_cons", kM), ("P_clean", kP), ("P_cons", kP)], 1)}}
     json.dump(res, open(a.out, "w"), indent=1)
     print(json.dumps(res, indent=1))
 

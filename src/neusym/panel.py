@@ -17,20 +17,21 @@ import harm as H  # noqa: E402
 
 def load(cells):
     # per dataset: problems, author (clean, cons) per site, and per continuer (clean, cons) on the same sites
-    data = defaultdict(lambda: {"sites": None, "A": None, "Q": {}})
+    data = defaultdict(lambda: {"sites": None, "A": None, "Q": {}, "kQ": {}})
     for ds, q, sites, a_out, q_out, tag in cells:
         s = list(map(json.loads, open(sites)))
-        A, Qs = H2.successes(a_out), H2.successes(q_out, tag)
+        (A, kA), (Qs, kQ) = H2.successes(a_out), H2.successes(q_out, tag)
         d = data[ds]
         if d["sites"] is None:
-            d["sites"], d["A"] = s, A
+            d["sites"], d["A"], d["kA"] = s, A, kA
         d["Q"][q] = Qs
+        d.setdefault("kQ", {})[q] = kQ
     out = {}
     for ds, d in data.items():
         keep = [s for s in d["sites"] if all((s["trace_id"], v) in d["A"] for v in ("clean", "consequential"))
                 and all((s["trace_id"], v) in Q for Q in d["Q"].values() for v in ("clean", "consequential"))]
         t = [s["trace_id"] for s in keep]
-        out[ds] = {"prob": np.array([int(s["problem_id"]) for s in keep]),
+        out[ds] = {"prob": np.array([int(s["problem_id"]) for s in keep]), "kA": d["kA"], "kQ": d["kQ"],
                    "A": np.array([[d["A"][x, "clean"], d["A"][x, "consequential"]] for x in t], float),
                    "Q": {q: np.array([[Q[x, "clean"], Q[x, "consequential"]] for x in t], float) for q, Q in d["Q"].items()}}
     return out
@@ -40,9 +41,9 @@ def gaps(data, idx):
     g = {}
     for ds, d in data.items():
         i = idx[ds]
-        dm = H.fit(d["A"][i, 0], d["A"][i, 1], H2.K)["delta"]
+        dm = H.fit(d["A"][i, 0], d["A"][i, 1], d["kA"])["delta"]
         for q, Q in d["Q"].items():
-            g[ds, q] = dm - H.fit(Q[i, 0], Q[i, 1], H2.K)["delta"]
+            g[ds, q] = dm - H.fit(Q[i, 0], Q[i, 1], d["kQ"][q])["delta"]
     return g
 
 

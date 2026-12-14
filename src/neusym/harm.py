@@ -38,10 +38,11 @@ def phi(y_c, y_e):
 
 
 def contrast(d, K, B=2000, seed=0):
-    # d: per site rows with problem, M_clean, M_edit, P_clean, P_edit (successes of K)
+    # d: per site rows with problem, M_clean, M_edit, P_clean, P_edit (successes of K; K an int or (K_M, K_P))
     def one(idx):
         x = d[idx]
-        fm, fp = fit(x[:, 1], x[:, 2], K), fit(x[:, 3], x[:, 4], K)
+        kM, kP = K if isinstance(K, tuple) else (K, K)
+        fm, fp = fit(x[:, 1], x[:, 2], kM), fit(x[:, 3], x[:, 4], kP)
         return fm["delta"] - fp["delta"], fm["delta"], fp["delta"], phi(x[:, 1], x[:, 2]), phi(x[:, 3], x[:, 4])
     est = one(np.arange(len(d)))
     probs = np.unique(d[:, 0])
