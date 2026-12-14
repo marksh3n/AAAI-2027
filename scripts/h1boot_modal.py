@@ -3,7 +3,8 @@
 # Full-data fits, the reading and the both-mixed fit run locally; only the bootstrap rounds run remotely.
 #   modal run scripts/h1boot_modal.py --args "--e2 e2.jsonl --e2-out e2_out.jsonl --e3-out e3_out.jsonl
 #       --e3c-out e3c_out.jsonl --peer-sources e13.jsonl --boot 2000 --out h1.json"
-# cost: ~2 cores x ~15 s per round (peer + anchor); 2,000 rounds ~ 17 core-hours ~ $1 at Modal's CPU rate
+# measured Dec 13: 300 rounds in 8.4 min on 15 containers (~25 s per round on 2 cores, 20 rounds per container),
+# reproducing the sequential run to 1e-6 (results/neusym/gc/h1_driver_test_modal300.json); 2,000 rounds ~ 10 min, ~$1.2-2
 import os, shlex, sys
 
 import modal
@@ -15,7 +16,7 @@ image = (modal.Image.debian_slim(python_version="3.11")
 app = modal.App("neusym-h1boot")
 
 
-@app.function(image=image, cpu=2.0, memory=4096, timeout=3600, retries=1)
+@app.function(image=image, cpu=2.0, memory=2048, timeout=3600, retries=1)
 def chunk(job):
     sys.path.insert(0, "/root/neusym")
     import h1
