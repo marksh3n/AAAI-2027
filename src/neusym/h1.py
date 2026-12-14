@@ -4,8 +4,10 @@
 #   both-mixed stratum (problems where the peer's own 6 sources give 1-5 correct) must agree in direction;
 #   D_M, D_P and the reference ratio (shared.py) reported beside it
 #   python src/neusym/h1.py --e2 e2.jsonl --e2-out e2_out.jsonl --e3-out e3_out.jsonl [--e3c-out e3c_out.jsonl]
-#       [--peer-sources e13 sources.jsonl] --out h1.json
-import argparse, json, os, sys
+#       [--peer-sources e13 sources.jsonl] [--fixed-slope] [--time-limit 7200] --out h1.json
+#   progress goes to stderr every 10 bootstrap rounds; past --time-limit seconds the bootstrap stops early and
+#   the output says so (boot_rounds, boot_truncated); a truncated run is not a confirmatory result
+import argparse, json, os, sys, time
 
 import numpy as np
 
@@ -50,22 +52,28 @@ def reading(lo, hi):
     return "inconclusive"
 
 
-def boot(g, YM, YP, YA=None, B=2000, seed=0):
-    fP = BP.fit(g, YM.sum(1), YP.sum(1), ratio_slope=True)
-    fA = BP.fit(g, YM.sum(1), YA.sum(1), ratio_slope=True) if YA is not None else None
-    probs = np.unique(g)
-    rows = {p: np.flatnonzero(g == p) for p in probs}
+def boot(g, YM, YP, YA=None, B=2000, seed=0, ratio_slope=True, time_limit=None, log=sys.stderr):
+    # g must index problems 0..n-1 (arrays() gives that); each draw is a weight per problem (biprobit.cluster_weights)
+    rs = ratio_slope
+    fP = BP.fit(g, YM.sum(1), YP.sum(1), ratio_slope=rs)
+    fA = BP.fit(g, YM.sum(1), YA.sum(1), ratio_slope=rs) if YA is not None else None
+    n = int(g.max()) + 1
     rng = np.random.default_rng(seed)
     lp, la = [], []
-    for _ in range(B):
-        pick = rng.choice(probs, len(probs))
-        idx = np.concatenate([rows[p] for p in pick])
-        gg = np.concatenate([np.full(len(rows[p]), j) for j, p in enumerate(pick)])
-        lp.append(BP.fit(gg, YM[idx].sum(1), YP[idx].sum(1), fP["x"], ratio_slope=True)["lambda"])
+    t0 = time.time()
+    for b in range(B):
+        if time_limit and time.time() - t0 > time_limit:
+            print(f"boot: time limit {time_limit:.0f}s reached after {b} of {B} rounds", file=log, flush=True)
+            break
+        w = BP.cluster_weights(rng, n)
+        lp.append(BP.fit(g, YM.sum(1), YP.sum(1), fP["x"], ratio_slope=rs, w=w)["lambda"])
         if fA:
-            la.append(BP.fit(gg, YM[idx].sum(1), YA[idx].sum(1), fA["x"], ratio_slope=True)["lambda"])
+            la.append(BP.fit(g, YM.sum(1), YA.sum(1), fA["x"], ratio_slope=rs, w=w)["lambda"])
+        if (b + 1) % 10 == 0 or b + 1 == B:
+            el = time.time() - t0
+            print(f"boot: {b + 1}/{B} rounds, {el:.0f}s, ~{el / (b + 1) * (B - b - 1):.0f}s left", file=log, flush=True)
     sq = lambda v: np.sign(v) * np.asarray(v) ** 2
-    out = {"peer": {**{k: v for k, v in fP.items() if k != "x"},
+    out = {"boot_rounds": len(lp), "boot_truncated": len(lp) < B, "peer": {**{k: v for k, v in fP.items() if k != "x"},
                     "lambda2_ci": list(map(float, np.percentile(sq(lp), [2.5, 97.5]))),
                     "boot_at_bound": float(np.mean(np.abs(lp) > 0.998))}}
     if fA:
@@ -92,6 +100,9 @@ def main():
     ap.add_argument("--e3c-out")
     ap.add_argument("--peer-sources")
     ap.add_argument("--boot", type=int, default=2000)
+    ap.add_argument("--ratio-slope", action="store_true", help="no-op: the slope-ratio model is the default (Amendment 2)")
+    ap.add_argument("--fixed-slope", action="store_true", help="the fixed-slope model (failed G-C; diagnostics only)")
+    ap.add_argument("--time-limit", type=float, help="seconds; the bootstrap stops early past it")
     a = ap.parse_args()
     prefixes = list(map(json.loads, open(a.e2)))
     M, P = outcomes(a.e2_out), outcomes(a.e3_out, "e3/")
@@ -102,7 +113,7 @@ def main():
     YA = np.stack([A[p["prefix_id"]] for p in prefixes if p["prefix_id"] in M and p["prefix_id"] in P
                    and p["problem_id"] in set(probs)]) if A else None
     res = {"n_problems": len(probs), "n_prefixes": len(g), "D_M": SH.d_hat(g, YM), "D_P": SH.d_hat(g, YP),
-           **boot(g, YM, YP, YA, a.boot)}
+           **boot(g, YM, YP, YA, a.boot, ratio_slope=not a.fixed_slope, time_limit=a.time_limit)}
     lo, hi = res["peer"]["lambda2_ci"]
     res["reading"] = reading(lo, hi)
     if res["reading"].startswith("below") and "anchor" in res:
@@ -113,7 +124,7 @@ def main():
         keep = both_mixed(a.peer_sources)
         sel = np.array([probs[j] in keep for j in g])
         gs = np.unique(g[sel], return_inverse=True)[1]
-        f = BP.fit(gs, YM[sel].sum(1), YP[sel].sum(1), ratio_slope=True)
+        f = BP.fit(gs, YM[sel].sum(1), YP[sel].sum(1), ratio_slope=not a.fixed_slope)
         res["both_mixed"] = {"n_problems": int(gs.max() + 1), "lambda2": f["lambda2"],
                              "agrees": (f["lambda2"] > 0.5) == (res["peer"]["lambda2"] > 0.5)}
         res["share_peer_ceiling"] = float(np.mean([YP[g == j].mean() == 1 for j in np.unique(g)]))
