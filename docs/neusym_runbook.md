@@ -6,6 +6,22 @@ budget − $0.50. Never start runs whose hard stops add up to more than your cre
 E1 trace lengths ($0.23/M tokens DeepSeek, $0.68/M Qwen3 at an assumed ×1.3 length; the Qwen3 smoke running now
 will correct the Qwen3 numbers).
 
+## Order (Dec 13 night) — run top to bottom; stop where your credit runs out
+
+Pull first: `git pull` on `siddhant/neusym-v6`, then redo the gunzip + `shasum -c` line in Setup (new files).
+Two people? Person 1 takes tiers 1–2 (H2), person 2 takes tiers 3 and 5 (H1, panel gates).
+
+| Tier | Runs | Cost | Running total |
+|---|---|---|---|
+| 1. H2 core | A2, A3, A4, A5 (smokes, ~$2); B1, B2 | ~$26 | $26 |
+| 2. H2 power (Amendment 3) | B1b, B2b | ~$24 | $50 |
+| 3. H1 | B4, B5 (or `e3_3pp.jsonl`, ~$17, if short), B8, B3, B6 | ~$38–42 | ~$90 |
+| 4. Monitors | B7 (after A4/A5 pass); R1–R5 (after B1 and B4 finish) | ~$8–13 | ~$100 |
+| 5. Panel gates | C1, C2, C2b | ~$11 | ~$110 |
+| Later (Siddhant posts files) | B10 (after B3), C3–C5 (if C1 passes), C6 (priced after C2) | ~$20 + ~$27–37 + TBD | |
+
+Skip B9 and A1. Send back every run's `/outputs` folder (see Setup) as soon as it finishes.
+
 ## Setup (once)
 
 ```bash
@@ -27,7 +43,7 @@ Use `--detach` and keep the terminal open until the run prints its app URL; it t
 When a run ends, send back its outputs: `modal volume get <volume> /outputs ./out_<run>` and share the folder
 (the `*_out.jsonl` and `*.ledger.json` files).
 
-## A. Now (MATH-500 smokes; allowed before the 21:00 freeze)
+## A. Smokes (MATH-500)
 
 | # | Run | Commands | --budget | Est. |
 |---|---|---|---|---|
@@ -37,7 +53,7 @@ When a run ends, send back its outputs: `modal volume get <volume> /outputs ./ou
 | A4 | Judge parse-rate check, 24B | `put e0-r1-1-5b-neusym results/neusym/smoke/problems.jsonl smoke_problems.jsonl` (A1, A2 uploads first)<br>`ds modal run scripts/replication_modal.py --step judge --judge mistralai/Mistral-Small-24B-Instruct-2501 --prefixes smoke_transplant_author.jsonl,smoke_inject_author.jsonl --problems smoke_problems.jsonl` | 1 h cap | ~$0.5 |
 | A5 | Judge parse-rate check, 8B (gated: accept the Llama 3.1 licence on HF first) | `HF_TOKEN=<your HF token>` in front of the A4 command, with `--judge meta-llama/Llama-3.1-8B-Instruct` | 1 h cap | ~$0.3 |
 
-## B. After Siddhant posts the pre-registration freeze hash tonight (not before)
+## B. Confirmatory runs (pre-registration frozen at commit `00c64446`, Dec 13)
 
 In this order; if money runs out, stop at a line and say which.
 
@@ -53,8 +69,7 @@ In this order; if money runs out, stop at a line and say which.
 | B6 | **E2-stratum** (population D, reviewer Q4) | `put e0-r1-1-5b-neusym $R/e2_stratum.jsonl`, then B4's command with `--prefixes e2_stratum.jsonl --budget 5` | 5 | ~$3 |
 | B7 | **Judges** on all prefixes (reviewer Q3) | `put e0-r1-1-5b-neusym results/neusym/e1_problems.jsonl`, then A4 / A5 with `--prefixes e2.jsonl,inject_author.jsonl --problems e1_problems.jsonl` | 1 h cap each | ~$1–2 each |
 | B8 | **E3c** DeepSeek at T 1.0 from text (H1 anchor) | `put e0-r1-1-5b-neusym $R/e3c.jsonl`, then B4's command with `--prefixes e3c.jsonl --temp 1.0 --budget 8` | 8 | ~$6 |
-| B9 | I1 peer, operand version (H2b for the peer) | `put e0-qwen3-1-7b-neusym $R/inject_peer_operand.jsonl`, then B2's command with `--prefixes inject_peer_operand.jsonl --budget 11` | 11 | ~$9 |
-| B9b | **Second, non-Qwen peer** (R1-Distill-Llama-8B) on I1, clean + consequential (reviewer: both models are Qwen-family) | `put e0-r1-llama-8b-neusym $R/inject_llama_2v.jsonl`<br>`llama modal run --detach scripts/replication_modal.py --step prefixes --prefixes inject_llama_2v.jsonl --samples 6 --budget 20` | 20 | ~$12–18 |
+| B9 | *Skip (feeds no registered test).* I1 peer, operand version | `put e0-qwen3-1-7b-neusym $R/inject_peer_operand.jsonl`, then B2's command with `--prefixes inject_peer_operand.jsonl --budget 11` | 11 | ~$9 |
 | B10 | H2x continuations, **12 samples per prefix** (Amendment 3) | files built by Siddhant from B3's output; posted when B3 is back | — | ~$20 |
 
 ### Readers (monitor audit), after B1/B4 files are on the volumes; ~$1–3 each, 2 h cap each
