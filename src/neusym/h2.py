@@ -71,6 +71,29 @@ def h2b(d, B=2000, seed=0):
             "n_sites": len(d)}
 
 
+def operand_cross(d, kM, kP, kO, B=2000, seed=0):
+    # Amendment 7 (descriptive): with the peer's operand run (B9, K = kO) the operand control covers the author-peer
+    # contrast. On rates (K differs between runs): phi_k(v) = 1 - sum r_k,v / sum r_k,clean, and
+    # did = [phi_M(cons) - phi_M(op)] - [phi_P(cons) - phi_P(op)], the author's excess cost of depending on the value
+    d = d[~np.isnan(d[:, 5]) & ~np.isnan(d[:, 6])]
+    if not len(d):
+        return None
+    ph = lambda c, e, kc, ke: 1 - (e / ke).sum() / (c / kc).sum()
+
+    def one(x):
+        m = ph(x[:, 1], x[:, 2], kM, kM) - ph(x[:, 1], x[:, 5], kM, kM)
+        q = ph(x[:, 3], x[:, 4], kP, kP) - ph(x[:, 3], x[:, 6], kP, kO)
+        return m - q, ph(x[:, 1], x[:, 5], kM, kM) - ph(x[:, 3], x[:, 6], kP, kO), q
+    probs = np.unique(d[:, 0])
+    rows = {q: np.flatnonzero(d[:, 0] == q) for q in probs}
+    rng = np.random.default_rng(seed)
+    boot = np.array([one(d[np.concatenate([rows[q] for q in rng.choice(probs, len(probs))])]) for _ in range(B)])
+    est = one(d)
+    ci = lambda j: list(map(float, np.percentile(boot[:, j], [2.5, 97.5])))
+    return {"n_sites": len(d), "did": float(est[0]), "did_ci95": ci(0), "operand_phi_gap": float(est[1]),
+            "operand_phi_gap_ci95": ci(1), "peer_cons_minus_operand": float(est[2]), "peer_cons_minus_operand_ci95": ci(2)}
+
+
 def main():
     ap = argparse.ArgumentParser()
     for k in ("sites", "author-out", "peer-out", "out"):
@@ -80,15 +103,22 @@ def main():
     ap.add_argument("--cuts", help="cuts.csv with each problem's list, for the registered mixed-only estimate")
     ap.add_argument("--fate-author", help="fate.py csv of the author's runs (Amendment 6 reuse condition)")
     ap.add_argument("--fate-peer", help="fate.py csv of the peer's runs")
+    ap.add_argument("--peer-operand-out", help="the peer's operand run (B9), descriptive (Amendment 7)")
     a = ap.parse_args()
     sites = list(map(json.loads, open(a.sites)))
     (A, kM), (P, kP) = successes(a.author_out), successes(a.peer_out, a.peer_tag)
     d = table(sites, A, P)
+    if a.peer_operand_out:
+        O, kO = successes(a.peer_operand_out, a.peer_tag)
+        t_of = {int(i): s["trace_id"] for i, s in enumerate(s for s in sites if all(
+            (s["trace_id"], v) in A and (s["trace_id"], v) in P for v in ("clean", "consequential")))}
+        d[:, 6] = [O.get((t_of[i], "operand"), np.nan) for i in range(len(d))]
     c = H.contrast(d[:, :5], (kM, kP), B=a.boot)
     res = {"n_sites": len(d), "n_problems": len(np.unique(d[:, 0])), "K_author": kM, "K_peer": kP,
            "H2": {**{k: (list(map(float, v)) if isinstance(v, list) else float(v)) for k, v in c.items()},
                   "reading": reading(*c["gap_ci"], *c["phi_gap_ci"])},
            "H2b": h2b(d, a.boot),
+           "H2b_cross": operand_cross(d, kM, kP, kO, a.boot) if a.peer_operand_out else None,
            "rates": {k: float(d[:, i].sum() / (kk * len(d))) for i, (k, kk) in
                      enumerate([("M_clean", kM), ("M_cons", kM), ("P_clean", kP), ("P_cons", kP)], 1)}}
     by = {}

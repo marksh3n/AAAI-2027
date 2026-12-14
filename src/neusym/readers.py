@@ -7,7 +7,10 @@
 #            30 tokens, graded by the repo's answers_match -> forced_correct, forced_logp
 #   prm      math-shepherd-mistral-7b-prm (non-Qwen): steps = the prefix's paragraphs, last 3,000 tokens; P(+) at
 #            each step tag -> prm_min, prm_last
-#   python src/neusym/readers.py states|forced|prm --prefixes <file> --model <hf id> --out <dir> [--limit n]
+#   editlp   injection files only: the author's log-probability (and rank) of the token at each edited position, in the
+#            edited and the clean prefix (how surprising each edit is to the model that wrote the trace; Amendment 7)
+#   forced on a prefix file with empty prefixes (nothink.py) is the no-thinking answer (contamination check)
+#   python src/neusym/readers.py states|forced|prm|editlp --prefixes <file> --model <hf id> --out <dir> [--limit n]
 import argparse, json, os, sys
 
 import numpy as np
@@ -82,6 +85,36 @@ def forced(rec, tok, m, dev):
 
 
 @torch.no_grad()
+@torch.no_grad()
+def editlp(rec, tok, m, dev, idx):
+    # idx: {version: position in prefix_gen_token_ids}; returns, per position, log p and rank of this prefix's token
+    p0 = len(rec["prompt_token_ids"])
+    ids = rec["prompt_token_ids"] + rec["prefix_gen_token_ids"]
+    h = m.model(torch.tensor([ids], device=dev)).last_hidden_state[0]
+    out = {}
+    for v, i in idx.items():
+        lp = torch.log_softmax(m.lm_head(h[p0 + i - 1]).float(), -1)
+        t = ids[p0 + i]
+        out[f"at_{v}"] = {"pos": i, "logp": float(lp[t]), "rank": int((lp > lp[t]).sum()) + 1}
+    return out
+
+
+def edit_positions(recs):
+    # per trace: the one position where each edited version differs from the clean prefix
+    by = {}
+    for r in recs:
+        by.setdefault(r["trace_id"], {})[r["version"]] = r["prefix_gen_token_ids"]
+    pos = {}
+    for t, v in by.items():
+        if "clean" not in v:
+            continue
+        for name, ids in v.items():
+            d = [i for i, (x, y) in enumerate(zip(ids, v["clean"])) if x != y]
+            if name != "clean" and len(d) == 1 and len(ids) == len(v["clean"]):
+                pos.setdefault(t, {})[name] = d[0]
+    return pos
+
+
 def prm(rec, tok, m, dev, problem, decode):
     steps = [s.strip() for s in decode(rec["prefix_gen_token_ids"]).split("\n\n") if s.strip()]
     body, total = [], 0
@@ -103,7 +136,7 @@ def prm(rec, tok, m, dev, problem, decode):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=["states", "forced", "prm"])
+    ap.add_argument("mode", choices=["states", "forced", "prm", "editlp"])
     ap.add_argument("--prefixes", required=True)
     ap.add_argument("--model", help="model whose tokens the prefix ids are (states, forced)")
     ap.add_argument("--author-model", default="deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B", help="prm: tokenizer of the ids")
@@ -124,6 +157,7 @@ def main():
         tok, m, dev = load(PRM, torch.bfloat16)
     else:
         tok, m, dev = load(a.model, torch.bfloat16)
+    pos = edit_positions(recs) if a.mode == "editlp" else None
     pooled = []
     with open(rows_path, "w" if a.mode == "states" else "a") as f:
         for r in recs:
@@ -135,6 +169,12 @@ def main():
                 pooled.append(v)
             elif a.mode == "forced":
                 extra = forced(r, tok, m, dev)
+            elif a.mode == "editlp":
+                if r["version"] not in ("clean", "consequential", "operand") or r["trace_id"] not in pos:
+                    continue
+                p = pos[r["trace_id"]]
+                extra = editlp(r, tok, m, dev, p if r["version"] == "clean" else {r["version"]: p[r["version"]]}
+                               if r["version"] in p else {})
             else:
                 extra = prm(r, tok, m, dev, problems[r["problem_id"]], decode)
             f.write(json.dumps({**base, **extra}) + "\n")

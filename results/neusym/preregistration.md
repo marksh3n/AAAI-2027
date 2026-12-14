@@ -430,3 +430,34 @@ was downloaded or read"; the start times of those runs on the Modal ledger will 
 (c) Amendment 5 item 1's token count double-counted the cut: extra generated tokens = restart × (mean tokens of
 E − mean continuation tokens of B). The code had the same error and is fixed.
 (d) Amendment 5 item 6(e): "math and science" becomes "math" unless a SciBench panel cell is admitted and run.
+
+## Amendment 7 (Mon Dec 14, 2026; before any output it governs exists, except 3 edited-token and 3 no-thinking records read while testing the code; the commit time is the record)
+
+All items are descriptive and outside Holm; none changes a confirmatory test or reading.
+
+**1. The peer's operand run (B9, K = 6).** With it, the operand control covers the author–peer contrast:
+`h2.py --peer-operand-out` reports did = [φ_M(cons) − φ_M(op)] − [φ_P(cons) − φ_P(op)] on rates (the runs differ
+in K), the operand-edit gap φ_M(op) − φ_P(op), and the peer's own consequential-minus-operand contrast, each with
+a problem-cluster bootstrap. did > 0 reads "the author's extra cost needs the false value to be used"; a
+consequential gap matched by an equal operand gap reads "the author is more sensitive to any edit of its own text".
+
+**2. How surprising each edit is (`readers.py editlp`).** The author's log-probability and rank of the edited
+token in the consequential and operand prefixes, and of the original token at both positions in the clean prefix;
+the same for Qwen3 on its re-tokenized prefixes. Computed in float32 on CPU (HF transformers). Reported: medians,
+and the paired consequential − operand difference for each model with a problem-cluster bootstrap. H2b is also
+reported on the half of sites with the smallest |log p(cons) − log p(op)| for the author, and H2 by tercile of the
+author-minus-peer log-probability of the consequential edit (does the author pay more where the edit surprises it
+more?).
+
+**3. Contamination (`nothink.py`, then `readers.py forced`).** The forced answer with an empty thought: DeepSeek on
+the 359 E1 problems that have E2 or E2-stratum prefixes, Qwen3 on the 160 mixed problems with E3 prefixes.
+Reported: accuracy, and accuracy on the problems the model's own sampled traces solve less than half the time.
+High accuracy there is stated as a contamination risk in the limitations; it changes no reading.
+
+**4. Reporting.** Whatever H2 reads, the abstract gives the plain-loss gap φ_M − φ_P with its interval, beside the
+latent gap. Under Amendment 6 the reading may well be "on the latent scale only": at the calibrated design with
+the author's baseline 0.5 above the peer's, the φ interval agrees in 0.095 of runs at a latent gap of 0.2.
+
+**5. Order of the remaining runs** (runbook, Dec 14): the readers (R1–R5, B7) and the checks (H1 coverage, B9)
+come before the H1 top-up, so that if credit runs out the top-up is cut first and H1 is read at K = 6 as
+Amendment 4 allows.
