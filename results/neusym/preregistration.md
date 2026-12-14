@@ -277,3 +277,24 @@ departures at once (`results/neusym/gc/h1_stress_rs.json`; the 14-world stress o
   is not used (it is degenerate at λ = 1).
 - **Diagnostic:** the share of bootstrap draws with |λ| > 0.998 (the parameter bound) is reported for the peer
   and the anchor; a large share means the interval's upper end is the bound, not data.
+
+## Amendment 3 (Sun Dec 13, 2026, 21:30 America/Edmonton; before any H2 output has been read)
+
+**The §3 power statement was optimistic.** §3 assumed baselines from the G-C (probit mean 0.6–1.6, sd 1), giving
+SD ≈ 0.07 and 80% power at a 0.21 gap. The Qwen3 smoke (G-T, 20 prefixes) shows a strongly bimodal peer
+baseline: probit-normal fit μ 2.47, σ 2.83 (13 of 20 prefixes at 6/6, 2 at 0/6), and 253 of 310 sites come
+from author traces that ended correct. Under these baselines (`src/neusym/h2_power.py`,
+`results/neusym/gc/h2_power_calibrated.json`, 200 reps per case) the estimator stays unbiased (|bias| ≤ 0.016)
+but SD ≈ 0.11, and a 0.2 gap clears 1.96 SD in only 40–49% of runs (0.3: 70–78%).
+
+**Change: K = 12 for H2's two confirmatory runs.** I1 author (clean, consequential, operand) and I1 peer (clean,
+consequential) each get a second run of 6 samples on the same prefixes under new prefix ids (`inj2/…`), hence
+fresh seeds (`inject_author_k2.jsonl`, `inject_peer_2v_k2.jsonl`, hashes in `results/neusym/runs/MANIFEST.sha256`).
+`h2.py` sums successes over the two runs per prefix (K = 12) and refuses unequal sample counts. In simulation at
+the calibrated baselines, K = 12 gives SD 0.083 (vs 0.122) and power ≈ 0.63 at a 0.2 gap, the same gain as
+doubling the sites at the same cost, without new sources. H2, H2b and the §3 reading rules are otherwise
+unchanged. If the top-up cannot be funded, H2 is read at K = 6 and the power above is stated in the paper.
+**Funding order (replaces Amendment 1's start):** B1–B2 (K = 6) → top-up B1b–B2b → the rest of B → panel cells.
+**H2x likewise at K = 12** (its files are built from E13, not yet run): at the calibrated baselines with ~130
+sites per author, K = 6 gives SD 0.127 and power ≈ 0.40 at A = 0.2; K = 12 gives SD 0.082 and ≈ 0.67. B10 is
+run with 12 samples per prefix.

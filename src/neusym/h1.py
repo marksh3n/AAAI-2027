@@ -52,26 +52,63 @@ def reading(lo, hi):
     return "inconclusive"
 
 
-def boot(g, YM, YP, YA=None, B=2000, seed=0, ratio_slope=True, time_limit=None, log=sys.stderr):
+def draws(n, B, seed=0):
+    # the bootstrap draws as weights per problem, in order: any split of these rows across workers gives the same
+    # draws as one sequential run
+    rng = np.random.default_rng(seed)
+    return np.stack([BP.cluster_weights(rng, n) for _ in range(B)])
+
+
+def fit_chunk(args):
+    # one worker's share: lambda for the peer (and the anchor) on each weight row, each fit started at the full-data fit
+    g, yM, yP, yA, xP, xA, W, rs = args
+    lp = [BP.fit(g, yM, yP, xP, ratio_slope=rs, w=w)["lambda"] for w in W]
+    la = [BP.fit(g, yM, yA, xA, ratio_slope=rs, w=w)["lambda"] for w in W] if yA is not None else []
+    return lp, la
+
+
+def boot(g, YM, YP, YA=None, B=2000, seed=0, ratio_slope=True, time_limit=None, log=sys.stderr, workers=1,
+         lambdas=None, mapper=None, chunk_rounds=20):
     # g must index problems 0..n-1 (arrays() gives that); each draw is a weight per problem (biprobit.cluster_weights)
+    # workers > 1: chunks in parallel processes; mapper: any map over chunks (Modal's .map in scripts/h1boot_modal.py)
     rs = ratio_slope
     fP = BP.fit(g, YM.sum(1), YP.sum(1), ratio_slope=rs)
     fA = BP.fit(g, YM.sum(1), YA.sum(1), ratio_slope=rs) if YA is not None else None
     n = int(g.max()) + 1
-    rng = np.random.default_rng(seed)
-    lp, la = [], []
+    W = draws(n, B, seed)
+    yA = YA.sum(1) if fA else None
+    xA = fA["x"] if fA else None
     t0 = time.time()
-    for b in range(B):
-        if time_limit and time.time() - t0 > time_limit:
-            print(f"boot: time limit {time_limit:.0f}s reached after {b} of {B} rounds", file=log, flush=True)
-            break
-        w = BP.cluster_weights(rng, n)
-        lp.append(BP.fit(g, YM.sum(1), YP.sum(1), fP["x"], ratio_slope=rs, w=w)["lambda"])
-        if fA:
-            la.append(BP.fit(g, YM.sum(1), YA.sum(1), fA["x"], ratio_slope=rs, w=w)["lambda"])
-        if (b + 1) % 10 == 0 or b + 1 == B:
-            el = time.time() - t0
-            print(f"boot: {b + 1}/{B} rounds, {el:.0f}s, ~{el / (b + 1) * (B - b - 1):.0f}s left", file=log, flush=True)
+    if lambdas is not None:
+        lp, la = lambdas
+    elif workers > 1 or mapper is not None:
+        parts = np.array_split(np.arange(B), max(1, -(-B // chunk_rounds)) if mapper else workers * 4)
+        jobs = [(g, YM.sum(1), YP.sum(1), yA, fP["x"], xA, W[i], rs) for i in parts if len(i)]
+        lp, la = [], []
+        ex = None
+        if mapper is None:
+            import multiprocessing as mp
+            from concurrent.futures import ProcessPoolExecutor
+            ex = ProcessPoolExecutor(workers, mp_context=mp.get_context("spawn"))
+            mapper = lambda js: ex.map(fit_chunk, js)
+        for a, b in mapper(jobs):
+            lp += a
+            la += b
+            print(f"boot: {len(lp)}/{B} rounds, {time.time() - t0:.0f}s", file=log, flush=True)
+        if ex:
+            ex.shutdown()
+    else:
+        lp, la = [], []
+        for b in range(B):
+            if time_limit and time.time() - t0 > time_limit:
+                print(f"boot: time limit {time_limit:.0f}s reached after {b} of {B} rounds", file=log, flush=True)
+                break
+            a_, b_ = fit_chunk((g, YM.sum(1), YP.sum(1), yA, fP["x"], xA, W[b:b + 1], rs))
+            lp += a_
+            la += b_
+            if (b + 1) % 10 == 0 or b + 1 == B:
+                el = time.time() - t0
+                print(f"boot: {b + 1}/{B} rounds, {el:.0f}s, ~{el / (b + 1) * (B - b - 1):.0f}s left", file=log, flush=True)
     sq = lambda v: np.sign(v) * np.asarray(v) ** 2
     out = {"boot_rounds": len(lp), "boot_truncated": len(lp) < B, "peer": {**{k: v for k, v in fP.items() if k != "x"},
                     "lambda2_ci": list(map(float, np.percentile(sq(lp), [2.5, 97.5]))),
@@ -93,7 +130,7 @@ def both_mixed(peer_sources):
     return {p for p, v in k.items() if 0 < v < 6}
 
 
-def main():
+def main(argv=None, mapper=None):
     ap = argparse.ArgumentParser()
     for k in ("e2", "e2-out", "e3-out", "out"):
         ap.add_argument(f"--{k}", required=True)
@@ -103,7 +140,8 @@ def main():
     ap.add_argument("--ratio-slope", action="store_true", help="no-op: the slope-ratio model is the default (Amendment 2)")
     ap.add_argument("--fixed-slope", action="store_true", help="the fixed-slope model (failed G-C; diagnostics only)")
     ap.add_argument("--time-limit", type=float, help="seconds; the bootstrap stops early past it")
-    a = ap.parse_args()
+    ap.add_argument("--workers", type=int, default=1, help="parallel processes for the bootstrap (same draws)")
+    a = ap.parse_args(argv)
     prefixes = list(map(json.loads, open(a.e2)))
     M, P = outcomes(a.e2_out), outcomes(a.e3_out, "e3/")
     A = outcomes(a.e3c_out, "e3c/") if a.e3c_out else None
@@ -113,7 +151,8 @@ def main():
     YA = np.stack([A[p["prefix_id"]] for p in prefixes if p["prefix_id"] in M and p["prefix_id"] in P
                    and p["problem_id"] in set(probs)]) if A else None
     res = {"n_problems": len(probs), "n_prefixes": len(g), "D_M": SH.d_hat(g, YM), "D_P": SH.d_hat(g, YP),
-           **boot(g, YM, YP, YA, a.boot, ratio_slope=not a.fixed_slope, time_limit=a.time_limit)}
+           **boot(g, YM, YP, YA, a.boot, ratio_slope=not a.fixed_slope, time_limit=a.time_limit,
+                 workers=a.workers, mapper=mapper)}
     lo, hi = res["peer"]["lambda2_ci"]
     res["reading"] = reading(lo, hi)
     if res["reading"].startswith("below") and "anchor" in res:

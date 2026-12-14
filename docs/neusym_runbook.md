@@ -45,6 +45,8 @@ In this order; if money runs out, stop at a line and say which.
 |---|---|---|---|---|
 | B1 | **I1 author** (H2, H2b): 310 sites × 3 versions | `put e0-r1-1-5b-neusym $R/inject_author.jsonl`<br>`ds modal run --detach scripts/replication_modal.py --step prefixes --prefixes inject_author.jsonl --samples 6 --budget 9.5` | 9.5 | ~$7 |
 | B2 | **I1 peer** (H2): clean + consequential | `put e0-qwen3-1-7b-neusym $R/inject_peer_2v.jsonl`<br>`qwen modal run --detach scripts/replication_modal.py --step prefixes --prefixes inject_peer_2v.jsonl --samples 6 --budget 21` | 21 | ~$17 |
+| B1b | **H2 top-up to K = 12** (Amendment 3: the real peer baseline makes K = 6 underpowered) — author | `put e0-r1-1-5b-neusym $R/inject_author_k2.jsonl`<br>`ds modal run --detach scripts/replication_modal.py --step prefixes --prefixes inject_author_k2.jsonl --samples 6 --budget 9.5` | 9.5 | ~$7 |
+| B2b | H2 top-up — peer | `put e0-qwen3-1-7b-neusym $R/inject_peer_2v_k2.jsonl`<br>`qwen modal run --detach scripts/replication_modal.py --step prefixes --prefixes inject_peer_2v_k2.jsonl --samples 6 --budget 21` | 21 | ~$17 |
 | B3 | **E13** Qwen3's own traces, 168 mixed problems (H1 stratum; H2x sites) | `modal volume put --force e0-qwen3-1-7b-neusym results/neusym/mixed_problems.jsonl /inputs/problems.jsonl`<br>`qwen modal run scripts/replication_modal.py --step t0`<br>`qwen modal run --detach scripts/replication_modal.py --step sources --samples 6 --budget 9` | 9 | ~$6 |
 | B4 | **E2** DeepSeek re-runs at c_p (H1) | `put e0-r1-1-5b-neusym $R/e2.jsonl`<br>`ds modal run --detach scripts/replication_modal.py --step prefixes --prefixes e2.jsonl --samples 6 --budget 8` | 8 | ~$6 |
 | B5 | **E3** Qwen3 continues the same prefixes (H1) | `put e0-qwen3-1-7b-neusym $R/e3.jsonl`<br>`qwen modal run --detach scripts/replication_modal.py --step prefixes --prefixes e3.jsonl --samples 6 --budget 25` | 25 | ~$21 |
@@ -53,7 +55,7 @@ In this order; if money runs out, stop at a line and say which.
 | B8 | **E3c** DeepSeek at T 1.0 from text (H1 anchor) | `put e0-r1-1-5b-neusym $R/e3c.jsonl`, then B4's command with `--prefixes e3c.jsonl --temp 1.0 --budget 8` | 8 | ~$6 |
 | B9 | I1 peer, operand version (H2b for the peer) | `put e0-qwen3-1-7b-neusym $R/inject_peer_operand.jsonl`, then B2's command with `--prefixes inject_peer_operand.jsonl --budget 11` | 11 | ~$9 |
 | B9b | **Second, non-Qwen peer** (R1-Distill-Llama-8B) on I1, clean + consequential (reviewer: both models are Qwen-family) | `put e0-r1-llama-8b-neusym $R/inject_llama_2v.jsonl`<br>`llama modal run --detach scripts/replication_modal.py --step prefixes --prefixes inject_llama_2v.jsonl --samples 6 --budget 20` | 20 | ~$12–18 |
-| B10 | H2x continuations | files built by Siddhant from B3's output; posted when B3 is back | — | ~$10 |
+| B10 | H2x continuations, **12 samples per prefix** (Amendment 3) | files built by Siddhant from B3's output; posted when B3 is back | — | ~$20 |
 
 ### Readers (monitor audit), after B1/B4 files are on the volumes; ~$1–3 each, 2 h cap each
 
