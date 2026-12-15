@@ -1,5 +1,5 @@
 # coverage of H2's problem-cluster percentile interval for delta_M - delta_P and of the phi-gap interval
-# (red-team item 12, Amendment 6), at the calibrated design (310 sites, 2 per problem, K = 12, peer baseline from G-T)
+# at the calibrated design (310 sites, 2 per problem, K = 12, peer baseline from G-T)
 #   python src/neusym/h2_coverage.py --reps 100 --boot 200 --out results/neusym/gc/h2_coverage.json
 import argparse, json, os, sys
 

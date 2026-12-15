@@ -1,12 +1,12 @@
-# H2 generalization panel (amendment 1): delta_M - delta_Q for every (dataset, continuer Q) cell, and pooled
+# H2 generalization panel: delta_M - delta_Q for every (dataset, continuer Q) cell, and pooled
 # gaps, with one problem-cluster bootstrap per dataset shared by all of its cells (cells that share the author's
 # continuations are correlated; a meta-analysis of separate intervals would ignore that).
 #   pooled: mean over all cells; per continuer (mean over datasets); per dataset (mean over continuers)
 #   reading: "pooled excess, no contradicting cell" if the all-cell lower bound > 0, no cell upper bound < 0, >= 3/4 of points > 0
-#   admission (amendment 1), checked here when the inputs are given: continuer smoke (--smoke DATASET CONTINUER FILE)
+#   feasibility, checked here when the inputs are given: continuer smoke (--smoke DATASET CONTINUER FILE)
 #   >= 90% samples finished or parseable and clean success in [0.15, 0.95]; dataset (--source DATASET FILE, DeepSeek's
 #   source run) accuracy in [0.25, 0.95] and median trace <= 12,000 tokens; >= 100 sites from >= 60 problems.
-#   A failed cell is reported with its gate and left out of the pools. Amendment 6: a cell with < 30 informative sites
+#   A failed cell is reported with its gate and left out of the pools. A cell with < 30 informative sites
 #   (continuer's clean success > 0) cannot count as non-contradicting, and the reading also needs the pooled phi gap.
 #   python src/neusym/panel.py --cell math qwen3 sites.jsonl author_out.jsonl peer_out.jsonl peer/ [--cell ...] --out panel.json
 import argparse, json, os, sys

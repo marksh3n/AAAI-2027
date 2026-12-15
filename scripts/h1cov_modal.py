@@ -1,4 +1,4 @@
-# H1 coverage check (Amendment 6 item 3) on Modal CPUs: one container per simulated data set
+# H1 coverage check on Modal CPUs: one container per simulated data set
 #   modal run scripts/h1cov_modal.py --args "--lam2 0.5,0.72 --reps 100 --boot 200 --out results/neusym/gc/h1_coverage.json"
 # ~23 CPU-s per fit (Dec 14 measurement); at the H1 bootstrap's measured ~$0.05-0.07 per core-hour:
 # --lam2 0.5 (100 data sets x 201 fits, ~130 core-hours) ~ $6-9; adding 0.72 ~ $10-13

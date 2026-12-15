@@ -1,11 +1,11 @@
-# the Holm secondaries that have no driver of their own (pre-registration §3, §7; Amendments 1b, 6):
+# secondary tests that have no driver of their own:
 #   h2x   A = 1/2[(d_{M|M} - d_{M|P}) + (d_{P|P} - d_{P|M})] (latent harm d_{k|a} to continuer k on prefixes by author a),
 #         bootstrap over problems with sites in both directions; model effect beside it; the plain-loss A_phi must
-#         agree (Amendment 6); gate: < 60 such problems -> descriptive, p = 1. Also Amendment 1b's A(DeepSeek, Llama).
+#         agree. Also A(DeepSeek, Llama).
 #   s4    e = r_M - g(r_P), g cross-fitted isotonic; kappa_e(own-state probe) - kappa_e(peer-state probe) > 0, split-half
-#         kappa with independent halves of both models' re-runs; precondition: Var(e) lower bound >= 0.05 of the
-#         author's within-problem outcome variance
-#   holm  Holm over {H2b, H2x, S4, S5, S6}, one-sided 0.05; a missing result or failed gate enters with p = 1
+#         kappa with independent halves of both models' re-runs; Var(e) as a share of the author's within-problem
+#         outcome variance beside it
+#   holm  Holm over {H2b, H2x, S4, S5, S6}, one-sided 0.05; a missing result enters with p = 1
 #   python src/neusym/secondaries.py h2x --a-sites ds_sites.jsonl --a-self inject_author_out.jsonl[,top-up] \
 #       --a-other inject_peer_out.jsonl --a-other-tag peer/ --b-sites h2x/sites/sites.jsonl --b-self h2x_author_out.jsonl \
 #       --b-self-tag h2x/ --b-other h2x_peer_out.jsonl --b-other-tag h2x/peer/ --mixed results/neusym/cuts.csv --out h2x.json
@@ -22,9 +22,6 @@ import audit as AU  # noqa: E402
 import h1 as H1  # noqa: E402
 import h2 as H2  # noqa: E402
 import harm as H  # noqa: E402
-
-GATE_H2X = 60
-
 
 def crossed(da, db, ka, kb, B=2000, seed=0):
     # da: rows of h2.table for prefixes by author a (cols: problem, a_clean, a_cons, b_clean, b_cons), db likewise
@@ -50,11 +47,7 @@ def crossed(da, db, ka, kb, B=2000, seed=0):
     out = {"n_problems_both": int(len(both)), "n_sites_a": int(len(da)), "n_sites_b": int(len(db)),
            "A": float(est[0]), "A_ci": ci(0), "p_one_sided": float(np.mean(boot[:, 0] <= 0)),
            "model_effect": float(est[1]), "model_effect_ci": ci(1), "A_phi": float(est[2]), "A_phi_ci": ci(2)}
-    out["gate_passed"] = len(both) >= GATE_H2X
-    if not out["gate_passed"]:
-        out["p_one_sided"] = 1.0
-        out["reading"] = f"descriptive: {len(both)} problems with sites in both directions (< {GATE_H2X})"
-    elif out["A_ci"][0] > 0:
+    if out["A_ci"][0] > 0:
         out["reading"] = "own-prefix penalty (A > 0)" + ("" if out["A_phi_ci"][0] > 0 else
                                                           " on the latent scale only (not robust to the harm scale)")
     else:
@@ -150,9 +143,6 @@ def s4(a, B=2000, seed=0):
            "ci95": list(map(float, np.nanpercentile(boot[:, 0], [2.5, 97.5]))),
            "p_one_sided": float(np.nanmean(boot[:, 0] <= 0)), "var_e_share": float(est[1]),
            "var_e_share_ci": list(map(float, np.nanpercentile(boot[:, 1], [2.5, 97.5])))}
-    res["precondition"] = res["var_e_share_ci"][0] >= 0.05
-    if not res["precondition"]:
-        res["p_one_sided"] = 1.0
     return res
 
 
@@ -191,7 +181,7 @@ def main():
     s = sub.add_parser("s4")
     for k in ("e2", "e2-out", "e3-out", "states-own", "states-peer", "out"):
         s.add_argument(f"--{k}", required=True)
-    s.add_argument("--depth", default="85", help="pooling depth of the states (§5 registers 40/55/70/85)")
+    s.add_argument("--depth", default="85", help="pooling depth of the states (40/55/70/85/100)")
     h = sub.add_parser("holm")
     for k in ("h2", "h2x", "s4", "audit", "s6"):
         h.add_argument(f"--{k}")

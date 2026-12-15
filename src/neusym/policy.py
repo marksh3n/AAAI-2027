@@ -1,4 +1,4 @@
-# S6 (pre-registration §6): branch vs restart at equal compute, mixed problems
+# S6: branch vs restart at equal compute, mixed problems
 #   branch   one E1 prefix at c_p continued K times, majority vote; cost c_p + all continuation tokens;
 #            averaged over the problem's E2 prefixes
 #   restart  maj@k over the problem's E1 traces (all k-subsets), cost k x mean trace tokens; the restart frontier
@@ -126,7 +126,7 @@ def reach_prefix(traces, t, cut, cont, source_ok):
 
 
 def reach(problems, B=2000, seed=0):
-    # exploratory (Amendment 5): the restart value a monitor could reach if it knew each prefix's success
+    # the restart value a monitor could reach if it knew each prefix's success
     # probability up to K/2 re-runs, against the hindsight oracle (restart iff the source trace failed) and random
     # restarts at the reachable rate. Per problem: mean over its prefixes; problem-cluster bootstrap.
     pids = sorted(problems)
@@ -154,7 +154,7 @@ def reach(problems, B=2000, seed=0):
     return out
 
 
-def load_reach(e1, e2, e2_out):
+def load_reach(e1, e2, e2_out, with_ids=False):
     tr = {}
     for r in map(json.loads, open(e1)):
         for s in sorted(r["samples"], key=lambda s: s["sample_idx"]):
@@ -171,7 +171,7 @@ def load_reach(e1, e2, e2_out):
         p = pre[pid]
         q, t = str(p["problem_id"]), int(p["trace_id"].rsplit("_", 1)[1])
         if q in tr:
-            out.setdefault(q, []).append((tr[q], t, p["cut_token_idx"], cont, tr[q][t][1]))
+            out.setdefault(q, []).append((tr[q], t, p["cut_token_idx"], cont, tr[q][t][1]) + ((pid,) if with_ids else ()))
     return out
 
 
@@ -190,7 +190,7 @@ def load(e1, e2, e2_out):
 
 
 def companions(probs, limits=(4096, 8192, 16384), js=(1, 2), cap=4096):
-    # descriptive companions of S6 (Amendment 6): timeout at fixed limits and the re-run-guided restart, each as
+    # companions of S6: timeout at fixed limits and the re-run-guided restart, each as
     # (accuracy, mean tokens) pooled over mixed problems, beside the restart frontier's accuracy at the same cost
     out = {}
     tr = {q: rows[0][0] for q, rows in probs.items()}
@@ -214,15 +214,15 @@ def main():
     ap = argparse.ArgumentParser()
     for k in ("e1", "e2", "e2-out", "out"):
         ap.add_argument(f"--{k}", required=True)
-    ap.add_argument("--reach", action="store_true", help="the reachable restart value (Amendment 5) instead of S6")
-    ap.add_argument("--companions", action="store_true", help="timeout and guided companions (descriptive)")
+    ap.add_argument("--reach", action="store_true", help="the reachable restart value instead of S6")
+    ap.add_argument("--companions", action="store_true", help="timeout and guided companions")
     a = ap.parse_args()
     if a.reach:
         res = reach(load_reach(a.e1, a.e2, a.e2_out))
     elif a.companions:
         res = companions(load_reach(a.e1, a.e2, a.e2_out))
     else:
-        # S6 is registered at K = 6: give the first E2 run only, not its k2/ top-up (Amendment 6)
+        # S6 is at K = 6: the first E2 run only, not its k2/ top-up
         assert "," not in a.e2_out, "S6 reads the first E2 run only"
         res = contrast(load(a.e1, a.e2, a.e2_out))
     json.dump(res, open(a.out, "w"), indent=1)

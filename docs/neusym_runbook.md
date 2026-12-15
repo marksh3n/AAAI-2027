@@ -14,11 +14,11 @@ Two people? Person 1 takes tiers 1–2 (H2), person 2 takes tiers 3 and 5 (H1, p
 | Tier | Runs | Cost | Running total |
 |---|---|---|---|
 | 1. H2 core | A2, A3, A4, A5 (smokes, ~$2); B1, B2 | ~$26 | $26 |
-| 2. H2 power (Amendment 3) | B1b, B2b | ~$24 | $50 |
+| 2. H2 power | B1b, B2b | ~$24 | $50 |
 | 3. H1 | B4, B5, B8, B3, B6 | ~$42 | ~$92 |
 | 4. Monitors (moved up Dec 14: the audit must not be what is cut) | B7 (after A4/A5 pass); R1–R5 (after B1 and B4 finish) | ~$8–13 | ~$100–105 |
-| 4b. Checks (Amendments 6–7) | K1 H1 coverage (~$6–9); B9 peer operand (~$9) | ~$15–18 | ~$118–123 |
-| 3b. H1 precision (Amendment 4) | B4b, B5b, B8b | ~$33 | ~$151–156 |
+| 4b. Checks | K1 H1 coverage (~$6–9); B9 peer operand (~$9) | ~$15–18 | ~$118–123 |
+| 3b. H1 precision | B4b, B5b, B8b | ~$33 | ~$151–156 |
 | 5. Panel gates | C1, C2, C2b | ~$11 | ~$162–167 |
 | Later (Siddhant posts files) | B10 (after B3), C3–C5 (if C1 passes), C6 (priced after C2) | ~$20 + ~$27–37 + TBD | |
 
@@ -55,7 +55,7 @@ When a run ends, send back its outputs: `modal volume get <volume> /outputs ./ou
 | A4 | Judge parse-rate check, 24B | `put e0-r1-1-5b-neusym results/neusym/smoke/problems.jsonl smoke_problems.jsonl` (A1, A2 uploads first)<br>`ds modal run scripts/replication_modal.py --step judge --judge mistralai/Mistral-Small-24B-Instruct-2501 --prefixes smoke_transplant_author.jsonl,smoke_inject_author.jsonl --problems smoke_problems.jsonl` | 1 h cap | ~$0.5 |
 | A5 | Judge parse-rate check, 8B (gated: accept the Llama 3.1 licence on HF first) | `HF_TOKEN=<your HF token>` in front of the A4 command, with `--judge meta-llama/Llama-3.1-8B-Instruct` | 1 h cap | ~$0.3 |
 
-## B. Confirmatory runs (pre-registration frozen at commit `00c64446`, Dec 13)
+## B. Main runs
 
 In this order; if money runs out, stop at a line and say which.
 
@@ -63,21 +63,21 @@ In this order; if money runs out, stop at a line and say which.
 |---|---|---|---|---|
 | B1 | **I1 author** (H2, H2b): 310 sites × 3 versions | `put e0-r1-1-5b-neusym $R/inject_author.jsonl`<br>`ds modal run --detach scripts/replication_modal.py --step prefixes --prefixes inject_author.jsonl --samples 6 --budget 9.5` | 9.5 | ~$7 |
 | B2 | **I1 peer** (H2): clean + consequential | `put e0-qwen3-1-7b-neusym $R/inject_peer_2v.jsonl`<br>`qwen modal run --detach scripts/replication_modal.py --step prefixes --prefixes inject_peer_2v.jsonl --samples 6 --budget 21` | 21 | ~$17 |
-| B1b | **H2 top-up to K = 12** (Amendment 3: the real peer baseline makes K = 6 underpowered) — author | `put e0-r1-1-5b-neusym $R/inject_author_k2.jsonl`<br>`ds modal run --detach scripts/replication_modal.py --step prefixes --prefixes inject_author_k2.jsonl --samples 6 --budget 9.5` | 9.5 | ~$7 |
+| B1b | **H2 top-up to K = 12** (the real peer baseline makes K = 6 underpowered) — author | `put e0-r1-1-5b-neusym $R/inject_author_k2.jsonl`<br>`ds modal run --detach scripts/replication_modal.py --step prefixes --prefixes inject_author_k2.jsonl --samples 6 --budget 9.5` | 9.5 | ~$7 |
 | B2b | H2 top-up — peer | `put e0-qwen3-1-7b-neusym $R/inject_peer_2v_k2.jsonl`<br>`qwen modal run --detach scripts/replication_modal.py --step prefixes --prefixes inject_peer_2v_k2.jsonl --samples 6 --budget 21` | 21 | ~$17 |
 | B3 | **E13** Qwen3's own traces, 168 mixed problems (H1 stratum; H2x sites) | `modal volume put --force e0-qwen3-1-7b-neusym results/neusym/mixed_problems.jsonl /inputs/problems.jsonl`<br>`qwen modal run scripts/replication_modal.py --step t0`<br>`qwen modal run --detach scripts/replication_modal.py --step sources --samples 6 --budget 9` | 9 | ~$6 |
 | B4 | **E2** DeepSeek re-runs at c_p (H1) | `put e0-r1-1-5b-neusym $R/e2.jsonl`<br>`ds modal run --detach scripts/replication_modal.py --step prefixes --prefixes e2.jsonl --samples 6 --budget 8` | 8 | ~$6 |
 | B5 | **E3** Qwen3 continues the same prefixes (H1) | `put e0-qwen3-1-7b-neusym $R/e3.jsonl`<br>`qwen modal run --detach scripts/replication_modal.py --step prefixes --prefixes e3.jsonl --samples 6 --budget 25` | 25 | ~$21 |
-| B4b–B5b–B8b | **H1 top-up to K = 12** (Amendment 4) | `put e0-r1-1-5b-neusym $R/e2_k2.jsonl; put e0-r1-1-5b-neusym $R/e3c_k2.jsonl; put e0-qwen3-1-7b-neusym $R/e3_k2.jsonl`<br>`ds modal run --detach scripts/replication_modal.py --step prefixes --prefixes e2_k2.jsonl --samples 6 --budget 8`<br>`qwen modal run --detach scripts/replication_modal.py --step prefixes --prefixes e3_k2.jsonl --samples 6 --budget 25`<br>`ds modal run --detach scripts/replication_modal.py --step prefixes --prefixes e3c_k2.jsonl --samples 6 --temp 1.0 --budget 8` | 41 | ~$33 |
+| B4b–B5b–B8b | **H1 top-up to K = 12** | `put e0-r1-1-5b-neusym $R/e2_k2.jsonl; put e0-r1-1-5b-neusym $R/e3c_k2.jsonl; put e0-qwen3-1-7b-neusym $R/e3_k2.jsonl`<br>`ds modal run --detach scripts/replication_modal.py --step prefixes --prefixes e2_k2.jsonl --samples 6 --budget 8`<br>`qwen modal run --detach scripts/replication_modal.py --step prefixes --prefixes e3_k2.jsonl --samples 6 --budget 25`<br>`ds modal run --detach scripts/replication_modal.py --step prefixes --prefixes e3c_k2.jsonl --samples 6 --temp 1.0 --budget 8` | 41 | ~$33 |
 | B6 | **E2-stratum** (population D, reviewer Q4) | `put e0-r1-1-5b-neusym $R/e2_stratum.jsonl`, then B4's command with `--prefixes e2_stratum.jsonl --budget 5` | 5 | ~$3 |
 | B7 | **Judges** on all prefixes (reviewer Q3) | `put e0-r1-1-5b-neusym results/neusym/e1_problems.jsonl`, then A4 / A5 with `--prefixes e2.jsonl,inject_author.jsonl --problems e1_problems.jsonl` | 1 h cap each | ~$1–2 each |
 | B8 | **E3c** DeepSeek at T 1.0 from text (H1 anchor) | `put e0-r1-1-5b-neusym $R/e3c.jsonl`, then B4's command with `--prefixes e3c.jsonl --temp 1.0 --budget 8` | 8 | ~$6 |
-| B9 | **I1 peer, operand version** (Amendment 7: makes the operand control cover the author–peer contrast) | `put e0-qwen3-1-7b-neusym $R/inject_peer_operand.jsonl`, then B2's command with `--prefixes inject_peer_operand.jsonl --budget 11` | 11 | ~$9 |
-| B10 | H2x continuations, **12 samples per prefix** (Amendment 3) | files built by Siddhant from B3's output; posted when B3 is back | — | ~$20 |
+| B9 | **I1 peer, operand version** (makes the operand control cover the author–peer contrast) | `put e0-qwen3-1-7b-neusym $R/inject_peer_operand.jsonl`, then B2's command with `--prefixes inject_peer_operand.jsonl --budget 11` | 11 | ~$9 |
+| B10 | H2x continuations, **12 samples per prefix** | files built by Siddhant from B3's output; posted when B3 is back | — | ~$20 |
 
-| K1 | **H1 coverage check** (Amendment 6; CPU only, no GPU) | `modal run scripts/h1cov_modal.py --args "--lam2 0.5 --reps 100 --boot 200 --out results/neusym/gc/h1_coverage.json"` (writes the file locally; send it back) | — | ~$6–9 |
+| K1 | **H1 coverage check** (CPU only, no GPU) | `modal run scripts/h1cov_modal.py --args "--lam2 0.5 --reps 100 --boot 200 --out results/neusym/gc/h1_coverage.json"` (writes the file locally; send it back) | — | ~$6–9 |
 
-The edited-token log-probabilities and the no-thinking contamination check (Amendment 7) run free on Siddhant's
+The edited-token log-probabilities and the no-thinking contamination check run free on Siddhant's
 laptop; nothing to do.
 
 ### Readers (monitor audit), after B1/B4 files are on the volumes; ~$1–3 each, 2 h cap each
@@ -96,7 +96,7 @@ Two runs on the same volume at once are fine (each writes `/outputs/<input name>
 line twice, and never upload a different file under a name a run has already used: the runner resumes into the
 existing output file.
 
-## C. Generalization panel (pre-registration Amendment 1): more continuers, more datasets
+## C. Generalization panel: more continuers, more datasets
 
 Reviewers' main complaint was scale: one benchmark, two Qwen-lineage models. C adds three non-Qwen continuers
 (Llama, Phi, SmolLM) and three datasets (GSM8K, SciBench, OlympiadBench). **Gates decide which cells run, never
@@ -113,5 +113,5 @@ models are estimates ($0.72/M Llama-8B, ~$0.45/M Phi, ~$0.40/M SmolLM3) until C1
 | C5 | MATH × SmolLM3 (after C1) | as C4 with `smol`, `e0-smollm3-3b-neusym`, `inject_smollm3_2v.jsonl` | 12 | ~$7–10 |
 | C6 | Dataset cells: author + continuers on GSM8K, SciBench, OlympiadBench | files built by Siddhant from C2 (`scripts/neusym_build_panel.sh`) and priced from the real trace lengths; GSM8K is short (~$8–12 for all 5 models), SciBench and OlympiadBench dearer | — | posted after C2 |
 
-Order if money is short (Amendment 1): C1, C2 → C3, C4 → GSM8K cells → C5 → SciBench cells → OlympiadBench.
+Order if money is short: C1, C2 → C3, C4 → GSM8K cells → C5 → SciBench cells → OlympiadBench.
 C1, C2 and C2b together cost ~$12 and settle what is feasible; please run them tonight with A/B.

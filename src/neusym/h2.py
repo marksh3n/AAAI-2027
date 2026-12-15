@@ -1,6 +1,6 @@
-# H2 and H2b from the injection runs (pre-registration §3): one logged run
+# H2 and H2b from the injection runs: one logged run
 #   per site: successes of K for author (M) and peer (P) on clean / consequential / operand
-#   H2   delta_M - delta_P (harm.contrast), reading by the pre-registered rules
+#   H2   delta_M - delta_P (harm.contrast)
 #   H2b  phi_cons - phi_operand for M, paired by site, problem-cluster bootstrap
 #   python src/neusym/h2.py --sites sites.jsonl --author-out inject_author_out.jsonl --peer-out inject_peer_out.jsonl --out h2.json
 import argparse, json, os, sys
@@ -16,10 +16,10 @@ VERSIONS = ("clean", "consequential", "operand")
 
 
 def successes(paths, strip=""):
-    # paths: one output file or several, comma-separated (a K = 6 run and its top-up with fresh seeds, Amendment 3);
+    # paths: one output file or several, comma-separated (a K = 6 run and its top-up with fresh seeds);
     # returns successes per (trace, version) summed over files, and K, the samples per prefix, equal for all
     # ids end in <trace>/<version> under any tag (inj/, inj2/, peer/, gsm8k/qwen3/, h2x/...); only the three
-    # registered versions count (the K = 6 run also holds 11 "unused" rows from the dropped benign control)
+    # only these versions count (the K = 6 run also holds 11 "unused" rows from a dropped control)
     out, n = {}, {}
     for path in paths.split(","):
         for r in map(json.loads, open(path)):
@@ -46,7 +46,7 @@ def table(sites, a, p):
 
 
 def reading(lo, hi, flo=None, fhi=None):
-    # Amendment 6: a direction is read only where the plain-loss gap phi agrees (its interval on the same draws);
+    # a direction is read only where the plain-loss gap phi agrees (its interval on the same draws);
     # where only the latent gap is directional the result depends on the harm scale and is reported as such
     latent_only = " on the latent scale only (not robust to the harm scale)"
     if lo > 0:
@@ -72,7 +72,7 @@ def h2b(d, B=2000, seed=0):
 
 
 def operand_cross(d, kM, kP, kO, B=2000, seed=0):
-    # Amendment 7 (descriptive): with the peer's operand run (B9, K = kO) the operand control covers the author-peer
+    # with the peer's operand run (B9, K = kO) the operand control covers the author-peer
     # contrast. On rates (K differs between runs): phi_k(v) = 1 - sum r_k,v / sum r_k,clean, and
     # did = [phi_M(cons) - phi_M(op)] - [phi_P(cons) - phi_P(op)], the author's excess cost of depending on the value
     d = d[~np.isnan(d[:, 5]) & ~np.isnan(d[:, 6])]
@@ -100,10 +100,10 @@ def main():
         ap.add_argument(f"--{k}", required=True, help="output files may be comma-separated (run + top-up)" if "out" in k else None)
     ap.add_argument("--boot", type=int, default=2000)
     ap.add_argument("--peer-tag", default="peer/", help="prefix of the peer's prefix ids (llama/ for the Llama-8B peer)")
-    ap.add_argument("--cuts", help="cuts.csv with each problem's list, for the registered mixed-only estimate")
-    ap.add_argument("--fate-author", help="fate.py csv of the author's runs (Amendment 6 reuse condition)")
+    ap.add_argument("--cuts", help="cuts.csv with each problem's list, for the mixed-only estimate")
+    ap.add_argument("--fate-author", help="fate.py csv of the author's runs (reuse condition)")
     ap.add_argument("--fate-peer", help="fate.py csv of the peer's runs")
-    ap.add_argument("--peer-operand-out", help="the peer's operand run (B9), descriptive (Amendment 7)")
+    ap.add_argument("--peer-operand-out", help="the peer's operand run (B9)")
     a = ap.parse_args()
     sites = list(map(json.loads, open(a.sites)))
     (A, kM), (P, kP) = successes(a.author_out), successes(a.peer_out, a.peer_tag)
@@ -130,7 +130,7 @@ def main():
         if len(x) >= 30:
             cc = H.contrast(x[:, :5], (kM, kP), B=a.boot)
             by[lab].update(gap=float(cc["gap"]), gap_ci=list(map(float, cc["gap_ci"])))
-    res["H2_by_source_outcome"] = by  # descriptive (Amendment 5)
+    res["H2_by_source_outcome"] = by
 
     def sub(mask, name):
         x = d[mask]
@@ -155,7 +155,7 @@ def main():
                   if all((t["trace_id"], v) in A and (t["trace_id"], v) in P for v in ("clean", "consequential"))]
         both = np.array([reuse[0].get(t, 0) >= 0.5 and reuse[1].get(t, 0) >= 0.5 for t in traces])
         sub(both, "H2_both_reuse")
-    # Amendment 6: the headline is "errors on the author's own path" unless the gap keeps its sign where both
+    # the scope is "errors on the author's own path" unless the gap keeps its sign where both
     # models' clean runs reuse d and among sites from traces that ended wrong
     if "H2_both_reuse" in res and "gap" in res["H2_both_reuse"]:
         sg = np.sign(c["gap"])

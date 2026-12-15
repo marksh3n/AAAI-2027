@@ -1,4 +1,4 @@
-# H1 by a bivariate-probit random-effects model (pre-registration §4, the path after the ratio's G-C):
+# H1 by a bivariate-probit random-effects model:
 #   prefix i of problem p, continuer k in {M, P}: y_ki ~ Binomial(K, Phi(a_kp + b_k z_ki))
 #   (a_Mp, a_Pp) ~ N((mu_M, mu_P), tau, kappa) across problems; (z_Mi, z_Pi) ~ N(0, 1, lambda) across prefixes
 #   lambda = correlation of the two models' prefix effects within problems; lambda^2 is the share of the
@@ -123,7 +123,7 @@ def fit(g, yM, yP, x0=None, ratio_slope=False, w=None):
 
 
 def bootstrap(g, yM, yP, B=2000, seed=0, ratio_slope=True):
-    # the registered model is the slope-ratio fit (Amendment 2); ratio_slope=False only for the G-C comparison
+    # the slope-ratio fit; ratio_slope=False only for the G-C comparison
     est = fit(g, yM, yP, ratio_slope=ratio_slope)
     n = int(np.max(g)) + 1
     rng = np.random.default_rng(seed)

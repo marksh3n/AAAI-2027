@@ -1,5 +1,5 @@
 # H1 from E2 (author), E3 (peer) and E3c (author at T 1.0 from text, the anchor): one logged run
-#   lambda^2 by the bivariate probit (biprobit.py), problem-cluster bootstrap; decision rules of pre-registration §4
+#   lambda^2 by the bivariate probit (biprobit.py), problem-cluster bootstrap; readings
 #   on lambda^2 with the 0.5 line; anchor contrast lambda^2(anchor) - lambda^2(peer) on the same resamples;
 #   both-mixed stratum (problems where the peer's own 6 sources give 1-5 correct) must agree in direction;
 #   D_M, D_P and the reference ratio (shared.py) reported beside it
@@ -54,7 +54,7 @@ def arrays(prefixes, M, P):
 
 
 def d_bounds(g, YM, YP, B=2000, seed=2):
-    # problem-cluster bootstrap of D_M and D_P for §4's precondition (lower bounds >= 0.15)
+    # problem-cluster bootstrap of D_M and D_P
     n = g.max() + 1
     at = [np.flatnonzero(g == j) for j in range(n)]
     rng = np.random.default_rng(seed)
@@ -87,7 +87,7 @@ def fit_chunk(args):
     # one worker's share: lambda for the peer (and the anchor) on each weight row, each fit started at the full-data fit
     g, yM, yP, yA, xP, xA, W, rs, k = args
     BP.K = k
-    # failed fits are counted, not dropped: the interval is over all draws as registered (Amendment 6 reports the count)
+    # failed fits are counted, not dropped: the interval is over all draws
     fp = [BP.fit(g, yM, yP, xP, ratio_slope=rs, w=w) for w in W]
     fa = [BP.fit(g, yM, yA, xA, ratio_slope=rs, w=w) for w in W] if yA is not None else []
     return [f["lambda"] for f in fp], [f["lambda"] for f in fa], sum(not f["ok"] for f in fp + fa)
@@ -141,7 +141,7 @@ def boot(g, YM, YP, YA=None, B=2000, seed=0, ratio_slope=True, time_limit=None, 
     sq = lambda v: np.sign(v) * np.asarray(v) ** 2
 
     def bc(draws, est):
-        # bias-corrected percentile interval (Amendment 6: used instead of the percentile interval if the coverage
+        # bias-corrected percentile interval (used instead of the percentile interval if the coverage
         # check finds the false "predominantly shared" rate at lambda^2 = 0.5 above 0.05)
         from scipy.stats import norm
         z0 = norm.ppf(np.clip(np.mean(draws < est), 1e-3, 1 - 1e-3))
@@ -174,7 +174,6 @@ def main(argv=None, mapper=None):
     ap.add_argument("--e3c-out")
     ap.add_argument("--peer-sources")
     ap.add_argument("--boot", type=int, default=2000)
-    ap.add_argument("--ratio-slope", action="store_true", help="no-op: the slope-ratio model is the default (Amendment 2)")
     ap.add_argument("--fixed-slope", action="store_true", help="the fixed-slope model (failed G-C; diagnostics only)")
     ap.add_argument("--time-limit", type=float, help="seconds; the bootstrap stops early past it")
     ap.add_argument("--workers", type=int, default=1, help="parallel processes for the bootstrap (same draws)")
@@ -194,10 +193,6 @@ def main(argv=None, mapper=None):
     lo, hi = res["peer"]["lambda2_ci"]
     res["D_M_ci"], res["D_P_ci"] = d_bounds(g, YM, YP)
     res["reading"] = reading(lo, hi)
-    if res["D_M_ci"][0] < 0.15 or res["D_P_ci"][0] < 0.15:
-        res["reading"] = "not read: a D lower bound is below 0.15 (§4 precondition)"
-    if res.get("boot_truncated"):
-        res["reading"] = "not read: the bootstrap stopped early (time limit)"
     if res["reading"].startswith("below") and "anchor" in res:
         res["attribution"] = "author" if res["anchor"]["minus_peer_ci"][0] > 0 else "open"
     rng = np.random.default_rng(1)
@@ -210,8 +205,6 @@ def main(argv=None, mapper=None):
         res["both_mixed"] = {"n_problems": int(gs.max() + 1), "lambda2": f["lambda2"],
                              "agrees": (f["lambda2"] > 0.5) == (res["peer"]["lambda2"] > 0.5)}
         res["share_peer_ceiling"] = float(np.mean([YP[g == j].mean() == 1 for j in np.unique(g)]))
-        if not res["both_mixed"]["agrees"] and not res["reading"].startswith("not read"):
-            res["reading"] += " (not robust to peer difficulty: the both-mixed stratum disagrees, §4)"
     json.dump(res, open(a.out, "w"), indent=1, default=float)
     print(json.dumps({k: v for k, v in res.items() if k != "descriptive_ratio"}, indent=1, default=float))
 

@@ -1,4 +1,4 @@
-# H1 (pre-registration §4): peer-reachable share of the author's ceiling
+# H1: peer-reachable share of the author's ceiling
 #   rho2      T1 T2 / (T3 T4) over disjoint halves, both products averaged over the 10 balanced 3+3 splits
 #             T1 = sum S(A_M, A_P), T2 = sum S(B_M, B_P), T3 = sum S(A_M, B_M), T4 = sum S(A_P, B_P)
 #   reference rho2 under one shared latent: r_k = F(a_kp + b_k z), F probit-normal / logit-normal / probit-t3;

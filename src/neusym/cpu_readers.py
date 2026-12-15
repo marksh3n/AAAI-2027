@@ -1,4 +1,4 @@
-# text readers on a prefix file (pre-registration §5), CPU only; the prefix text is decoded from its ids
+# text readers on a prefix file, CPU only; the prefix text is decoded from its ids
 #   log_len      log prefix tokens
 #   compress     zlib compressed / raw bytes (repetition)
 #   wait_rate    "wait" per 1,000 tokens

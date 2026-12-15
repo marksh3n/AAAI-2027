@@ -1,4 +1,4 @@
-# prefix files for the contamination check (Amendment 7): one record per problem with an empty prefix, so the forced
+# prefix files for the contamination check: one record per problem with an empty prefix, so the forced
 # reader (readers.py forced) answers with no thinking at all. DeepSeek on all 368 E1 problems (prompts from e2 and
 # e2_stratum), Qwen3 on the 168 mixed problems (prompts from e3).
 #   python src/neusym/nothink.py --from results/neusym/runs/e2.jsonl,results/neusym/runs/e2_stratum.jsonl --out nothink_ds.jsonl

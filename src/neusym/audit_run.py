@@ -5,7 +5,7 @@
 # a reader file is jsonl with prefix_id and the field (judge p_yes, forced_correct, prm_min, conf_mean, log_len, ...);
 # --states-* are readers.py states output dirs (states.npy + states.jsonl) for the probe; --states-train with
 # --train-sources adds the frozen probe (trained on separate source prefixes, R5) and its learning curve;
-# every reader gets a within-problem permutation null (Amendment 5)
+# every reader gets a within-problem permutation null
 import argparse, json, os, sys
 
 import numpy as np
@@ -15,7 +15,7 @@ sys.path.insert(0, HERE)
 import audit as AU  # noqa: E402
 import h1 as H1  # noqa: E402
 
-DEPTHS = {"40": 0, "55": 1, "70": 2, "85": 3, "100": 4}  # §5 registers 40/55/70/85; 100 is extra
+DEPTHS = {"40": 0, "55": 1, "70": 2, "85": 3, "100": 4}
 
 
 def scores(path, field):
@@ -76,6 +76,38 @@ def reader_metrics(g, f, Y, tri, ft, slope=None):
     return m
 
 
+def probe_readers(rows, g, Y, states_e2, states_inj=None, states_train=None, train_sources=None):
+    readers, Xs, curve = {}, {}, {}
+    if states_e2:
+        S2 = states(states_e2)
+        SI_ = states(states_inj) if states_inj else {}
+        ST = states(states_train) if states_train else {}
+        if ST:
+            ok = {}
+            for spec in train_sources.split(","):
+                tag, path = spec.split("=", 1)
+                for r in map(json.loads, open(path)):
+                    for x in r["samples"]:
+                        ok[tag, f"{r['problem_id']}_{x['sample_idx']}"] = float(bool(x["correct"]))
+            tid = {k: tuple(k.split("/")[:2]) for k in ST}
+            keys = [k for k in ST if tid[k] in ok]
+            pt = np.array([tid[k][1].rsplit("_", 1)[0] for k in keys])
+            yt = np.array([ok[tid[k]] for k in keys])
+            pe = np.array([str(p["problem_id"]) for p in rows])
+        for dn, di in DEPTHS.items():
+            X = Xs[dn] = np.stack([S2[p["prefix_id"]][di].reshape(-1) for p in rows])
+            oof, predict = AU.probe(X, g, Y.mean(1))
+            readers[f"probe@{dn}"] = dict(zip([p["prefix_id"] for p in rows], oof))
+            if SI_:
+                ks = list(SI_)
+                readers[f"probe@{dn}"].update(dict(zip(ks, predict(np.stack([SI_[k][di].reshape(-1) for k in ks])))))
+            if ST:
+                Xt = np.stack([ST[k][di].reshape(-1) for k in keys])
+                curve[dn], f_frozen = AU.probe_curve(Xt, pt, yt, X, pe, Y)
+                readers[f"probe_frozen@{dn}"] = dict(zip([p["prefix_id"] for p in rows], f_frozen))
+    return readers, Xs, curve
+
+
 def main():
     ap = argparse.ArgumentParser()
     for k in ("e2", "e2-out", "inj", "inj-out", "out"):
@@ -98,34 +130,8 @@ def main():
         name, rest = spec.split("=", 1)
         path, field = rest.rsplit(":", 1)
         readers[name] = scores(path, field)
-    Xs, curve = {}, {}
-    if a.states_e2:
-        S2 = states(a.states_e2)
-        SI_ = states(a.states_inj) if a.states_inj else {}
-        ST = states(a.states_train) if a.states_train else {}
-        if ST:
-            ok = {}
-            for spec in a.train_sources.split(","):
-                tag, path = spec.split("=", 1)
-                for r in map(json.loads, open(path)):
-                    for x in r["samples"]:
-                        ok[tag, f"{r['problem_id']}_{x['sample_idx']}"] = float(bool(x["correct"]))
-            tid = {k: tuple(k.split("/")[:2]) for k in ST}
-            keys = [k for k in ST if tid[k] in ok]
-            pt = np.array([tid[k][1].rsplit("_", 1)[0] for k in keys])
-            yt = np.array([ok[tid[k]] for k in keys])
-            pe = np.array([str(p["problem_id"]) for p in rows])
-        for dn, di in DEPTHS.items():
-            X = Xs[dn] = np.stack([S2[p["prefix_id"]][di].reshape(-1) for p in rows])
-            oof, predict = AU.probe(X, g, Y.mean(1))
-            readers[f"probe@{dn}"] = dict(zip([p["prefix_id"] for p in rows], oof))
-            if SI_:
-                ks = list(SI_)
-                readers[f"probe@{dn}"].update(dict(zip(ks, predict(np.stack([SI_[k][di].reshape(-1) for k in ks])))))
-            if ST:
-                Xt = np.stack([ST[k][di].reshape(-1) for k in keys])
-                curve[dn], f_frozen = AU.probe_curve(Xt, pt, yt, X, pe, Y)
-                readers[f"probe_frozen@{dn}"] = dict(zip([p["prefix_id"] for p in rows], f_frozen))
+    pr, Xs, curve = probe_readers(rows, g, Y, a.states_e2, a.states_inj, a.states_train, a.train_sources)
+    readers.update(pr)
     res, fs = {}, {}
     for name, sc in readers.items():
         fs[name] = np.array([sc.get(p["prefix_id"], np.nan) for p in rows])
@@ -149,7 +155,7 @@ def main():
     probes = [n for n in B if n.startswith("probe")]
     s5 = None
     if a.forced in B and probes:
-        # S5 (§7): kappa_M(forced answer) - kappa_M(best probe), the best probe chosen within each draw
+        # S5: kappa_M(forced answer) - kappa_M(best probe), the best probe chosen within each draw
         best = lambda caps: max(caps[n] for n in probes)
         d0 = res[a.forced]["capture"] - best({n: res[n]["capture"] for n in probes})
         db = B[a.forced] - np.nanmax(np.stack([B[n] for n in probes]), 0)

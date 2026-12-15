@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from policy import at_cost, load_reach, restart_frontier  # noqa: E402
 
 
-def prefix_policy(traces, t, cut, cont, source_ok, j, free=False):
+def prefix_policy(traces, t, cut, cont, source_ok, j, free=False, margin=0.0):
     # decide on j re-runs, score on the rest (all splits of the K re-runs), restart iff p_dec < r_D
     others = [x for i, x in enumerate(traces) if i != t]
     n = len(others)
@@ -29,14 +29,15 @@ def prefix_policy(traces, t, cut, cont, source_ok, j, free=False):
             E = [others[i] for i in range(n) if i not in D]
             rD = np.mean([others[i][1] for i in D])
             rE, tok_new = np.mean([e[1] for e in E]), np.mean([e[2] for e in E])
-            go = pA < rD
+            go = pA < rD - margin
             rows.append((rE if go else pB, spent + (tok_new if go else tok_cont), pB, cut + tok_cont, go))
     return np.mean(rows, 0)
 
 
-def run(probs, j, B=2000, seed=0, free=False):
+def run(probs, j, B=2000, seed=0, free=False, per=None):
+    # per: {problem: mean (acc, cost, continue acc, continue cost, restart rate)} from another rule (reach_reader.py)
     pids = sorted(probs)
-    per = {q: np.mean([prefix_policy(*x, j, free) for x in probs[q]], 0) for q in pids}
+    per = per or {q: np.mean([prefix_policy(*x, j, free) for x in probs[q]], 0) for q in pids}
     fr = {q: restart_frontier(probs[q][0][0]) for q in pids}
 
     def one(ids):

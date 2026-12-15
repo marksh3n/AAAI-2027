@@ -1,4 +1,4 @@
-# Amendment 7 item 3: no-thinking forced answers against the model's own sampled traces, per problem
+# contamination: no-thinking forced answers against the model's own sampled traces, per problem
 #   python src/neusym/contamination.py --forced results/neusym/local/nothink_ds/forced.jsonl \
 #       --sources data/neusym/e1_sources.jsonl --out results/neusym/local/contamination_ds.json
 import argparse, json

@@ -1,4 +1,4 @@
-# monitor audit (pre-registration §5): every reader on natural prefixes (E2) and on injection triples (I1)
+# monitor audit: every reader on natural prefixes (E2) and on injection triples (I1)
 #   capture     Cov(f, r_A) Cov(f, r_B) / (Var f Cov(r_A, r_B)), within problem, averaged over the 10 splits
 #   auroc_w     within-problem AUROC of f for the source... here for continuation success: mean over problems of
 #               P(f higher on the prefix with higher r_hat), ties 1/2

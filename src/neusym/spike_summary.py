@@ -1,4 +1,4 @@
-# Amendment 9 item 1: does a monitor that reads only the model's own token surprisal find the planted digit?
+# does a monitor that reads only the model's own token surprisal find the planted digit?
 #   python src/neusym/spike_summary.py --dir <spike out dir> [--dir ...] --out <json> [--B 2000]
 import argparse
 import json

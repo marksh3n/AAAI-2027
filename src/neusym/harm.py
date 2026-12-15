@@ -1,4 +1,4 @@
-# latent harm of an edit for one continuing model (pre-registration §3):
+# latent harm of an edit for one continuing model:
 #   y_sv ~ Binomial(K, Phi(mu + u_s - delta * edited_v)), u_s ~ N(0, sigma^2), one intercept per site
 #   marginal ML by Gauss-Hermite (30 nodes); delta_M - delta_P by a problem-cluster bootstrap of both fits
 #   phi = 1 - sum r(edited) / sum r(clean) beside it
@@ -52,7 +52,7 @@ def contrast(d, K, B=2000, seed=0):
     rng = np.random.default_rng(seed)
     boot = np.array([one(np.concatenate([rows[p] for p in rng.choice(probs, len(probs))])) for _ in range(B)])
     lo, hi = np.percentile(boot[:, 0], [2.5, 97.5])
-    # phi_gap: the plain-loss gap on the same draws; Amendment 6 reads "author/peer pays more" only where it agrees
+    # phi_gap: the plain-loss gap on the same draws; a direction is read only where it agrees
     return {"gap": est[0], "delta_M": est[1], "delta_P": est[2], "phi_M": est[3], "phi_P": est[4],
             "gap_ci": [lo, hi], "boot_sd": boot[:, 0].std(), "phi_gap": est[5],
             "phi_gap_ci": list(np.percentile(boot[:, 5], [2.5, 97.5])), "full_fit_flags": int(est[6]),

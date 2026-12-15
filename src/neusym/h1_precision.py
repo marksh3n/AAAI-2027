@@ -1,5 +1,5 @@
 # H1 precision by design: SD of the slope-ratio bivariate-probit lambda^2 across simulated data sets, for the
-# §4 design (168 problems, 2-4 prefixes each, K = 6) against doubling K or doubling the problems (batch 2).
+# H1 design (168 problems, 2-4 prefixes each, K = 6) against doubling K or doubling the problems (batch 2).
 # Reports the approximate 95% width (3.92 SD) and the share of runs whose estimate minus 1.96 SD clears 0.5.
 # K is fixed into the compiled likelihood at first use, so each design runs in its own process.
 #   python src/neusym/h1_precision.py --design 0|1|2 --out results/neusym/gc/h1_precision_<d>.json

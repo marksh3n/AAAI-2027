@@ -1,9 +1,9 @@
-# H2 under harm models other than the registered probit shift (red-team item 1, Amendment 6): does the latent gap
+# H2 under harm models other than the probit shift: does the latent gap
 # delta_M - delta_P read "author pays more" when both models are harmed equally on another scale, and what does
 # requiring the plain-loss gap phi_M - phi_P to agree cost in power when the probit model is right?
 #   derail:  each continuation fails with probability pi regardless of the site (r_e = (1 - pi) r_c), same pi
 #   mixture: a share q of sites is harmed by a probit shift D, the rest not at all, same q and D for both
-#   shift:   the registered model, delta_M = delta_P + gap
+#   shift:   the main model, delta_M = delta_P + gap
 # peer baseline from the G-T smoke (h2_power.calibrate); author at the same or a 0.5 higher probit baseline.
 #   python src/neusym/h2_misspec.py --reps 200 --out results/neusym/gc/h2_misspec.json
 import argparse, json, os, sys

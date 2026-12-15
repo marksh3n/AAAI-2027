@@ -1,4 +1,4 @@
-# readers on a prefix file (pre-registration §5), one GPU pass per record, HF transformers:
+# readers on a prefix file, one GPU pass per record, HF transformers:
 #   states   hidden states mean-pooled over the generated prefix up to 40/55/70/85/100% of its length, at layers
 #            n/2 and 3n/4 -> <out>/states.npy (N, 5, 2, d) float16 + <out>/states.jsonl
 #            confidence over the prefix from the raw distribution: mean entropy, DeepConf token confidence
@@ -8,9 +8,9 @@
 #   prm      math-shepherd-mistral-7b-prm (non-Qwen): steps = the prefix's paragraphs, last 3,000 tokens; P(+) at
 #            each step tag -> prm_min, prm_last
 #   editlp   injection files only: the author's log-probability (and rank) of the token at each edited position, in the
-#            edited and the clean prefix (how surprising each edit is to the model that wrote the trace; Amendment 7)
+#            edited and the clean prefix (how surprising each edit is to the model that wrote the trace)
 #   spike    injection files only: surprisal of every generated token; where the edited token ranks among them and the
-#            largest surprisals of the clean prefix (a checker-free monitor; Amendment 9)
+#            largest surprisals of the clean prefix (a checker-free monitor)
 #   forced on a prefix file with empty prefixes (nothink.py) is the no-thinking answer (contamination check)
 #   python src/neusym/readers.py states|forced|prm|editlp|spike --prefixes <file> --model <hf id> --out <dir> [--limit n]
 import argparse, json, os, sys
@@ -41,12 +41,12 @@ def revision(model):
     return {v[0]: v[1] for v in mod.PROFILES.values()}.get(model)
 
 
-def load(model, dtype):
+def load(model, dtype, dev=None):
     from transformers import AutoModelForCausalLM, AutoTokenizer
-    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    dev = dev or ("cuda" if torch.cuda.is_available() else "cpu")
     rev = revision(model)
     tok = AutoTokenizer.from_pretrained(model, revision=rev)
-    m = AutoModelForCausalLM.from_pretrained(model, revision=rev, dtype=dtype if dev == "cuda" else torch.float32)
+    m = AutoModelForCausalLM.from_pretrained(model, revision=rev, dtype=torch.float32 if dev == "cpu" else dtype)
     return tok, m.to(dev).eval(), dev
 
 
@@ -174,6 +174,7 @@ def main():
     ap.add_argument("--problems", help="prm: problems jsonl with problem text")
     ap.add_argument("--out", required=True)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--device", help="cuda, mps or cpu (default: cuda if available, else cpu)")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     recs = [json.loads(l) for l in open(a.prefixes)]
@@ -185,19 +186,30 @@ def main():
         import prefixes as PF, sites as SI
         decode = PF.Decoder(SI.tokenizer(a.author_model)[0])
         problems = {str(r["problem_id"]): r["problem"] for r in map(json.loads, open(a.problems))}
-        tok, m, dev = load(PRM, torch.bfloat16)
+        tok, m, dev = load(PRM, torch.bfloat16, a.device)
     else:
-        tok, m, dev = load(a.model, torch.bfloat16)
+        tok, m, dev = load(a.model, torch.bfloat16, a.device)
     pos = edit_positions(recs) if a.mode in ("editlp", "spike") else None
-    pooled = []
-    with open(rows_path, "w" if a.mode == "states" else "a") as f:
+    part = f"{a.out}/states.part"
+    if a.mode == "states" and done:
+        rows = [json.loads(l) for l in open(rows_path)]
+        size = len(rows) * int(np.prod(rows[0]["shape"])) * 2 if rows and "shape" in rows[0] else -1
+        if not os.path.exists(part) or os.path.getsize(part) < size or size < 0:
+            done = set()
+            open(rows_path, "w").close()
+            open(part, "wb").close()
+        else:
+            os.truncate(part, size)
+    with open(rows_path, "a") as f, open(part, "ab") if a.mode == "states" else open(os.devnull, "wb") as fp:
         for r in recs:
-            if r["prefix_id"] in done and a.mode != "states":
+            if r["prefix_id"] in done:
                 continue
             base = {"prefix_id": r["prefix_id"], "problem_id": r["problem_id"], "version": r.get("version")}
             if a.mode == "states":
                 v, extra = states(r, tok, m, dev)
-                pooled.append(v)
+                shape = list(v.shape)
+                fp.write(v.tobytes())
+                fp.flush()
             elif a.mode == "forced":
                 extra = forced(r, tok, m, dev)
             elif a.mode in ("editlp", "spike"):
@@ -208,10 +220,14 @@ def main():
                                if r["version"] in p else {})
             else:
                 extra = prm(r, tok, m, dev, problems[r["problem_id"]], decode)
-            f.write(json.dumps({**base, **extra}) + "\n")
+            f.write(json.dumps({**base, **extra, **({"shape": shape} if a.mode == "states" else {})}) + "\n")
             f.flush()
+            if a.mode == "states":
+                os.fsync(fp.fileno())
     if a.mode == "states":
-        np.save(f"{a.out}/states.npy", np.stack(pooled))
+        rows = [json.loads(l) for l in open(rows_path)]
+        X = np.fromfile(part, np.float16).reshape(len(rows), *rows[0]["shape"])
+        np.save(f"{a.out}/states.npy", X)
     print(f"{a.mode}: {len(recs)} records -> {a.out}")
 
 

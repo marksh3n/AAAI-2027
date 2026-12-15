@@ -1,4 +1,4 @@
-# coverage of H1's confirmatory interval (red-team item 11, Amendment 6): the slope-ratio bivariate probit with the
+# coverage of H1's interval: the slope-ratio bivariate probit with the
 # problem-cluster bootstrap exactly as h1.boot runs it, on data simulated as in h1_precision (168 problems, 2-4
 # prefixes, slope sd 0.2). Reports, per truth, coverage of the percentile and bias-corrected intervals and the share
 # of runs read "predominantly shared" (lower bound > 0.5) with its MC SE. On Modal: scripts/h1cov_modal.py.

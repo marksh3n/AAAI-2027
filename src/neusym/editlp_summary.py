@@ -1,4 +1,4 @@
-# Amendment 7 item 2: how surprising each edit is, per model.
+# how surprising each edit is, per model.
 #   python src/neusym/editlp_summary.py --author <dir> --peer <dir> --out <json> [--B 2000]
 import argparse
 import json
@@ -69,7 +69,7 @@ def main():
     am = {t: M[t]["lp_cons"] - P[t]["lp_cons"] for t in both}
     q = np.quantile(list(am.values()), [1 / 3, 2 / 3])
     tercile = {t: int(v > q[0]) + int(v > q[1]) for t, v in am.items()}
-    # Amendment 8: each model's surprise as a percentile among its own sites; > 0 = relatively more surprising to the author
+    # each model's surprise as a percentile among its own sites; > 0 = relatively more surprising to the author
     sm = rankdata([-M[t]["lp_cons"] for t in both]) / len(both)
     sp = rankdata([-P[t]["lp_cons"] for t in both]) / len(both)
     rel = dict(zip(both, sm - sp))
