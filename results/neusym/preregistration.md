@@ -520,3 +520,19 @@ the mismatch with the planted edits is stated: under the H2 site rules there are
 traces (`natural_slips_strict.json`), the reason injection is needed. The loose count (224 in 3,556 traces,
 `natural_slips.json`) includes 96 "other" and 57 "close" errors and is not comparable to a one-digit edit of a
 reused value. The note is not presented as evidence that the planted errors behave like natural ones.
+
+## Amendment 11 (Mon Dec 14, 2026; B4 has been downloaded and checked for completeness only, no correctness field read; the commit time is the record)
+
+**1. Early freeze of the code that reads E2.** B4 (E2, first DeepSeek run, K = 6) arrived before Wednesday's
+freeze. So that it can be read now, the code that reads E2 is frozen at this commit: h1.py, shared.py,
+policy.py, biprobit.py, secondaries.py, audit.py and audit_run.py (concatenated in that order, sha256
+813ae965a3838cf159b31ba43d487d85d4a411d346033b8532ec17cf672ae29e). Any later change to them is a reported deviation. Everything else keeps the Wednesday freeze.
+E2 is read with the registered drivers only: S6 (`policy.py`, first run, K = 6), the reachable restart value
+(`policy.py --reach`, Amendment 5), the timeout and guided companions, and D_M with its bootstrap bounds
+(`shared.d_hat`, `h1.d_bounds`). λ² waits for B5.
+
+**2. B4 as received.** `e2_out.jsonl`, sha256 c028bc05a0ef7c4225646df0b058f8209e70283dc4b64e06c17d5372c1293017: 588 of 588 registered prefixes, 6 samples each, pinned
+revision ad9f0ae, T 0.7, top-p 0.95, one config hash. 150 of 3,528 samples (4.3%) hit the length cap; they count
+as failures, as registered. Modal segments started Mon Dec 14 02:07, 11:12, 11:30 and 15:43 (UTC−6; ledger
+epochs), cost $7.74. So B4 continuations existed when Amendments 5–10 were written; none of its output was
+downloaded before Dec 14 21:15.
