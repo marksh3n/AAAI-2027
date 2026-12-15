@@ -1,0 +1,9 @@
+{
+ "n_problems": 359,
+ "nothink_accuracy": 0.11977715877437325,
+ "traces_accuracy": 0.8172701949860723,
+ "n_hard": 58,
+ "nothink_accuracy_on_hard": 0.05172413793103448,
+ "hard": "problems the model's own traces solve less than half the time",
+ "nothink_right_traces_never": []
+}

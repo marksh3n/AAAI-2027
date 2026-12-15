@@ -1,0 +1,929 @@
+{"prefix_id": "peer/inj/10033_1/clean", "problem_id": "10033", "version": "clean", "at_consequential": {"pos": 2273, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 2268, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10033_1/consequential", "problem_id": "10033", "version": "consequential", "at_consequential": {"pos": 2273, "logp": -31.00069808959961, "rank": 12}}
+{"prefix_id": "peer/inj/10033_0/clean", "problem_id": "10033", "version": "clean", "at_consequential": {"pos": 1117, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1111, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10033_0/consequential", "problem_id": "10033", "version": "consequential", "at_consequential": {"pos": 1117, "logp": -34.488948822021484, "rank": 8}}
+{"prefix_id": "peer/inj/10065_2/clean", "problem_id": "10065", "version": "clean", "at_consequential": {"pos": 495, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 491, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10065_2/consequential", "problem_id": "10065", "version": "consequential", "at_consequential": {"pos": 495, "logp": -31.404556274414062, "rank": 6}}
+{"prefix_id": "peer/inj/10094_4/clean", "problem_id": "10094", "version": "clean", "at_consequential": {"pos": 915, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 910, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10094_4/consequential", "problem_id": "10094", "version": "consequential", "at_consequential": {"pos": 915, "logp": -27.8397274017334, "rank": 8}}
+{"prefix_id": "peer/inj/10094_2/clean", "problem_id": "10094", "version": "clean", "at_consequential": {"pos": 731, "logp": -1.9073304429184645e-05, "rank": 1}, "at_operand": {"pos": 725, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10094_2/consequential", "problem_id": "10094", "version": "consequential", "at_consequential": {"pos": 731, "logp": -26.531461715698242, "rank": 9}}
+{"prefix_id": "peer/inj/10107_4/clean", "problem_id": "10107", "version": "clean", "at_consequential": {"pos": 343, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 339, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10107_4/consequential", "problem_id": "10107", "version": "consequential", "at_consequential": {"pos": 343, "logp": -38.4163703918457, "rank": 10}}
+{"prefix_id": "peer/inj/10107_3/clean", "problem_id": "10107", "version": "clean", "at_consequential": {"pos": 773, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 769, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10107_3/consequential", "problem_id": "10107", "version": "consequential", "at_consequential": {"pos": 773, "logp": -29.26754379272461, "rank": 4}}
+{"prefix_id": "peer/inj/10108_4/clean", "problem_id": "10108", "version": "clean", "at_consequential": {"pos": 1449, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1446, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10108_4/consequential", "problem_id": "10108", "version": "consequential", "at_consequential": {"pos": 1449, "logp": -22.602386474609375, "rank": 7}}
+{"prefix_id": "peer/inj/10115_3/clean", "problem_id": "10115", "version": "clean", "at_consequential": {"pos": 715, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 709, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10115_3/consequential", "problem_id": "10115", "version": "consequential", "at_consequential": {"pos": 715, "logp": -34.28680419921875, "rank": 7}}
+{"prefix_id": "peer/inj/10115_4/clean", "problem_id": "10115", "version": "clean", "at_consequential": {"pos": 753, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 749, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10115_4/consequential", "problem_id": "10115", "version": "consequential", "at_consequential": {"pos": 753, "logp": -29.451704025268555, "rank": 10}}
+{"prefix_id": "peer/inj/10138_1/clean", "problem_id": "10138", "version": "clean", "at_consequential": {"pos": 960, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 956, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10138_1/consequential", "problem_id": "10138", "version": "consequential", "at_consequential": {"pos": 960, "logp": -30.57986831665039, "rank": 10}}
+{"prefix_id": "peer/inj/10138_3/clean", "problem_id": "10138", "version": "clean", "at_consequential": {"pos": 1233, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1229, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10138_3/consequential", "problem_id": "10138", "version": "consequential", "at_consequential": {"pos": 1233, "logp": -28.585737228393555, "rank": 7}}
+{"prefix_id": "peer/inj/10162_0/clean", "problem_id": "10162", "version": "clean", "at_consequential": {"pos": 410, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 406, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10162_0/consequential", "problem_id": "10162", "version": "consequential", "at_consequential": {"pos": 410, "logp": -36.118896484375, "rank": 12}}
+{"prefix_id": "peer/inj/10162_4/clean", "problem_id": "10162", "version": "clean", "at_consequential": {"pos": 421, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 417, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10162_4/consequential", "problem_id": "10162", "version": "consequential", "at_consequential": {"pos": 421, "logp": -33.5500602722168, "rank": 7}}
+{"prefix_id": "peer/inj/10183_3/clean", "problem_id": "10183", "version": "clean", "at_consequential": {"pos": 381, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 377, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10183_3/consequential", "problem_id": "10183", "version": "consequential", "at_consequential": {"pos": 381, "logp": -35.068058013916016, "rank": 7}}
+{"prefix_id": "peer/inj/10183_0/clean", "problem_id": "10183", "version": "clean", "at_consequential": {"pos": 1964, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1958, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10183_0/consequential", "problem_id": "10183", "version": "consequential", "at_consequential": {"pos": 1964, "logp": -25.723262786865234, "rank": 6}}
+{"prefix_id": "peer/inj/10186_2/clean", "problem_id": "10186", "version": "clean", "at_consequential": {"pos": 763, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 759, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10186_2/consequential", "problem_id": "10186", "version": "consequential", "at_consequential": {"pos": 763, "logp": -34.19481658935547, "rank": 8}}
+{"prefix_id": "peer/inj/10234_2/clean", "problem_id": "10234", "version": "clean", "at_consequential": {"pos": 679, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 675, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10234_2/consequential", "problem_id": "10234", "version": "consequential", "at_consequential": {"pos": 679, "logp": -31.303558349609375, "rank": 3}}
+{"prefix_id": "peer/inj/10234_1/clean", "problem_id": "10234", "version": "clean", "at_consequential": {"pos": 706, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 702, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10234_1/consequential", "problem_id": "10234", "version": "consequential", "at_consequential": {"pos": 706, "logp": -28.65583038330078, "rank": 2}}
+{"prefix_id": "peer/inj/10262_2/clean", "problem_id": "10262", "version": "clean", "at_consequential": {"pos": 649, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 645, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10262_2/consequential", "problem_id": "10262", "version": "consequential", "at_consequential": {"pos": 649, "logp": -39.63703918457031, "rank": 16}}
+{"prefix_id": "peer/inj/10262_3/clean", "problem_id": "10262", "version": "clean", "at_consequential": {"pos": 464, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 460, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10262_3/consequential", "problem_id": "10262", "version": "consequential", "at_consequential": {"pos": 464, "logp": -40.37800598144531, "rank": 17}}
+{"prefix_id": "peer/inj/10273_3/clean", "problem_id": "10273", "version": "clean", "at_consequential": {"pos": 924, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 919, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10273_3/consequential", "problem_id": "10273", "version": "consequential", "at_consequential": {"pos": 924, "logp": -34.472755432128906, "rank": 4}}
+{"prefix_id": "peer/inj/10301_3/clean", "problem_id": "10301", "version": "clean", "at_consequential": {"pos": 803, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 798, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10301_3/consequential", "problem_id": "10301", "version": "consequential", "at_consequential": {"pos": 803, "logp": -38.41783905029297, "rank": 10}}
+{"prefix_id": "peer/inj/10301_4/clean", "problem_id": "10301", "version": "clean", "at_consequential": {"pos": 785, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 780, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10301_4/consequential", "problem_id": "10301", "version": "consequential", "at_consequential": {"pos": 785, "logp": -34.395652770996094, "rank": 10}}
+{"prefix_id": "peer/inj/10340_3/clean", "problem_id": "10340", "version": "clean", "at_consequential": {"pos": 531, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 526, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10340_3/consequential", "problem_id": "10340", "version": "consequential", "at_consequential": {"pos": 531, "logp": -36.21710968017578, "rank": 12}}
+{"prefix_id": "peer/inj/10340_2/clean", "problem_id": "10340", "version": "clean", "at_consequential": {"pos": 368, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 364, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10340_2/consequential", "problem_id": "10340", "version": "consequential", "at_consequential": {"pos": 368, "logp": -38.85381317138672, "rank": 8}}
+{"prefix_id": "peer/inj/10358_2/clean", "problem_id": "10358", "version": "clean", "at_consequential": {"pos": 719, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 715, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10358_2/consequential", "problem_id": "10358", "version": "consequential", "at_consequential": {"pos": 719, "logp": -34.04573440551758, "rank": 30}}
+{"prefix_id": "peer/inj/10378_3/clean", "problem_id": "10378", "version": "clean", "at_consequential": {"pos": 846, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 842, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10378_3/consequential", "problem_id": "10378", "version": "consequential", "at_consequential": {"pos": 846, "logp": -43.26613998413086, "rank": 18}}
+{"prefix_id": "peer/inj/10386_4/clean", "problem_id": "10386", "version": "clean", "at_consequential": {"pos": 6974, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 6968, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10386_4/consequential", "problem_id": "10386", "version": "consequential", "at_consequential": {"pos": 6974, "logp": -31.815902709960938, "rank": 8}}
+{"prefix_id": "peer/inj/10386_2/clean", "problem_id": "10386", "version": "clean", "at_consequential": {"pos": 3387, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 3383, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10386_2/consequential", "problem_id": "10386", "version": "consequential", "at_consequential": {"pos": 3387, "logp": -32.84300994873047, "rank": 7}}
+{"prefix_id": "peer/inj/10414_0/clean", "problem_id": "10414", "version": "clean", "at_consequential": {"pos": 745, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 741, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10414_0/consequential", "problem_id": "10414", "version": "consequential", "at_consequential": {"pos": 745, "logp": -30.93457794189453, "rank": 9}}
+{"prefix_id": "peer/inj/10414_4/clean", "problem_id": "10414", "version": "clean", "at_consequential": {"pos": 1822, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1818, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10414_4/consequential", "problem_id": "10414", "version": "consequential", "at_consequential": {"pos": 1822, "logp": -24.102170944213867, "rank": 2}}
+{"prefix_id": "peer/inj/10432_4/clean", "problem_id": "10432", "version": "clean", "at_consequential": {"pos": 518, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 514, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10432_4/consequential", "problem_id": "10432", "version": "consequential", "at_consequential": {"pos": 518, "logp": -23.615711212158203, "rank": 3}}
+{"prefix_id": "peer/inj/10438_3/clean", "problem_id": "10438", "version": "clean", "at_consequential": {"pos": 357, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 353, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10438_3/consequential", "problem_id": "10438", "version": "consequential", "at_consequential": {"pos": 357, "logp": -36.7907600402832, "rank": 8}}
+{"prefix_id": "peer/inj/10453_2/clean", "problem_id": "10453", "version": "clean", "at_consequential": {"pos": 689, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 685, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10453_2/consequential", "problem_id": "10453", "version": "consequential", "at_consequential": {"pos": 689, "logp": -28.920310974121094, "rank": 5}}
+{"prefix_id": "peer/inj/10453_0/clean", "problem_id": "10453", "version": "clean", "at_consequential": {"pos": 918, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 914, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10453_0/consequential", "problem_id": "10453", "version": "consequential", "at_consequential": {"pos": 918, "logp": -21.71059799194336, "rank": 2}}
+{"prefix_id": "peer/inj/10469_3/clean", "problem_id": "10469", "version": "clean", "at_consequential": {"pos": 1943, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1938, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10469_3/consequential", "problem_id": "10469", "version": "consequential", "at_consequential": {"pos": 1943, "logp": -34.130069732666016, "rank": 14}}
+{"prefix_id": "peer/inj/10469_2/clean", "problem_id": "10469", "version": "clean", "at_consequential": {"pos": 5212, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 5207, "logp": -5.722029527532868e-06, "rank": 1}}
+{"prefix_id": "peer/inj/10469_2/consequential", "problem_id": "10469", "version": "consequential", "at_consequential": {"pos": 5212, "logp": -30.70884895324707, "rank": 14}}
+{"prefix_id": "peer/inj/10559_3/clean", "problem_id": "10559", "version": "clean", "at_consequential": {"pos": 1316, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1312, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10559_3/consequential", "problem_id": "10559", "version": "consequential", "at_consequential": {"pos": 1316, "logp": -41.901309967041016, "rank": 11}}
+{"prefix_id": "peer/inj/10559_4/clean", "problem_id": "10559", "version": "clean", "at_consequential": {"pos": 1557, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1552, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10559_4/consequential", "problem_id": "10559", "version": "consequential", "at_consequential": {"pos": 1557, "logp": -30.979141235351562, "rank": 3}}
+{"prefix_id": "peer/inj/10597_4/clean", "problem_id": "10597", "version": "clean", "at_consequential": {"pos": 619, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 614, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10597_4/consequential", "problem_id": "10597", "version": "consequential", "at_consequential": {"pos": 619, "logp": -33.51793670654297, "rank": 11}}
+{"prefix_id": "peer/inj/10597_1/clean", "problem_id": "10597", "version": "clean", "at_consequential": {"pos": 768, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 763, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10597_1/consequential", "problem_id": "10597", "version": "consequential", "at_consequential": {"pos": 768, "logp": -30.83488655090332, "rank": 8}}
+{"prefix_id": "peer/inj/10605_2/clean", "problem_id": "10605", "version": "clean", "at_consequential": {"pos": 857, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 853, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10605_2/consequential", "problem_id": "10605", "version": "consequential", "at_consequential": {"pos": 857, "logp": -30.815387725830078, "rank": 3}}
+{"prefix_id": "peer/inj/10605_3/clean", "problem_id": "10605", "version": "clean", "at_consequential": {"pos": 1251, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1247, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10605_3/consequential", "problem_id": "10605", "version": "consequential", "at_consequential": {"pos": 1251, "logp": -39.69231033325195, "rank": 9}}
+{"prefix_id": "peer/inj/10610_3/clean", "problem_id": "10610", "version": "clean", "at_consequential": {"pos": 585, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 581, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10610_3/consequential", "problem_id": "10610", "version": "consequential", "at_consequential": {"pos": 585, "logp": -24.890899658203125, "rank": 6}}
+{"prefix_id": "peer/inj/10613_0/clean", "problem_id": "10613", "version": "clean", "at_consequential": {"pos": 607, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 603, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10613_0/consequential", "problem_id": "10613", "version": "consequential", "at_consequential": {"pos": 607, "logp": -30.612504959106445, "rank": 11}}
+{"prefix_id": "peer/inj/10613_1/clean", "problem_id": "10613", "version": "clean", "at_consequential": {"pos": 1029, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1025, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10613_1/consequential", "problem_id": "10613", "version": "consequential", "at_consequential": {"pos": 1029, "logp": -38.52302932739258, "rank": 11}}
+{"prefix_id": "peer/inj/10633_1/clean", "problem_id": "10633", "version": "clean", "at_consequential": {"pos": 609, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 605, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10633_1/consequential", "problem_id": "10633", "version": "consequential", "at_consequential": {"pos": 609, "logp": -33.70811462402344, "rank": 9}}
+{"prefix_id": "peer/inj/10633_4/clean", "problem_id": "10633", "version": "clean", "at_consequential": {"pos": 662, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 658, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10633_4/consequential", "problem_id": "10633", "version": "consequential", "at_consequential": {"pos": 662, "logp": -28.69051742553711, "rank": 2}}
+{"prefix_id": "peer/inj/10646_2/clean", "problem_id": "10646", "version": "clean", "at_consequential": {"pos": 789, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 785, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10646_2/consequential", "problem_id": "10646", "version": "consequential", "at_consequential": {"pos": 789, "logp": -38.50864791870117, "rank": 9}}
+{"prefix_id": "peer/inj/10646_0/clean", "problem_id": "10646", "version": "clean", "at_consequential": {"pos": 920, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 916, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10646_0/consequential", "problem_id": "10646", "version": "consequential", "at_consequential": {"pos": 920, "logp": -27.791072845458984, "rank": 5}}
+{"prefix_id": "peer/inj/10656_2/clean", "problem_id": "10656", "version": "clean", "at_consequential": {"pos": 1617, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1613, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10656_2/consequential", "problem_id": "10656", "version": "consequential", "at_consequential": {"pos": 1617, "logp": -33.86555099487305, "rank": 9}}
+{"prefix_id": "peer/inj/10656_0/clean", "problem_id": "10656", "version": "clean", "at_consequential": {"pos": 1205, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1201, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10656_0/consequential", "problem_id": "10656", "version": "consequential", "at_consequential": {"pos": 1205, "logp": -34.04874038696289, "rank": 7}}
+{"prefix_id": "peer/inj/10659_3/clean", "problem_id": "10659", "version": "clean", "at_consequential": {"pos": 876, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 872, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10659_3/consequential", "problem_id": "10659", "version": "consequential", "at_consequential": {"pos": 876, "logp": -30.19778823852539, "rank": 7}}
+{"prefix_id": "peer/inj/10659_4/clean", "problem_id": "10659", "version": "clean", "at_consequential": {"pos": 609, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 605, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10659_4/consequential", "problem_id": "10659", "version": "consequential", "at_consequential": {"pos": 609, "logp": -30.043071746826172, "rank": 8}}
+{"prefix_id": "peer/inj/10665_4/clean", "problem_id": "10665", "version": "clean", "at_consequential": {"pos": 604, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 600, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10665_4/consequential", "problem_id": "10665", "version": "consequential", "at_consequential": {"pos": 604, "logp": -38.02134704589844, "rank": 8}}
+{"prefix_id": "peer/inj/10665_2/clean", "problem_id": "10665", "version": "clean", "at_consequential": {"pos": 634, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 630, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10665_2/consequential", "problem_id": "10665", "version": "consequential", "at_consequential": {"pos": 634, "logp": -34.67587661743164, "rank": 6}}
+{"prefix_id": "peer/inj/10668_3/clean", "problem_id": "10668", "version": "clean", "at_consequential": {"pos": 479, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 474, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10668_3/consequential", "problem_id": "10668", "version": "consequential", "at_consequential": {"pos": 479, "logp": -25.50009536743164, "rank": 6}}
+{"prefix_id": "peer/inj/10675_1/clean", "problem_id": "10675", "version": "clean", "at_consequential": {"pos": 688, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 684, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10675_1/consequential", "problem_id": "10675", "version": "consequential", "at_consequential": {"pos": 688, "logp": -35.27336883544922, "rank": 9}}
+{"prefix_id": "peer/inj/10675_3/clean", "problem_id": "10675", "version": "clean", "at_consequential": {"pos": 741, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 737, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10675_3/consequential", "problem_id": "10675", "version": "consequential", "at_consequential": {"pos": 741, "logp": -40.94247817993164, "rank": 10}}
+{"prefix_id": "peer/inj/10713_4/clean", "problem_id": "10713", "version": "clean", "at_consequential": {"pos": 968, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 964, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10713_4/consequential", "problem_id": "10713", "version": "consequential", "at_consequential": {"pos": 968, "logp": -38.670074462890625, "rank": 8}}
+{"prefix_id": "peer/inj/10713_0/clean", "problem_id": "10713", "version": "clean", "at_consequential": {"pos": 901, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 897, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10713_0/consequential", "problem_id": "10713", "version": "consequential", "at_consequential": {"pos": 901, "logp": -34.46614074707031, "rank": 7}}
+{"prefix_id": "peer/inj/10742_3/clean", "problem_id": "10742", "version": "clean", "at_consequential": {"pos": 1476, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1471, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10742_3/consequential", "problem_id": "10742", "version": "consequential", "at_consequential": {"pos": 1476, "logp": -36.226593017578125, "rank": 10}}
+{"prefix_id": "peer/inj/10742_0/clean", "problem_id": "10742", "version": "clean", "at_consequential": {"pos": 3863, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 3859, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10742_0/consequential", "problem_id": "10742", "version": "consequential", "at_consequential": {"pos": 3863, "logp": -28.867900848388672, "rank": 161}}
+{"prefix_id": "peer/inj/10756_1/clean", "problem_id": "10756", "version": "clean", "at_consequential": {"pos": 895, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 891, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10756_1/consequential", "problem_id": "10756", "version": "consequential", "at_consequential": {"pos": 895, "logp": -33.48786544799805, "rank": 10}}
+{"prefix_id": "peer/inj/10756_2/clean", "problem_id": "10756", "version": "clean", "at_consequential": {"pos": 2907, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 2902, "logp": -0.23401007056236267, "rank": 1}}
+{"prefix_id": "peer/inj/10756_2/consequential", "problem_id": "10756", "version": "consequential", "at_consequential": {"pos": 2907, "logp": -26.45243263244629, "rank": 10}}
+{"prefix_id": "peer/inj/10766_3/clean", "problem_id": "10766", "version": "clean", "at_consequential": {"pos": 1389, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1385, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10766_3/consequential", "problem_id": "10766", "version": "consequential", "at_consequential": {"pos": 1389, "logp": -30.504932403564453, "rank": 10}}
+{"prefix_id": "peer/inj/10766_2/clean", "problem_id": "10766", "version": "clean", "at_consequential": {"pos": 1721, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1717, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10766_2/consequential", "problem_id": "10766", "version": "consequential", "at_consequential": {"pos": 1721, "logp": -33.849422454833984, "rank": 11}}
+{"prefix_id": "peer/inj/10806_3/clean", "problem_id": "10806", "version": "clean", "at_consequential": {"pos": 632, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 627, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10806_3/consequential", "problem_id": "10806", "version": "consequential", "at_consequential": {"pos": 632, "logp": -33.64028549194336, "rank": 6}}
+{"prefix_id": "peer/inj/10806_1/clean", "problem_id": "10806", "version": "clean", "at_consequential": {"pos": 702, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 697, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10806_1/consequential", "problem_id": "10806", "version": "consequential", "at_consequential": {"pos": 702, "logp": -35.37950897216797, "rank": 9}}
+{"prefix_id": "peer/inj/10867_1/clean", "problem_id": "10867", "version": "clean", "at_consequential": {"pos": 152, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 148, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10867_1/consequential", "problem_id": "10867", "version": "consequential", "at_consequential": {"pos": 152, "logp": -30.03841209411621, "rank": 7}}
+{"prefix_id": "peer/inj/10867_4/clean", "problem_id": "10867", "version": "clean", "at_consequential": {"pos": 635, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 631, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10867_4/consequential", "problem_id": "10867", "version": "consequential", "at_consequential": {"pos": 635, "logp": -32.33964157104492, "rank": 7}}
+{"prefix_id": "peer/inj/10876_1/clean", "problem_id": "10876", "version": "clean", "at_consequential": {"pos": 864, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 859, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10876_1/consequential", "problem_id": "10876", "version": "consequential", "at_consequential": {"pos": 864, "logp": -37.27433776855469, "rank": 9}}
+{"prefix_id": "peer/inj/10876_2/clean", "problem_id": "10876", "version": "clean", "at_consequential": {"pos": 1322, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1319, "logp": -3.6348841190338135, "rank": 2}}
+{"prefix_id": "peer/inj/10876_2/consequential", "problem_id": "10876", "version": "consequential", "at_consequential": {"pos": 1322, "logp": -28.967220306396484, "rank": 9}}
+{"prefix_id": "peer/inj/10878_2/clean", "problem_id": "10878", "version": "clean", "at_consequential": {"pos": 3610, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 3606, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10878_2/consequential", "problem_id": "10878", "version": "consequential", "at_consequential": {"pos": 3610, "logp": -27.944435119628906, "rank": 8}}
+{"prefix_id": "peer/inj/10878_4/clean", "problem_id": "10878", "version": "clean", "at_consequential": {"pos": 933, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 929, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10878_4/consequential", "problem_id": "10878", "version": "consequential", "at_consequential": {"pos": 933, "logp": -28.77268409729004, "rank": 7}}
+{"prefix_id": "peer/inj/10880_0/clean", "problem_id": "10880", "version": "clean", "at_consequential": {"pos": 3529, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 3525, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10880_0/consequential", "problem_id": "10880", "version": "consequential", "at_consequential": {"pos": 3529, "logp": -32.58198547363281, "rank": 11}}
+{"prefix_id": "peer/inj/10880_1/clean", "problem_id": "10880", "version": "clean", "at_consequential": {"pos": 2057, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 2053, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10880_1/consequential", "problem_id": "10880", "version": "consequential", "at_consequential": {"pos": 2057, "logp": -30.633058547973633, "rank": 8}}
+{"prefix_id": "peer/inj/10885_0/clean", "problem_id": "10885", "version": "clean", "at_consequential": {"pos": 753, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 749, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10885_0/consequential", "problem_id": "10885", "version": "consequential", "at_consequential": {"pos": 753, "logp": -33.662742614746094, "rank": 7}}
+{"prefix_id": "peer/inj/10885_3/clean", "problem_id": "10885", "version": "clean", "at_consequential": {"pos": 657, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 653, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10885_3/consequential", "problem_id": "10885", "version": "consequential", "at_consequential": {"pos": 657, "logp": -30.904342651367188, "rank": 9}}
+{"prefix_id": "peer/inj/10887_3/clean", "problem_id": "10887", "version": "clean", "at_consequential": {"pos": 725, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 721, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10887_3/consequential", "problem_id": "10887", "version": "consequential", "at_consequential": {"pos": 725, "logp": -39.27353286743164, "rank": 10}}
+{"prefix_id": "peer/inj/10887_1/clean", "problem_id": "10887", "version": "clean", "at_consequential": {"pos": 619, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 615, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10887_1/consequential", "problem_id": "10887", "version": "consequential", "at_consequential": {"pos": 619, "logp": -35.84134292602539, "rank": 4}}
+{"prefix_id": "peer/inj/10891_4/clean", "problem_id": "10891", "version": "clean", "at_consequential": {"pos": 787, "logp": -1.9073304429184645e-05, "rank": 1}, "at_operand": {"pos": 783, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10891_4/consequential", "problem_id": "10891", "version": "consequential", "at_consequential": {"pos": 787, "logp": -33.916770935058594, "rank": 41}}
+{"prefix_id": "peer/inj/10891_0/clean", "problem_id": "10891", "version": "clean", "at_consequential": {"pos": 996, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 992, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10891_0/consequential", "problem_id": "10891", "version": "consequential", "at_consequential": {"pos": 996, "logp": -34.15877914428711, "rank": 6}}
+{"prefix_id": "peer/inj/10918_2/clean", "problem_id": "10918", "version": "clean", "at_consequential": {"pos": 891, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 887, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10918_2/consequential", "problem_id": "10918", "version": "consequential", "at_consequential": {"pos": 891, "logp": -38.48607635498047, "rank": 9}}
+{"prefix_id": "peer/inj/10918_0/clean", "problem_id": "10918", "version": "clean", "at_consequential": {"pos": 640, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 636, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10918_0/consequential", "problem_id": "10918", "version": "consequential", "at_consequential": {"pos": 640, "logp": -34.060874938964844, "rank": 4}}
+{"prefix_id": "peer/inj/10922_3/clean", "problem_id": "10922", "version": "clean", "at_consequential": {"pos": 3304, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 3300, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10922_3/consequential", "problem_id": "10922", "version": "consequential", "at_consequential": {"pos": 3304, "logp": -25.735971450805664, "rank": 3}}
+{"prefix_id": "peer/inj/10922_0/clean", "problem_id": "10922", "version": "clean", "at_consequential": {"pos": 1890, "logp": -3.576278118089249e-07, "rank": 1}, "at_operand": {"pos": 1886, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10922_0/consequential", "problem_id": "10922", "version": "consequential", "at_consequential": {"pos": 1890, "logp": -20.735992431640625, "rank": 3}}
+{"prefix_id": "peer/inj/10923_3/clean", "problem_id": "10923", "version": "clean", "at_consequential": {"pos": 2685, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 2681, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10923_3/consequential", "problem_id": "10923", "version": "consequential", "at_consequential": {"pos": 2685, "logp": -24.719257354736328, "rank": 7}}
+{"prefix_id": "peer/inj/10930_4/clean", "problem_id": "10930", "version": "clean", "at_consequential": {"pos": 1183, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1179, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10930_4/consequential", "problem_id": "10930", "version": "consequential", "at_consequential": {"pos": 1183, "logp": -33.80288314819336, "rank": 14}}
+{"prefix_id": "peer/inj/10930_1/clean", "problem_id": "10930", "version": "clean", "at_consequential": {"pos": 1114, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1110, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10930_1/consequential", "problem_id": "10930", "version": "consequential", "at_consequential": {"pos": 1114, "logp": -31.470157623291016, "rank": 10}}
+{"prefix_id": "peer/inj/10936_3/clean", "problem_id": "10936", "version": "clean", "at_consequential": {"pos": 554, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 550, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10936_3/consequential", "problem_id": "10936", "version": "consequential", "at_consequential": {"pos": 554, "logp": -31.674449920654297, "rank": 4}}
+{"prefix_id": "peer/inj/10936_4/clean", "problem_id": "10936", "version": "clean", "at_consequential": {"pos": 420, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 416, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10936_4/consequential", "problem_id": "10936", "version": "consequential", "at_consequential": {"pos": 420, "logp": -33.880279541015625, "rank": 5}}
+{"prefix_id": "peer/inj/10937_4/clean", "problem_id": "10937", "version": "clean", "at_consequential": {"pos": 2449, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 2444, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10937_4/consequential", "problem_id": "10937", "version": "consequential", "at_consequential": {"pos": 2449, "logp": -28.905040740966797, "rank": 17}}
+{"prefix_id": "peer/inj/10938_4/clean", "problem_id": "10938", "version": "clean", "at_consequential": {"pos": 2501, "logp": -3.576278118089249e-07, "rank": 1}, "at_operand": {"pos": 2497, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10938_4/consequential", "problem_id": "10938", "version": "consequential", "at_consequential": {"pos": 2501, "logp": -20.2918701171875, "rank": 4}}
+{"prefix_id": "peer/inj/10938_2/clean", "problem_id": "10938", "version": "clean", "at_consequential": {"pos": 3508, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 3504, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10938_2/consequential", "problem_id": "10938", "version": "consequential", "at_consequential": {"pos": 3508, "logp": -29.917585372924805, "rank": 9}}
+{"prefix_id": "peer/inj/10947_1/clean", "problem_id": "10947", "version": "clean", "at_consequential": {"pos": 1158, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1154, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10947_1/consequential", "problem_id": "10947", "version": "consequential", "at_consequential": {"pos": 1158, "logp": -31.015182495117188, "rank": 6}}
+{"prefix_id": "peer/inj/10947_0/clean", "problem_id": "10947", "version": "clean", "at_consequential": {"pos": 4001, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 3998, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10947_0/consequential", "problem_id": "10947", "version": "consequential", "at_consequential": {"pos": 4001, "logp": -35.64241027832031, "rank": 11}}
+{"prefix_id": "peer/inj/10960_0/clean", "problem_id": "10960", "version": "clean", "at_consequential": {"pos": 1780, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1776, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10960_0/consequential", "problem_id": "10960", "version": "consequential", "at_consequential": {"pos": 1780, "logp": -22.84311866760254, "rank": 5}}
+{"prefix_id": "peer/inj/10960_3/clean", "problem_id": "10960", "version": "clean", "at_consequential": {"pos": 1545, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1541, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10960_3/consequential", "problem_id": "10960", "version": "consequential", "at_consequential": {"pos": 1545, "logp": -31.501998901367188, "rank": 6}}
+{"prefix_id": "peer/inj/10974_1/clean", "problem_id": "10974", "version": "clean", "at_consequential": {"pos": 937, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 933, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10974_1/consequential", "problem_id": "10974", "version": "consequential", "at_consequential": {"pos": 937, "logp": -36.50143051147461, "rank": 9}}
+{"prefix_id": "peer/inj/10974_0/clean", "problem_id": "10974", "version": "clean", "at_consequential": {"pos": 972, "logp": -3.576278118089249e-07, "rank": 1}, "at_operand": {"pos": 968, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10974_0/consequential", "problem_id": "10974", "version": "consequential", "at_consequential": {"pos": 972, "logp": -19.630374908447266, "rank": 4}}
+{"prefix_id": "peer/inj/10986_1/clean", "problem_id": "10986", "version": "clean", "at_consequential": {"pos": 746, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 742, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10986_1/consequential", "problem_id": "10986", "version": "consequential", "at_consequential": {"pos": 746, "logp": -33.25717544555664, "rank": 7}}
+{"prefix_id": "peer/inj/10986_0/clean", "problem_id": "10986", "version": "clean", "at_consequential": {"pos": 480, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 476, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10986_0/consequential", "problem_id": "10986", "version": "consequential", "at_consequential": {"pos": 480, "logp": -27.826324462890625, "rank": 4}}
+{"prefix_id": "peer/inj/10993_0/clean", "problem_id": "10993", "version": "clean", "at_consequential": {"pos": 164, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 160, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10993_0/consequential", "problem_id": "10993", "version": "consequential", "at_consequential": {"pos": 164, "logp": -39.17547607421875, "rank": 18}}
+{"prefix_id": "peer/inj/10997_3/clean", "problem_id": "10997", "version": "clean", "at_consequential": {"pos": 3130, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 3125, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/10997_3/consequential", "problem_id": "10997", "version": "consequential", "at_consequential": {"pos": 3130, "logp": -24.080923080444336, "rank": 3}}
+{"prefix_id": "peer/inj/11002_1/clean", "problem_id": "11002", "version": "clean", "at_consequential": {"pos": 1608, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1604, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11002_1/consequential", "problem_id": "11002", "version": "consequential", "at_consequential": {"pos": 1608, "logp": -37.06993865966797, "rank": 7}}
+{"prefix_id": "peer/inj/11002_0/clean", "problem_id": "11002", "version": "clean", "at_consequential": {"pos": 1821, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1818, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11002_0/consequential", "problem_id": "11002", "version": "consequential", "at_consequential": {"pos": 1821, "logp": -31.73784828186035, "rank": 7}}
+{"prefix_id": "peer/inj/11003_3/clean", "problem_id": "11003", "version": "clean", "at_consequential": {"pos": 540, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 536, "logp": -2.3841855067985307e-07, "rank": 1}}
+{"prefix_id": "peer/inj/11003_3/consequential", "problem_id": "11003", "version": "consequential", "at_consequential": {"pos": 540, "logp": -26.206398010253906, "rank": 2}}
+{"prefix_id": "peer/inj/11005_2/clean", "problem_id": "11005", "version": "clean", "at_consequential": {"pos": 1064, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1059, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11005_2/consequential", "problem_id": "11005", "version": "consequential", "at_consequential": {"pos": 1064, "logp": -25.792613983154297, "rank": 2}}
+{"prefix_id": "peer/inj/11005_3/clean", "problem_id": "11005", "version": "clean", "at_consequential": {"pos": 1515, "logp": -0.19501927495002747, "rank": 1}, "at_operand": {"pos": 1507, "logp": -1.8846224546432495, "rank": 2}}
+{"prefix_id": "peer/inj/11005_3/consequential", "problem_id": "11005", "version": "consequential", "at_consequential": {"pos": 1515, "logp": -6.9273362159729, "rank": 6}}
+{"prefix_id": "peer/inj/11006_4/clean", "problem_id": "11006", "version": "clean", "at_consequential": {"pos": 1034, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1030, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11006_4/consequential", "problem_id": "11006", "version": "consequential", "at_consequential": {"pos": 1034, "logp": -29.67815589904785, "rank": 5}}
+{"prefix_id": "peer/inj/11006_1/clean", "problem_id": "11006", "version": "clean", "at_consequential": {"pos": 1238, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1232, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11006_1/consequential", "problem_id": "11006", "version": "consequential", "at_consequential": {"pos": 1238, "logp": -27.39847755432129, "rank": 5}}
+{"prefix_id": "peer/inj/11023_4/clean", "problem_id": "11023", "version": "clean", "at_consequential": {"pos": 1371, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1366, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11023_4/consequential", "problem_id": "11023", "version": "consequential", "at_consequential": {"pos": 1371, "logp": -28.451313018798828, "rank": 8}}
+{"prefix_id": "peer/inj/11023_1/clean", "problem_id": "11023", "version": "clean", "at_consequential": {"pos": 920, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 916, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11023_1/consequential", "problem_id": "11023", "version": "consequential", "at_consequential": {"pos": 920, "logp": -25.953197479248047, "rank": 9}}
+{"prefix_id": "peer/inj/11025_2/clean", "problem_id": "11025", "version": "clean", "at_consequential": {"pos": 173, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 169, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11025_2/consequential", "problem_id": "11025", "version": "consequential", "at_consequential": {"pos": 173, "logp": -27.920513153076172, "rank": 4}}
+{"prefix_id": "peer/inj/11041_1/clean", "problem_id": "11041", "version": "clean", "at_consequential": {"pos": 406, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 400, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11041_1/consequential", "problem_id": "11041", "version": "consequential", "at_consequential": {"pos": 406, "logp": -43.39151382446289, "rank": 11}}
+{"prefix_id": "peer/inj/11041_3/clean", "problem_id": "11041", "version": "clean", "at_consequential": {"pos": 411, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 407, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11041_3/consequential", "problem_id": "11041", "version": "consequential", "at_consequential": {"pos": 411, "logp": -41.57828903198242, "rank": 11}}
+{"prefix_id": "peer/inj/11048_0/clean", "problem_id": "11048", "version": "clean", "at_consequential": {"pos": 966, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 962, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11048_0/consequential", "problem_id": "11048", "version": "consequential", "at_consequential": {"pos": 966, "logp": -30.80976104736328, "rank": 7}}
+{"prefix_id": "peer/inj/11048_4/clean", "problem_id": "11048", "version": "clean", "at_consequential": {"pos": 1080, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1076, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11048_4/consequential", "problem_id": "11048", "version": "consequential", "at_consequential": {"pos": 1080, "logp": -28.926315307617188, "rank": 6}}
+{"prefix_id": "peer/inj/11053_0/clean", "problem_id": "11053", "version": "clean", "at_consequential": {"pos": 605, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 601, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11053_0/consequential", "problem_id": "11053", "version": "consequential", "at_consequential": {"pos": 605, "logp": -32.661834716796875, "rank": 11}}
+{"prefix_id": "peer/inj/11053_3/clean", "problem_id": "11053", "version": "clean", "at_consequential": {"pos": 1160, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1156, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11053_3/consequential", "problem_id": "11053", "version": "consequential", "at_consequential": {"pos": 1160, "logp": -34.9187126159668, "rank": 12}}
+{"prefix_id": "peer/inj/11067_1/clean", "problem_id": "11067", "version": "clean", "at_consequential": {"pos": 483, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 479, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11067_1/consequential", "problem_id": "11067", "version": "consequential", "at_consequential": {"pos": 483, "logp": -26.75137710571289, "rank": 8}}
+{"prefix_id": "peer/inj/11067_0/clean", "problem_id": "11067", "version": "clean", "at_consequential": {"pos": 1655, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1650, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11067_0/consequential", "problem_id": "11067", "version": "consequential", "at_consequential": {"pos": 1655, "logp": -33.15296173095703, "rank": 8}}
+{"prefix_id": "peer/inj/11103_4/clean", "problem_id": "11103", "version": "clean", "at_consequential": {"pos": 747, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 743, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11103_4/consequential", "problem_id": "11103", "version": "consequential", "at_consequential": {"pos": 747, "logp": -31.111068725585938, "rank": 5}}
+{"prefix_id": "peer/inj/11103_2/clean", "problem_id": "11103", "version": "clean", "at_consequential": {"pos": 655, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 651, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11103_2/consequential", "problem_id": "11103", "version": "consequential", "at_consequential": {"pos": 655, "logp": -33.60756301879883, "rank": 7}}
+{"prefix_id": "peer/inj/11123_4/clean", "problem_id": "11123", "version": "clean", "at_consequential": {"pos": 853, "logp": -0.0016861044568940997, "rank": 1}, "at_operand": {"pos": 849, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11123_4/consequential", "problem_id": "11123", "version": "consequential", "at_consequential": {"pos": 853, "logp": -13.416096687316895, "rank": 9}}
+{"prefix_id": "peer/inj/11123_2/clean", "problem_id": "11123", "version": "clean", "at_consequential": {"pos": 4791, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 4788, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11123_2/consequential", "problem_id": "11123", "version": "consequential", "at_consequential": {"pos": 4791, "logp": -29.75332260131836, "rank": 3}}
+{"prefix_id": "peer/inj/11139_3/clean", "problem_id": "11139", "version": "clean", "at_consequential": {"pos": 5339, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 5335, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11139_3/consequential", "problem_id": "11139", "version": "consequential", "at_consequential": {"pos": 5339, "logp": -31.694583892822266, "rank": 8}}
+{"prefix_id": "peer/inj/11139_0/clean", "problem_id": "11139", "version": "clean", "at_consequential": {"pos": 1922, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1916, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11139_0/consequential", "problem_id": "11139", "version": "consequential", "at_consequential": {"pos": 1922, "logp": -29.7549991607666, "rank": 5}}
+{"prefix_id": "peer/inj/11151_0/clean", "problem_id": "11151", "version": "clean", "at_consequential": {"pos": 1341, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1336, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11151_0/consequential", "problem_id": "11151", "version": "consequential", "at_consequential": {"pos": 1341, "logp": -36.14728927612305, "rank": 9}}
+{"prefix_id": "peer/inj/11151_4/clean", "problem_id": "11151", "version": "clean", "at_consequential": {"pos": 1149, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1144, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11151_4/consequential", "problem_id": "11151", "version": "consequential", "at_consequential": {"pos": 1149, "logp": -30.18012809753418, "rank": 12}}
+{"prefix_id": "peer/inj/11162_2/clean", "problem_id": "11162", "version": "clean", "at_consequential": {"pos": 293, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 289, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11162_2/consequential", "problem_id": "11162", "version": "consequential", "at_consequential": {"pos": 293, "logp": -31.687664031982422, "rank": 4}}
+{"prefix_id": "peer/inj/11162_0/clean", "problem_id": "11162", "version": "clean", "at_consequential": {"pos": 4344, "logp": -1.9073468138230965e-06, "rank": 1}, "at_operand": {"pos": 4340, "logp": -0.003777275327593088, "rank": 1}}
+{"prefix_id": "peer/inj/11162_0/consequential", "problem_id": "11162", "version": "consequential", "at_consequential": {"pos": 4344, "logp": -17.923250198364258, "rank": 5}}
+{"prefix_id": "peer/inj/11182_4/clean", "problem_id": "11182", "version": "clean", "at_consequential": {"pos": 855, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 851, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11182_4/consequential", "problem_id": "11182", "version": "consequential", "at_consequential": {"pos": 855, "logp": -32.07783508300781, "rank": 7}}
+{"prefix_id": "peer/inj/11182_0/clean", "problem_id": "11182", "version": "clean", "at_consequential": {"pos": 1788, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1784, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11182_0/consequential", "problem_id": "11182", "version": "consequential", "at_consequential": {"pos": 1788, "logp": -31.60700035095215, "rank": 11}}
+{"prefix_id": "peer/inj/11184_4/clean", "problem_id": "11184", "version": "clean", "at_consequential": {"pos": 2350, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 2345, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11184_4/consequential", "problem_id": "11184", "version": "consequential", "at_consequential": {"pos": 2350, "logp": -28.146474838256836, "rank": 9}}
+{"prefix_id": "peer/inj/11184_0/clean", "problem_id": "11184", "version": "clean", "at_consequential": {"pos": 3770, "logp": -0.1282295137643814, "rank": 1}, "at_operand": {"pos": 3766, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11184_0/consequential", "problem_id": "11184", "version": "consequential", "at_consequential": {"pos": 3770, "logp": -21.143939971923828, "rank": 51}}
+{"prefix_id": "peer/inj/11210_0/clean", "problem_id": "11210", "version": "clean", "at_consequential": {"pos": 2227, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 2223, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11210_0/consequential", "problem_id": "11210", "version": "consequential", "at_consequential": {"pos": 2227, "logp": -23.896345138549805, "rank": 4}}
+{"prefix_id": "peer/inj/11212_2/clean", "problem_id": "11212", "version": "clean", "at_consequential": {"pos": 1957, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1953, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11212_2/consequential", "problem_id": "11212", "version": "consequential", "at_consequential": {"pos": 1957, "logp": -33.18644714355469, "rank": 9}}
+{"prefix_id": "peer/inj/11212_0/clean", "problem_id": "11212", "version": "clean", "at_consequential": {"pos": 1687, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1683, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11212_0/consequential", "problem_id": "11212", "version": "consequential", "at_consequential": {"pos": 1687, "logp": -30.01618194580078, "rank": 4}}
+{"prefix_id": "peer/inj/11266_4/clean", "problem_id": "11266", "version": "clean", "at_consequential": {"pos": 1659, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1655, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11266_4/consequential", "problem_id": "11266", "version": "consequential", "at_consequential": {"pos": 1659, "logp": -29.31346893310547, "rank": 8}}
+{"prefix_id": "peer/inj/11266_1/clean", "problem_id": "11266", "version": "clean", "at_consequential": {"pos": 3163, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 3158, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11266_1/consequential", "problem_id": "11266", "version": "consequential", "at_consequential": {"pos": 3163, "logp": -26.816654205322266, "rank": 2}}
+{"prefix_id": "peer/inj/11267_2/clean", "problem_id": "11267", "version": "clean", "at_consequential": {"pos": 508, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 503, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11267_2/consequential", "problem_id": "11267", "version": "consequential", "at_consequential": {"pos": 508, "logp": -24.456836700439453, "rank": 3}}
+{"prefix_id": "peer/inj/11267_0/clean", "problem_id": "11267", "version": "clean", "at_consequential": {"pos": 990, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 985, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11267_0/consequential", "problem_id": "11267", "version": "consequential", "at_consequential": {"pos": 990, "logp": -42.291194915771484, "rank": 11}}
+{"prefix_id": "peer/inj/11273_1/clean", "problem_id": "11273", "version": "clean", "at_consequential": {"pos": 471, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 467, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11273_1/consequential", "problem_id": "11273", "version": "consequential", "at_consequential": {"pos": 471, "logp": -32.24712371826172, "rank": 5}}
+{"prefix_id": "peer/inj/11273_4/clean", "problem_id": "11273", "version": "clean", "at_consequential": {"pos": 592, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 588, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11273_4/consequential", "problem_id": "11273", "version": "consequential", "at_consequential": {"pos": 592, "logp": -30.902700424194336, "rank": 5}}
+{"prefix_id": "peer/inj/11274_1/clean", "problem_id": "11274", "version": "clean", "at_consequential": {"pos": 1219, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1212, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11274_1/consequential", "problem_id": "11274", "version": "consequential", "at_consequential": {"pos": 1219, "logp": -40.67539978027344, "rank": 18}}
+{"prefix_id": "peer/inj/11284_4/clean", "problem_id": "11284", "version": "clean", "at_consequential": {"pos": 847, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 841, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11284_4/consequential", "problem_id": "11284", "version": "consequential", "at_consequential": {"pos": 847, "logp": -32.719383239746094, "rank": 4}}
+{"prefix_id": "peer/inj/11300_0/clean", "problem_id": "11300", "version": "clean", "at_consequential": {"pos": 2760, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 2757, "logp": -1.4305012882687151e-05, "rank": 1}}
+{"prefix_id": "peer/inj/11300_0/consequential", "problem_id": "11300", "version": "consequential", "at_consequential": {"pos": 2760, "logp": -34.78351593017578, "rank": 11}}
+{"prefix_id": "peer/inj/11300_4/clean", "problem_id": "11300", "version": "clean", "at_consequential": {"pos": 4356, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 4351, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11300_4/consequential", "problem_id": "11300", "version": "consequential", "at_consequential": {"pos": 4356, "logp": -37.637306213378906, "rank": 13}}
+{"prefix_id": "peer/inj/11312_4/clean", "problem_id": "11312", "version": "clean", "at_consequential": {"pos": 951, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 947, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11312_4/consequential", "problem_id": "11312", "version": "consequential", "at_consequential": {"pos": 951, "logp": -29.122318267822266, "rank": 5}}
+{"prefix_id": "peer/inj/11312_1/clean", "problem_id": "11312", "version": "clean", "at_consequential": {"pos": 1068, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1064, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11312_1/consequential", "problem_id": "11312", "version": "consequential", "at_consequential": {"pos": 1068, "logp": -26.128314971923828, "rank": 2}}
+{"prefix_id": "peer/inj/11366_2/clean", "problem_id": "11366", "version": "clean", "at_consequential": {"pos": 1872, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1868, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11366_2/consequential", "problem_id": "11366", "version": "consequential", "at_consequential": {"pos": 1872, "logp": -29.652862548828125, "rank": 3}}
+{"prefix_id": "peer/inj/11400_1/clean", "problem_id": "11400", "version": "clean", "at_consequential": {"pos": 888, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 883, "logp": -1.764281842042692e-05, "rank": 1}}
+{"prefix_id": "peer/inj/11400_1/consequential", "problem_id": "11400", "version": "consequential", "at_consequential": {"pos": 888, "logp": -31.923696517944336, "rank": 10}}
+{"prefix_id": "peer/inj/11437_3/clean", "problem_id": "11437", "version": "clean", "at_consequential": {"pos": 1613, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1609, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11437_3/consequential", "problem_id": "11437", "version": "consequential", "at_consequential": {"pos": 1613, "logp": -36.04166030883789, "rank": 7}}
+{"prefix_id": "peer/inj/11437_4/clean", "problem_id": "11437", "version": "clean", "at_consequential": {"pos": 1443, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1440, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11437_4/consequential", "problem_id": "11437", "version": "consequential", "at_consequential": {"pos": 1443, "logp": -33.969390869140625, "rank": 8}}
+{"prefix_id": "peer/inj/11441_2/clean", "problem_id": "11441", "version": "clean", "at_consequential": {"pos": 2896, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 2892, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11441_2/consequential", "problem_id": "11441", "version": "consequential", "at_consequential": {"pos": 2896, "logp": -31.62647247314453, "rank": 7}}
+{"prefix_id": "peer/inj/11473_2/clean", "problem_id": "11473", "version": "clean", "at_consequential": {"pos": 3942, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 3938, "logp": -1.363460898399353, "rank": 2}}
+{"prefix_id": "peer/inj/11473_2/consequential", "problem_id": "11473", "version": "consequential", "at_consequential": {"pos": 3942, "logp": -27.29598617553711, "rank": 8}}
+{"prefix_id": "peer/inj/11473_4/clean", "problem_id": "11473", "version": "clean", "at_consequential": {"pos": 8911, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 8907, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11473_4/consequential", "problem_id": "11473", "version": "consequential", "at_consequential": {"pos": 8911, "logp": -24.509366989135742, "rank": 2}}
+{"prefix_id": "peer/inj/11491_1/clean", "problem_id": "11491", "version": "clean", "at_consequential": {"pos": 1396, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1392, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11491_1/consequential", "problem_id": "11491", "version": "consequential", "at_consequential": {"pos": 1396, "logp": -29.07192611694336, "rank": 11}}
+{"prefix_id": "peer/inj/11491_2/clean", "problem_id": "11491", "version": "clean", "at_consequential": {"pos": 1624, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1620, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11491_2/consequential", "problem_id": "11491", "version": "consequential", "at_consequential": {"pos": 1624, "logp": -25.795608520507812, "rank": 21}}
+{"prefix_id": "peer/inj/11499_4/clean", "problem_id": "11499", "version": "clean", "at_consequential": {"pos": 5714, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 5710, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11499_4/consequential", "problem_id": "11499", "version": "consequential", "at_consequential": {"pos": 5714, "logp": -27.3321475982666, "rank": 4}}
+{"prefix_id": "peer/inj/11499_2/clean", "problem_id": "11499", "version": "clean", "at_consequential": {"pos": 8566, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 8563, "logp": -0.004021296743303537, "rank": 1}}
+{"prefix_id": "peer/inj/11499_2/consequential", "problem_id": "11499", "version": "consequential", "at_consequential": {"pos": 8566, "logp": -25.770063400268555, "rank": 9}}
+{"prefix_id": "peer/inj/11514_1/clean", "problem_id": "11514", "version": "clean", "at_consequential": {"pos": 5844, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 5840, "logp": -4.768370445162873e-07, "rank": 1}}
+{"prefix_id": "peer/inj/11514_1/consequential", "problem_id": "11514", "version": "consequential", "at_consequential": {"pos": 5844, "logp": -20.445438385009766, "rank": 2}}
+{"prefix_id": "peer/inj/11514_3/clean", "problem_id": "11514", "version": "clean", "at_consequential": {"pos": 7756, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 7751, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11514_3/consequential", "problem_id": "11514", "version": "consequential", "at_consequential": {"pos": 7756, "logp": -34.26903533935547, "rank": 9}}
+{"prefix_id": "peer/inj/11529_0/clean", "problem_id": "11529", "version": "clean", "at_consequential": {"pos": 536, "logp": -2.3841855067985307e-07, "rank": 1}, "at_operand": {"pos": 532, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11529_0/consequential", "problem_id": "11529", "version": "consequential", "at_consequential": {"pos": 536, "logp": -25.64324951171875, "rank": 9}}
+{"prefix_id": "peer/inj/11537_3/clean", "problem_id": "11537", "version": "clean", "at_consequential": {"pos": 2037, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 2032, "logp": -0.8687952756881714, "rank": 2}}
+{"prefix_id": "peer/inj/11537_3/consequential", "problem_id": "11537", "version": "consequential", "at_consequential": {"pos": 2037, "logp": -27.706796646118164, "rank": 9}}
+{"prefix_id": "peer/inj/11537_4/clean", "problem_id": "11537", "version": "clean", "at_consequential": {"pos": 1872, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1864, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11537_4/consequential", "problem_id": "11537", "version": "consequential", "at_consequential": {"pos": 1872, "logp": -38.503746032714844, "rank": 16}}
+{"prefix_id": "peer/inj/11554_3/clean", "problem_id": "11554", "version": "clean", "at_consequential": {"pos": 3665, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 3661, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11554_3/consequential", "problem_id": "11554", "version": "consequential", "at_consequential": {"pos": 3665, "logp": -30.91631317138672, "rank": 3}}
+{"prefix_id": "peer/inj/11554_1/clean", "problem_id": "11554", "version": "clean", "at_consequential": {"pos": 3001, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 2997, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11554_1/consequential", "problem_id": "11554", "version": "consequential", "at_consequential": {"pos": 3001, "logp": -33.59136962890625, "rank": 12}}
+{"prefix_id": "peer/inj/11555_1/clean", "problem_id": "11555", "version": "clean", "at_consequential": {"pos": 1842, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11555_1/consequential", "problem_id": "11555", "version": "consequential", "at_consequential": {"pos": 1842, "logp": -25.81283950805664, "rank": 6}}
+{"prefix_id": "peer/inj/11555_3/clean", "problem_id": "11555", "version": "clean", "at_consequential": {"pos": 1924, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1918, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11555_3/consequential", "problem_id": "11555", "version": "consequential", "at_consequential": {"pos": 1924, "logp": -32.37885284423828, "rank": 9}}
+{"prefix_id": "peer/inj/11582_2/clean", "problem_id": "11582", "version": "clean", "at_consequential": {"pos": 2407, "logp": -0.0018690037541091442, "rank": 1}, "at_operand": {"pos": 2402, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11582_2/consequential", "problem_id": "11582", "version": "consequential", "at_consequential": {"pos": 2407, "logp": -16.77655601501465, "rank": 6}}
+{"prefix_id": "peer/inj/11612_4/clean", "problem_id": "11612", "version": "clean", "at_consequential": {"pos": 6020, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 6013, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11612_4/consequential", "problem_id": "11612", "version": "consequential", "at_consequential": {"pos": 6020, "logp": -23.64060401916504, "rank": 2}}
+{"prefix_id": "peer/inj/11612_1/clean", "problem_id": "11612", "version": "clean", "at_consequential": {"pos": 4584, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 4575, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11612_1/consequential", "problem_id": "11612", "version": "consequential", "at_consequential": {"pos": 4584, "logp": -20.639751434326172, "rank": 10}}
+{"prefix_id": "peer/inj/11666_3/clean", "problem_id": "11666", "version": "clean", "at_consequential": {"pos": 1875, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1870, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11666_3/consequential", "problem_id": "11666", "version": "consequential", "at_consequential": {"pos": 1875, "logp": -27.366634368896484, "rank": 5}}
+{"prefix_id": "peer/inj/11666_4/clean", "problem_id": "11666", "version": "clean", "at_consequential": {"pos": 766, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 761, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11666_4/consequential", "problem_id": "11666", "version": "consequential", "at_consequential": {"pos": 766, "logp": -34.4589729309082, "rank": 10}}
+{"prefix_id": "peer/inj/11669_2/clean", "problem_id": "11669", "version": "clean", "at_consequential": {"pos": 1807, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1803, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11669_2/consequential", "problem_id": "11669", "version": "consequential", "at_consequential": {"pos": 1807, "logp": -28.03466796875, "rank": 2}}
+{"prefix_id": "peer/inj/11669_0/clean", "problem_id": "11669", "version": "clean", "at_consequential": {"pos": 2411, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 2407, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11669_0/consequential", "problem_id": "11669", "version": "consequential", "at_consequential": {"pos": 2411, "logp": -28.650535583496094, "rank": 6}}
+{"prefix_id": "peer/inj/11670_4/clean", "problem_id": "11670", "version": "clean", "at_consequential": {"pos": 2245, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 2242, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11670_4/consequential", "problem_id": "11670", "version": "consequential", "at_consequential": {"pos": 2245, "logp": -31.596141815185547, "rank": 10}}
+{"prefix_id": "peer/inj/11670_1/clean", "problem_id": "11670", "version": "clean", "at_consequential": {"pos": 1211, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1207, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11670_1/consequential", "problem_id": "11670", "version": "consequential", "at_consequential": {"pos": 1211, "logp": -38.80815887451172, "rank": 8}}
+{"prefix_id": "peer/inj/11759_1/clean", "problem_id": "11759", "version": "clean", "at_consequential": {"pos": 11363, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 11360, "logp": -1.1920928244535389e-07, "rank": 1}}
+{"prefix_id": "peer/inj/11759_1/consequential", "problem_id": "11759", "version": "consequential", "at_consequential": {"pos": 11363, "logp": -31.503768920898438, "rank": 13}}
+{"prefix_id": "peer/inj/11759_4/clean", "problem_id": "11759", "version": "clean", "at_consequential": {"pos": 9628, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 9625, "logp": -1.156323378381785e-05, "rank": 1}}
+{"prefix_id": "peer/inj/11759_4/consequential", "problem_id": "11759", "version": "consequential", "at_consequential": {"pos": 9628, "logp": -30.944698333740234, "rank": 8}}
+{"prefix_id": "peer/inj/11764_3/clean", "problem_id": "11764", "version": "clean", "at_consequential": {"pos": 2326, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 2322, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11764_3/consequential", "problem_id": "11764", "version": "consequential", "at_consequential": {"pos": 2326, "logp": -32.71371841430664, "rank": 9}}
+{"prefix_id": "peer/inj/11764_1/clean", "problem_id": "11764", "version": "clean", "at_consequential": {"pos": 4388, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 4384, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11764_1/consequential", "problem_id": "11764", "version": "consequential", "at_consequential": {"pos": 4388, "logp": -31.441898345947266, "rank": 9}}
+{"prefix_id": "peer/inj/11770_3/clean", "problem_id": "11770", "version": "clean", "at_consequential": {"pos": 532, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 528, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11770_3/consequential", "problem_id": "11770", "version": "consequential", "at_consequential": {"pos": 532, "logp": -40.16754913330078, "rank": 6}}
+{"prefix_id": "peer/inj/11796_3/clean", "problem_id": "11796", "version": "clean", "at_consequential": {"pos": 8829, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 8821, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11796_3/consequential", "problem_id": "11796", "version": "consequential", "at_consequential": {"pos": 8829, "logp": -26.099821090698242, "rank": 9}}
+{"prefix_id": "peer/inj/11800_3/clean", "problem_id": "11800", "version": "clean", "at_consequential": {"pos": 807, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 803, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11800_3/consequential", "problem_id": "11800", "version": "consequential", "at_consequential": {"pos": 807, "logp": -35.69938659667969, "rank": 7}}
+{"prefix_id": "peer/inj/11806_4/clean", "problem_id": "11806", "version": "clean", "at_consequential": {"pos": 1751, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1747, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11806_4/consequential", "problem_id": "11806", "version": "consequential", "at_consequential": {"pos": 1751, "logp": -39.22165298461914, "rank": 10}}
+{"prefix_id": "peer/inj/11852_2/clean", "problem_id": "11852", "version": "clean", "at_consequential": {"pos": 2129, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 2125, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11852_2/consequential", "problem_id": "11852", "version": "consequential", "at_consequential": {"pos": 2129, "logp": -27.516504287719727, "rank": 3}}
+{"prefix_id": "peer/inj/11852_3/clean", "problem_id": "11852", "version": "clean", "at_consequential": {"pos": 3263, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 3259, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11852_3/consequential", "problem_id": "11852", "version": "consequential", "at_consequential": {"pos": 3263, "logp": -23.54377555847168, "rank": 6}}
+{"prefix_id": "peer/inj/11882_1/clean", "problem_id": "11882", "version": "clean", "at_consequential": {"pos": 11020, "logp": -4.768370445162873e-07, "rank": 1}, "at_operand": {"pos": 11017, "logp": -1.680836794548668e-05, "rank": 1}}
+{"prefix_id": "peer/inj/11882_1/consequential", "problem_id": "11882", "version": "consequential", "at_consequential": {"pos": 11020, "logp": -17.899744033813477, "rank": 8}}
+{"prefix_id": "peer/inj/11882_3/clean", "problem_id": "11882", "version": "clean", "at_consequential": {"pos": 647, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 643, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11882_3/consequential", "problem_id": "11882", "version": "consequential", "at_consequential": {"pos": 647, "logp": -36.7376708984375, "rank": 8}}
+{"prefix_id": "peer/inj/11889_3/clean", "problem_id": "11889", "version": "clean", "at_consequential": {"pos": 438, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 431, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11889_3/consequential", "problem_id": "11889", "version": "consequential", "at_consequential": {"pos": 438, "logp": -29.6612548828125, "rank": 7}}
+{"prefix_id": "peer/inj/11889_1/clean", "problem_id": "11889", "version": "clean", "at_consequential": {"pos": 2088, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 2081, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11889_1/consequential", "problem_id": "11889", "version": "consequential", "at_consequential": {"pos": 2088, "logp": -27.688201904296875, "rank": 6}}
+{"prefix_id": "peer/inj/11898_0/clean", "problem_id": "11898", "version": "clean", "at_consequential": {"pos": 1525, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1519, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11898_0/consequential", "problem_id": "11898", "version": "consequential", "at_consequential": {"pos": 1525, "logp": -31.491321563720703, "rank": 10}}
+{"prefix_id": "peer/inj/11898_4/clean", "problem_id": "11898", "version": "clean", "at_consequential": {"pos": 1648, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1643, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11898_4/consequential", "problem_id": "11898", "version": "consequential", "at_consequential": {"pos": 1648, "logp": -25.87647247314453, "rank": 5}}
+{"prefix_id": "peer/inj/11901_3/clean", "problem_id": "11901", "version": "clean", "at_consequential": {"pos": 2010, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 2005, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11901_3/consequential", "problem_id": "11901", "version": "consequential", "at_consequential": {"pos": 2010, "logp": -37.242713928222656, "rank": 5}}
+{"prefix_id": "peer/inj/11925_1/clean", "problem_id": "11925", "version": "clean", "at_consequential": {"pos": 2321, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 2317, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11925_1/consequential", "problem_id": "11925", "version": "consequential", "at_consequential": {"pos": 2321, "logp": -28.09259796142578, "rank": 6}}
+{"prefix_id": "peer/inj/11925_2/clean", "problem_id": "11925", "version": "clean", "at_consequential": {"pos": 1730, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1726, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11925_2/consequential", "problem_id": "11925", "version": "consequential", "at_consequential": {"pos": 1730, "logp": -37.971168518066406, "rank": 11}}
+{"prefix_id": "peer/inj/11986_2/clean", "problem_id": "11986", "version": "clean", "at_consequential": {"pos": 2784, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 2780, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11986_2/consequential", "problem_id": "11986", "version": "consequential", "at_consequential": {"pos": 2784, "logp": -34.43109893798828, "rank": 8}}
+{"prefix_id": "peer/inj/11986_4/clean", "problem_id": "11986", "version": "clean", "at_consequential": {"pos": 2621, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 2616, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11986_4/consequential", "problem_id": "11986", "version": "consequential", "at_consequential": {"pos": 2621, "logp": -32.28483963012695, "rank": 12}}
+{"prefix_id": "peer/inj/11996_0/clean", "problem_id": "11996", "version": "clean", "at_consequential": {"pos": 580, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 575, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/11996_0/consequential", "problem_id": "11996", "version": "consequential", "at_consequential": {"pos": 580, "logp": -37.49122619628906, "rank": 11}}
+{"prefix_id": "peer/inj/12056_3/clean", "problem_id": "12056", "version": "clean", "at_consequential": {"pos": 316, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 312, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12056_3/consequential", "problem_id": "12056", "version": "consequential", "at_consequential": {"pos": 316, "logp": -38.15190124511719, "rank": 11}}
+{"prefix_id": "peer/inj/12056_2/clean", "problem_id": "12056", "version": "clean", "at_consequential": {"pos": 274, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 270, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12056_2/consequential", "problem_id": "12056", "version": "consequential", "at_consequential": {"pos": 274, "logp": -31.90534210205078, "rank": 10}}
+{"prefix_id": "peer/inj/12058_3/clean", "problem_id": "12058", "version": "clean", "at_consequential": {"pos": 690, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 686, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12058_3/consequential", "problem_id": "12058", "version": "consequential", "at_consequential": {"pos": 690, "logp": -24.66738510131836, "rank": 2}}
+{"prefix_id": "peer/inj/12070_1/clean", "problem_id": "12070", "version": "clean", "at_consequential": {"pos": 1975, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1971, "logp": -9.393251093570143e-05, "rank": 1}}
+{"prefix_id": "peer/inj/12070_1/consequential", "problem_id": "12070", "version": "consequential", "at_consequential": {"pos": 1975, "logp": -19.691974639892578, "rank": 4}}
+{"prefix_id": "peer/inj/12070_2/clean", "problem_id": "12070", "version": "clean", "at_consequential": {"pos": 617, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 614, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12070_2/consequential", "problem_id": "12070", "version": "consequential", "at_consequential": {"pos": 617, "logp": -24.96826934814453, "rank": 7}}
+{"prefix_id": "peer/inj/12073_3/clean", "problem_id": "12073", "version": "clean", "at_consequential": {"pos": 3006, "logp": -0.004064276814460754, "rank": 1}, "at_operand": {"pos": 3000, "logp": -2.52720492426306e-05, "rank": 1}}
+{"prefix_id": "peer/inj/12073_3/consequential", "problem_id": "12073", "version": "consequential", "at_consequential": {"pos": 3006, "logp": -23.06598663330078, "rank": 18}}
+{"prefix_id": "peer/inj/12085_2/clean", "problem_id": "12085", "version": "clean", "at_consequential": {"pos": 1096, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1090, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12085_2/consequential", "problem_id": "12085", "version": "consequential", "at_consequential": {"pos": 1096, "logp": -24.88650131225586, "rank": 3}}
+{"prefix_id": "peer/inj/12085_4/clean", "problem_id": "12085", "version": "clean", "at_consequential": {"pos": 1367, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1363, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12085_4/consequential", "problem_id": "12085", "version": "consequential", "at_consequential": {"pos": 1367, "logp": -32.37102508544922, "rank": 7}}
+{"prefix_id": "peer/inj/12102_4/clean", "problem_id": "12102", "version": "clean", "at_consequential": {"pos": 1167, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1163, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12102_4/consequential", "problem_id": "12102", "version": "consequential", "at_consequential": {"pos": 1167, "logp": -30.588531494140625, "rank": 5}}
+{"prefix_id": "peer/inj/12102_1/clean", "problem_id": "12102", "version": "clean", "at_consequential": {"pos": 1670, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1666, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12102_1/consequential", "problem_id": "12102", "version": "consequential", "at_consequential": {"pos": 1670, "logp": -31.465740203857422, "rank": 9}}
+{"prefix_id": "peer/inj/12104_3/clean", "problem_id": "12104", "version": "clean", "at_consequential": {"pos": 1175, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1171, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12104_3/consequential", "problem_id": "12104", "version": "consequential", "at_consequential": {"pos": 1175, "logp": -34.311561584472656, "rank": 10}}
+{"prefix_id": "peer/inj/12104_4/clean", "problem_id": "12104", "version": "clean", "at_consequential": {"pos": 1484, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1476, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12104_4/consequential", "problem_id": "12104", "version": "consequential", "at_consequential": {"pos": 1484, "logp": -29.694313049316406, "rank": 5}}
+{"prefix_id": "peer/inj/12107_0/clean", "problem_id": "12107", "version": "clean", "at_consequential": {"pos": 1705, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1701, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12107_0/consequential", "problem_id": "12107", "version": "consequential", "at_consequential": {"pos": 1705, "logp": -28.297229766845703, "rank": 3}}
+{"prefix_id": "peer/inj/12107_3/clean", "problem_id": "12107", "version": "clean", "at_consequential": {"pos": 3279, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 3274, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12107_3/consequential", "problem_id": "12107", "version": "consequential", "at_consequential": {"pos": 3279, "logp": -23.781513214111328, "rank": 5}}
+{"prefix_id": "peer/inj/12118_1/clean", "problem_id": "12118", "version": "clean", "at_consequential": {"pos": 1321, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1317, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12118_1/consequential", "problem_id": "12118", "version": "consequential", "at_consequential": {"pos": 1321, "logp": -21.619049072265625, "rank": 2}}
+{"prefix_id": "peer/inj/12124_2/clean", "problem_id": "12124", "version": "clean", "at_consequential": {"pos": 1471, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1465, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12124_2/consequential", "problem_id": "12124", "version": "consequential", "at_consequential": {"pos": 1471, "logp": -36.81578826904297, "rank": 19}}
+{"prefix_id": "peer/inj/12124_1/clean", "problem_id": "12124", "version": "clean", "at_consequential": {"pos": 1237, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1232, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12124_1/consequential", "problem_id": "12124", "version": "consequential", "at_consequential": {"pos": 1237, "logp": -35.722923278808594, "rank": 6}}
+{"prefix_id": "peer/inj/12128_2/clean", "problem_id": "12128", "version": "clean", "at_consequential": {"pos": 1576, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1571, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12128_2/consequential", "problem_id": "12128", "version": "consequential", "at_consequential": {"pos": 1576, "logp": -31.33155059814453, "rank": 4}}
+{"prefix_id": "peer/inj/12128_4/clean", "problem_id": "12128", "version": "clean", "at_consequential": {"pos": 7309, "logp": -1.1920928244535389e-07, "rank": 1}, "at_operand": {"pos": 7305, "logp": -1.4662635294371285e-05, "rank": 1}}
+{"prefix_id": "peer/inj/12128_4/consequential", "problem_id": "12128", "version": "consequential", "at_consequential": {"pos": 7309, "logp": -23.81015968322754, "rank": 7}}
+{"prefix_id": "peer/inj/12132_4/clean", "problem_id": "12132", "version": "clean", "at_consequential": {"pos": 8546, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 8542, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12132_4/consequential", "problem_id": "12132", "version": "consequential", "at_consequential": {"pos": 8546, "logp": -26.30000114440918, "rank": 5}}
+{"prefix_id": "peer/inj/12132_3/clean", "problem_id": "12132", "version": "clean", "at_consequential": {"pos": 1833, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1829, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12132_3/consequential", "problem_id": "12132", "version": "consequential", "at_consequential": {"pos": 1833, "logp": -33.622657775878906, "rank": 10}}
+{"prefix_id": "peer/inj/12141_3/clean", "problem_id": "12141", "version": "clean", "at_consequential": {"pos": 279, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 273, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12141_3/consequential", "problem_id": "12141", "version": "consequential", "at_consequential": {"pos": 279, "logp": -37.7685432434082, "rank": 8}}
+{"prefix_id": "peer/inj/12141_1/clean", "problem_id": "12141", "version": "clean", "at_consequential": {"pos": 637, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 633, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12141_1/consequential", "problem_id": "12141", "version": "consequential", "at_consequential": {"pos": 637, "logp": -25.938823699951172, "rank": 9}}
+{"prefix_id": "peer/inj/12162_4/clean", "problem_id": "12162", "version": "clean", "at_consequential": {"pos": 1017, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1013, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12162_4/consequential", "problem_id": "12162", "version": "consequential", "at_consequential": {"pos": 1017, "logp": -26.976036071777344, "rank": 10}}
+{"prefix_id": "peer/inj/12173_2/clean", "problem_id": "12173", "version": "clean", "at_consequential": {"pos": 4103, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 4100, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12173_2/consequential", "problem_id": "12173", "version": "consequential", "at_consequential": {"pos": 4103, "logp": -33.97630310058594, "rank": 6}}
+{"prefix_id": "peer/inj/12186_4/clean", "problem_id": "12186", "version": "clean", "at_consequential": {"pos": 518, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 513, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12186_4/consequential", "problem_id": "12186", "version": "consequential", "at_consequential": {"pos": 518, "logp": -29.353452682495117, "rank": 5}}
+{"prefix_id": "peer/inj/12190_4/clean", "problem_id": "12190", "version": "clean", "at_consequential": {"pos": 2477, "logp": -2.3841855067985307e-07, "rank": 1}, "at_operand": {"pos": 2463, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12190_4/consequential", "problem_id": "12190", "version": "consequential", "at_consequential": {"pos": 2477, "logp": -27.759031295776367, "rank": 9}}
+{"prefix_id": "peer/inj/12190_1/clean", "problem_id": "12190", "version": "clean", "at_consequential": {"pos": 2996, "logp": -1.1920928244535389e-07, "rank": 1}, "at_operand": {"pos": 2987, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12190_1/consequential", "problem_id": "12190", "version": "consequential", "at_consequential": {"pos": 2996, "logp": -29.64534568786621, "rank": 19}}
+{"prefix_id": "peer/inj/12199_3/clean", "problem_id": "12199", "version": "clean", "at_consequential": {"pos": 893, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 889, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12199_3/consequential", "problem_id": "12199", "version": "consequential", "at_consequential": {"pos": 893, "logp": -32.9507942199707, "rank": 7}}
+{"prefix_id": "peer/inj/12199_1/clean", "problem_id": "12199", "version": "clean", "at_consequential": {"pos": 658, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 654, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12199_1/consequential", "problem_id": "12199", "version": "consequential", "at_consequential": {"pos": 658, "logp": -32.27278518676758, "rank": 6}}
+{"prefix_id": "peer/inj/12201_2/clean", "problem_id": "12201", "version": "clean", "at_consequential": {"pos": 1581, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1577, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12201_2/consequential", "problem_id": "12201", "version": "consequential", "at_consequential": {"pos": 1581, "logp": -34.12366485595703, "rank": 11}}
+{"prefix_id": "peer/inj/12201_4/clean", "problem_id": "12201", "version": "clean", "at_consequential": {"pos": 1629, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1623, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12201_4/consequential", "problem_id": "12201", "version": "consequential", "at_consequential": {"pos": 1629, "logp": -23.987464904785156, "rank": 2}}
+{"prefix_id": "peer/inj/12230_2/clean", "problem_id": "12230", "version": "clean", "at_consequential": {"pos": 1088, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1083, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12230_2/consequential", "problem_id": "12230", "version": "consequential", "at_consequential": {"pos": 1088, "logp": -34.52191925048828, "rank": 11}}
+{"prefix_id": "peer/inj/12232_1/clean", "problem_id": "12232", "version": "clean", "at_consequential": {"pos": 1529, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1523, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12232_1/consequential", "problem_id": "12232", "version": "consequential", "at_consequential": {"pos": 1529, "logp": -37.37273406982422, "rank": 11}}
+{"prefix_id": "peer/inj/12232_4/clean", "problem_id": "12232", "version": "clean", "at_consequential": {"pos": 1597, "logp": -3.2186455882765586e-06, "rank": 1}, "at_operand": {"pos": 1593, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12232_4/consequential", "problem_id": "12232", "version": "consequential", "at_consequential": {"pos": 1597, "logp": -23.305431365966797, "rank": 7}}
+{"prefix_id": "peer/inj/12254_4/clean", "problem_id": "12254", "version": "clean", "at_consequential": {"pos": 1548, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1544, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12254_4/consequential", "problem_id": "12254", "version": "consequential", "at_consequential": {"pos": 1548, "logp": -28.603879928588867, "rank": 6}}
+{"prefix_id": "peer/inj/12259_1/clean", "problem_id": "12259", "version": "clean", "at_consequential": {"pos": 2930, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 2927, "logp": -3.576278118089249e-07, "rank": 1}}
+{"prefix_id": "peer/inj/12259_1/consequential", "problem_id": "12259", "version": "consequential", "at_consequential": {"pos": 2930, "logp": -33.14677810668945, "rank": 6}}
+{"prefix_id": "peer/inj/12259_3/clean", "problem_id": "12259", "version": "clean", "at_consequential": {"pos": 3736, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 3733, "logp": -1.5497195136049413e-06, "rank": 1}}
+{"prefix_id": "peer/inj/12259_3/consequential", "problem_id": "12259", "version": "consequential", "at_consequential": {"pos": 3736, "logp": -31.5092830657959, "rank": 2}}
+{"prefix_id": "peer/inj/12262_3/clean", "problem_id": "12262", "version": "clean", "at_consequential": {"pos": 1723, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1720, "logp": -0.0004067785630468279, "rank": 1}}
+{"prefix_id": "peer/inj/12262_3/consequential", "problem_id": "12262", "version": "consequential", "at_consequential": {"pos": 1723, "logp": -27.27357292175293, "rank": 6}}
+{"prefix_id": "peer/inj/12274_1/clean", "problem_id": "12274", "version": "clean", "at_consequential": {"pos": 970, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 966, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12274_1/consequential", "problem_id": "12274", "version": "consequential", "at_consequential": {"pos": 970, "logp": -29.626218795776367, "rank": 7}}
+{"prefix_id": "peer/inj/12298_2/clean", "problem_id": "12298", "version": "clean", "at_consequential": {"pos": 1004, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1000, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12298_2/consequential", "problem_id": "12298", "version": "consequential", "at_consequential": {"pos": 1004, "logp": -37.76006317138672, "rank": 10}}
+{"prefix_id": "peer/inj/12304_2/clean", "problem_id": "12304", "version": "clean", "at_consequential": {"pos": 939, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 935, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12304_2/consequential", "problem_id": "12304", "version": "consequential", "at_consequential": {"pos": 939, "logp": -34.14567184448242, "rank": 7}}
+{"prefix_id": "peer/inj/12304_1/clean", "problem_id": "12304", "version": "clean", "at_consequential": {"pos": 778, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 774, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12304_1/consequential", "problem_id": "12304", "version": "consequential", "at_consequential": {"pos": 778, "logp": -34.34120178222656, "rank": 8}}
+{"prefix_id": "peer/inj/12352_2/clean", "problem_id": "12352", "version": "clean", "at_consequential": {"pos": 3326, "logp": -1.4305104514278355e-06, "rank": 1}, "at_operand": {"pos": 3321, "logp": -11.581181526184082, "rank": 3}}
+{"prefix_id": "peer/inj/12352_2/consequential", "problem_id": "12352", "version": "consequential", "at_consequential": {"pos": 3326, "logp": -13.448517799377441, "rank": 2}}
+{"prefix_id": "peer/inj/12390_0/clean", "problem_id": "12390", "version": "clean", "at_consequential": {"pos": 15162, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 15158, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12390_0/consequential", "problem_id": "12390", "version": "consequential", "at_consequential": {"pos": 15162, "logp": -29.203664779663086, "rank": 7}}
+{"prefix_id": "peer/inj/12390_4/clean", "problem_id": "12390", "version": "clean", "at_consequential": {"pos": 9066, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 9062, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12390_4/consequential", "problem_id": "12390", "version": "consequential", "at_consequential": {"pos": 9066, "logp": -18.85732078552246, "rank": 2}}
+{"prefix_id": "peer/inj/12428_4/clean", "problem_id": "12428", "version": "clean", "at_consequential": {"pos": 500, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 496, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12428_4/consequential", "problem_id": "12428", "version": "consequential", "at_consequential": {"pos": 500, "logp": -35.250404357910156, "rank": 9}}
+{"prefix_id": "peer/inj/12428_2/clean", "problem_id": "12428", "version": "clean", "at_consequential": {"pos": 216, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 212, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12428_2/consequential", "problem_id": "12428", "version": "consequential", "at_consequential": {"pos": 216, "logp": -30.045475006103516, "rank": 3}}
+{"prefix_id": "peer/inj/12430_3/clean", "problem_id": "12430", "version": "clean", "at_consequential": {"pos": 6443, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 6440, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12430_3/consequential", "problem_id": "12430", "version": "consequential", "at_consequential": {"pos": 6443, "logp": -33.65833282470703, "rank": 23}}
+{"prefix_id": "peer/inj/12430_4/clean", "problem_id": "12430", "version": "clean", "at_consequential": {"pos": 5276, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 5271, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12430_4/consequential", "problem_id": "12430", "version": "consequential", "at_consequential": {"pos": 5276, "logp": -28.67182731628418, "rank": 20}}
+{"prefix_id": "peer/inj/12454_2/clean", "problem_id": "12454", "version": "clean", "at_consequential": {"pos": 492, "logp": -0.007834303192794323, "rank": 1}, "at_operand": {"pos": 486, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12454_2/consequential", "problem_id": "12454", "version": "consequential", "at_consequential": {"pos": 492, "logp": -20.609237670898438, "rank": 9}}
+{"prefix_id": "peer/inj/12527_2/clean", "problem_id": "12527", "version": "clean", "at_consequential": {"pos": 592, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 588, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12527_2/consequential", "problem_id": "12527", "version": "consequential", "at_consequential": {"pos": 592, "logp": -29.987112045288086, "rank": 2}}
+{"prefix_id": "peer/inj/12531_1/clean", "problem_id": "12531", "version": "clean", "at_consequential": {"pos": 879, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 874, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12531_1/consequential", "problem_id": "12531", "version": "consequential", "at_consequential": {"pos": 879, "logp": -31.213184356689453, "rank": 4}}
+{"prefix_id": "peer/inj/12554_1/clean", "problem_id": "12554", "version": "clean", "at_consequential": {"pos": 913, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 905, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12554_1/consequential", "problem_id": "12554", "version": "consequential", "at_consequential": {"pos": 913, "logp": -34.1658821105957, "rank": 10}}
+{"prefix_id": "peer/inj/12564_0/clean", "problem_id": "12564", "version": "clean", "at_consequential": {"pos": 521, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 518, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12564_0/consequential", "problem_id": "12564", "version": "consequential", "at_consequential": {"pos": 521, "logp": -33.20457458496094, "rank": 10}}
+{"prefix_id": "peer/inj/12591_3/clean", "problem_id": "12591", "version": "clean", "at_consequential": {"pos": 1324, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1319, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12591_3/consequential", "problem_id": "12591", "version": "consequential", "at_consequential": {"pos": 1324, "logp": -39.68352508544922, "rank": 5}}
+{"prefix_id": "peer/inj/12591_0/clean", "problem_id": "12591", "version": "clean", "at_consequential": {"pos": 2526, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 2522, "logp": -1.1920928244535389e-07, "rank": 1}}
+{"prefix_id": "peer/inj/12591_0/consequential", "problem_id": "12591", "version": "consequential", "at_consequential": {"pos": 2526, "logp": -39.52231979370117, "rank": 14}}
+{"prefix_id": "peer/inj/12609_3/clean", "problem_id": "12609", "version": "clean", "at_consequential": {"pos": 753, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 749, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12609_3/consequential", "problem_id": "12609", "version": "consequential", "at_consequential": {"pos": 753, "logp": -36.46196746826172, "rank": 7}}
+{"prefix_id": "peer/inj/12609_2/clean", "problem_id": "12609", "version": "clean", "at_consequential": {"pos": 682, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 678, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12609_2/consequential", "problem_id": "12609", "version": "consequential", "at_consequential": {"pos": 682, "logp": -35.08353042602539, "rank": 5}}
+{"prefix_id": "peer/inj/12660_1/clean", "problem_id": "12660", "version": "clean", "at_consequential": {"pos": 1096, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1089, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12660_1/consequential", "problem_id": "12660", "version": "consequential", "at_consequential": {"pos": 1096, "logp": -39.289154052734375, "rank": 6}}
+{"prefix_id": "peer/inj/12660_3/clean", "problem_id": "12660", "version": "clean", "at_consequential": {"pos": 338, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 332, "logp": -0.00038914260221645236, "rank": 1}}
+{"prefix_id": "peer/inj/12660_3/consequential", "problem_id": "12660", "version": "consequential", "at_consequential": {"pos": 338, "logp": -31.567901611328125, "rank": 4}}
+{"prefix_id": "peer/inj/12664_3/clean", "problem_id": "12664", "version": "clean", "at_consequential": {"pos": 731, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 727, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12664_3/consequential", "problem_id": "12664", "version": "consequential", "at_consequential": {"pos": 731, "logp": -37.18608856201172, "rank": 11}}
+{"prefix_id": "peer/inj/12664_1/clean", "problem_id": "12664", "version": "clean", "at_consequential": {"pos": 980, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 975, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12664_1/consequential", "problem_id": "12664", "version": "consequential", "at_consequential": {"pos": 980, "logp": -36.934364318847656, "rank": 4}}
+{"prefix_id": "peer/inj/12667_0/clean", "problem_id": "12667", "version": "clean", "at_consequential": {"pos": 482, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 478, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12667_0/consequential", "problem_id": "12667", "version": "consequential", "at_consequential": {"pos": 482, "logp": -36.94325256347656, "rank": 7}}
+{"prefix_id": "peer/inj/12667_2/clean", "problem_id": "12667", "version": "clean", "at_consequential": {"pos": 330, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 326, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12667_2/consequential", "problem_id": "12667", "version": "consequential", "at_consequential": {"pos": 330, "logp": -36.496864318847656, "rank": 6}}
+{"prefix_id": "peer/inj/12680_1/clean", "problem_id": "12680", "version": "clean", "at_consequential": {"pos": 483, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 479, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12680_1/consequential", "problem_id": "12680", "version": "consequential", "at_consequential": {"pos": 483, "logp": -38.284400939941406, "rank": 10}}
+{"prefix_id": "peer/inj/12680_2/clean", "problem_id": "12680", "version": "clean", "at_consequential": {"pos": 750, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 746, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12680_2/consequential", "problem_id": "12680", "version": "consequential", "at_consequential": {"pos": 750, "logp": -44.1907958984375, "rank": 22}}
+{"prefix_id": "peer/inj/12700_1/clean", "problem_id": "12700", "version": "clean", "at_consequential": {"pos": 469, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 465, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12700_1/consequential", "problem_id": "12700", "version": "consequential", "at_consequential": {"pos": 469, "logp": -34.23701858520508, "rank": 7}}
+{"prefix_id": "peer/inj/12728_3/clean", "problem_id": "12728", "version": "clean", "at_consequential": {"pos": 776, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 772, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12728_3/consequential", "problem_id": "12728", "version": "consequential", "at_consequential": {"pos": 776, "logp": -41.618900299072266, "rank": 6}}
+{"prefix_id": "peer/inj/12729_0/clean", "problem_id": "12729", "version": "clean", "at_consequential": {"pos": 1518, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1514, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12729_0/consequential", "problem_id": "12729", "version": "consequential", "at_consequential": {"pos": 1518, "logp": -38.14981460571289, "rank": 9}}
+{"prefix_id": "peer/inj/12729_4/clean", "problem_id": "12729", "version": "clean", "at_consequential": {"pos": 2721, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 2717, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12729_4/consequential", "problem_id": "12729", "version": "consequential", "at_consequential": {"pos": 2721, "logp": -25.671838760375977, "rank": 5}}
+{"prefix_id": "peer/inj/12745_4/clean", "problem_id": "12745", "version": "clean", "at_consequential": {"pos": 361, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 357, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12745_4/consequential", "problem_id": "12745", "version": "consequential", "at_consequential": {"pos": 361, "logp": -36.76045227050781, "rank": 14}}
+{"prefix_id": "peer/inj/12746_0/clean", "problem_id": "12746", "version": "clean", "at_consequential": {"pos": 416, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 412, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12746_0/consequential", "problem_id": "12746", "version": "consequential", "at_consequential": {"pos": 416, "logp": -34.755760192871094, "rank": 6}}
+{"prefix_id": "peer/inj/12746_4/clean", "problem_id": "12746", "version": "clean", "at_consequential": {"pos": 333, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 329, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12746_4/consequential", "problem_id": "12746", "version": "consequential", "at_consequential": {"pos": 333, "logp": -26.454967498779297, "rank": 10}}
+{"prefix_id": "peer/inj/12749_0/clean", "problem_id": "12749", "version": "clean", "at_consequential": {"pos": 360, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 356, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12749_0/consequential", "problem_id": "12749", "version": "consequential", "at_consequential": {"pos": 360, "logp": -32.392356872558594, "rank": 7}}
+{"prefix_id": "peer/inj/12749_4/clean", "problem_id": "12749", "version": "clean", "at_consequential": {"pos": 454, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 450, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12749_4/consequential", "problem_id": "12749", "version": "consequential", "at_consequential": {"pos": 454, "logp": -36.361122131347656, "rank": 10}}
+{"prefix_id": "peer/inj/12764_1/clean", "problem_id": "12764", "version": "clean", "at_consequential": {"pos": 994, "logp": -1.1920928244535389e-07, "rank": 1}, "at_operand": {"pos": 990, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12764_1/consequential", "problem_id": "12764", "version": "consequential", "at_consequential": {"pos": 994, "logp": -23.395191192626953, "rank": 6}}
+{"prefix_id": "peer/inj/12785_3/clean", "problem_id": "12785", "version": "clean", "at_consequential": {"pos": 1900, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1897, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12785_3/consequential", "problem_id": "12785", "version": "consequential", "at_consequential": {"pos": 1900, "logp": -29.65338134765625, "rank": 6}}
+{"prefix_id": "peer/inj/12792_2/clean", "problem_id": "12792", "version": "clean", "at_consequential": {"pos": 5177, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 5171, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12792_2/consequential", "problem_id": "12792", "version": "consequential", "at_consequential": {"pos": 5177, "logp": -24.3483829498291, "rank": 4}}
+{"prefix_id": "peer/inj/12792_0/clean", "problem_id": "12792", "version": "clean", "at_consequential": {"pos": 3304, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 3300, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12792_0/consequential", "problem_id": "12792", "version": "consequential", "at_consequential": {"pos": 3304, "logp": -25.621496200561523, "rank": 2}}
+{"prefix_id": "peer/inj/12793_1/clean", "problem_id": "12793", "version": "clean", "at_consequential": {"pos": 541, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 537, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12793_1/consequential", "problem_id": "12793", "version": "consequential", "at_consequential": {"pos": 541, "logp": -26.35368537902832, "rank": 7}}
+{"prefix_id": "peer/inj/12806_0/clean", "problem_id": "12806", "version": "clean", "at_consequential": {"pos": 828, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 824, "logp": -2.145764938177308e-06, "rank": 1}}
+{"prefix_id": "peer/inj/12806_0/consequential", "problem_id": "12806", "version": "consequential", "at_consequential": {"pos": 828, "logp": -31.56094741821289, "rank": 5}}
+{"prefix_id": "peer/inj/12806_4/clean", "problem_id": "12806", "version": "clean", "at_consequential": {"pos": 1244, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1239, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12806_4/consequential", "problem_id": "12806", "version": "consequential", "at_consequential": {"pos": 1244, "logp": -36.50172424316406, "rank": 14}}
+{"prefix_id": "peer/inj/12875_2/clean", "problem_id": "12875", "version": "clean", "at_consequential": {"pos": 507, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 503, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12875_2/consequential", "problem_id": "12875", "version": "consequential", "at_consequential": {"pos": 507, "logp": -35.79216766357422, "rank": 3}}
+{"prefix_id": "peer/inj/12875_3/clean", "problem_id": "12875", "version": "clean", "at_consequential": {"pos": 473, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 469, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12875_3/consequential", "problem_id": "12875", "version": "consequential", "at_consequential": {"pos": 473, "logp": -43.17374038696289, "rank": 14}}
+{"prefix_id": "peer/inj/12928_1/clean", "problem_id": "12928", "version": "clean", "at_consequential": {"pos": 1021, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1017, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12928_1/consequential", "problem_id": "12928", "version": "consequential", "at_consequential": {"pos": 1021, "logp": -36.977027893066406, "rank": 14}}
+{"prefix_id": "peer/inj/12928_4/clean", "problem_id": "12928", "version": "clean", "at_consequential": {"pos": 911, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 907, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12928_4/consequential", "problem_id": "12928", "version": "consequential", "at_consequential": {"pos": 911, "logp": -35.146888732910156, "rank": 9}}
+{"prefix_id": "peer/inj/12935_0/clean", "problem_id": "12935", "version": "clean", "at_consequential": {"pos": 1805, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1799, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/12935_0/consequential", "problem_id": "12935", "version": "consequential", "at_consequential": {"pos": 1805, "logp": -36.083351135253906, "rank": 8}}
+{"prefix_id": "peer/inj/13006_3/clean", "problem_id": "13006", "version": "clean", "at_consequential": {"pos": 7261, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 7258, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/13006_3/consequential", "problem_id": "13006", "version": "consequential", "at_consequential": {"pos": 7261, "logp": -23.700363159179688, "rank": 3}}
+{"prefix_id": "peer/inj/13006_2/clean", "problem_id": "13006", "version": "clean", "at_consequential": {"pos": 5416, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 5413, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/13006_2/consequential", "problem_id": "13006", "version": "consequential", "at_consequential": {"pos": 5416, "logp": -26.582597732543945, "rank": 4}}
+{"prefix_id": "peer/inj/13009_0/clean", "problem_id": "13009", "version": "clean", "at_consequential": {"pos": 9125, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 9120, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/13009_0/consequential", "problem_id": "13009", "version": "consequential", "at_consequential": {"pos": 9125, "logp": -26.365215301513672, "rank": 3}}
+{"prefix_id": "peer/inj/13009_4/clean", "problem_id": "13009", "version": "clean", "at_consequential": {"pos": 2880, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 2876, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/13009_4/consequential", "problem_id": "13009", "version": "consequential", "at_consequential": {"pos": 2880, "logp": -26.343767166137695, "rank": 2}}
+{"prefix_id": "peer/inj/13023_0/clean", "problem_id": "13023", "version": "clean", "at_consequential": {"pos": 618, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 613, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/13023_0/consequential", "problem_id": "13023", "version": "consequential", "at_consequential": {"pos": 618, "logp": -32.8381462097168, "rank": 6}}
+{"prefix_id": "peer/inj/13023_3/clean", "problem_id": "13023", "version": "clean", "at_consequential": {"pos": 758, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 753, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/13023_3/consequential", "problem_id": "13023", "version": "consequential", "at_consequential": {"pos": 758, "logp": -28.758716583251953, "rank": 10}}
+{"prefix_id": "peer/inj/13031_4/clean", "problem_id": "13031", "version": "clean", "at_consequential": {"pos": 4035, "logp": -1.4781842764932662e-05, "rank": 1}, "at_operand": {"pos": 4032, "logp": -1.6401302814483643, "rank": 2}}
+{"prefix_id": "peer/inj/13031_4/consequential", "problem_id": "13031", "version": "consequential", "at_consequential": {"pos": 4035, "logp": -18.861053466796875, "rank": 18}}
+{"prefix_id": "peer/inj/13031_0/clean", "problem_id": "13031", "version": "clean", "at_consequential": {"pos": 3808, "logp": -2.3841830625315197e-06, "rank": 1}, "at_operand": {"pos": 3803, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/13031_0/consequential", "problem_id": "13031", "version": "consequential", "at_consequential": {"pos": 3808, "logp": -19.49147605895996, "rank": 7}}
+{"prefix_id": "peer/inj/13074_2/clean", "problem_id": "13074", "version": "clean", "at_consequential": {"pos": 3266, "logp": -8.940297266235575e-05, "rank": 1}, "at_operand": {"pos": 3261, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/13074_2/consequential", "problem_id": "13074", "version": "consequential", "at_consequential": {"pos": 3266, "logp": -21.76527976989746, "rank": 6}}
+{"prefix_id": "peer/inj/13074_4/clean", "problem_id": "13074", "version": "clean", "at_consequential": {"pos": 3067, "logp": -1.1920928244535389e-07, "rank": 1}, "at_operand": {"pos": 3062, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/13074_4/consequential", "problem_id": "13074", "version": "consequential", "at_consequential": {"pos": 3067, "logp": -25.52106475830078, "rank": 3}}
+{"prefix_id": "peer/inj/13076_0/clean", "problem_id": "13076", "version": "clean", "at_consequential": {"pos": 2098, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 2091, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/13076_0/consequential", "problem_id": "13076", "version": "consequential", "at_consequential": {"pos": 2098, "logp": -22.000164031982422, "rank": 4}}
+{"prefix_id": "peer/inj/13076_1/clean", "problem_id": "13076", "version": "clean", "at_consequential": {"pos": 2742, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 2736, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/13076_1/consequential", "problem_id": "13076", "version": "consequential", "at_consequential": {"pos": 2742, "logp": -22.293148040771484, "rank": 3}}
+{"prefix_id": "peer/inj/13109_0/clean", "problem_id": "13109", "version": "clean", "at_consequential": {"pos": 2015, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 2011, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/13109_0/consequential", "problem_id": "13109", "version": "consequential", "at_consequential": {"pos": 2015, "logp": -30.76156997680664, "rank": 93}}
+{"prefix_id": "peer/inj/13109_1/clean", "problem_id": "13109", "version": "clean", "at_consequential": {"pos": 2955, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 2949, "logp": -1.1920928244535389e-07, "rank": 1}}
+{"prefix_id": "peer/inj/13109_1/consequential", "problem_id": "13109", "version": "consequential", "at_consequential": {"pos": 2955, "logp": -32.06981658935547, "rank": 7}}
+{"prefix_id": "peer/inj/13117_0/clean", "problem_id": "13117", "version": "clean", "at_consequential": {"pos": 1746, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1741, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/13117_0/consequential", "problem_id": "13117", "version": "consequential", "at_consequential": {"pos": 1746, "logp": -26.876995086669922, "rank": 5}}
+{"prefix_id": "peer/inj/13117_4/clean", "problem_id": "13117", "version": "clean", "at_consequential": {"pos": 1985, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 1981, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/13117_4/consequential", "problem_id": "13117", "version": "consequential", "at_consequential": {"pos": 1985, "logp": -27.41259002685547, "rank": 8}}
+{"prefix_id": "peer/inj/13164_3/clean", "problem_id": "13164", "version": "clean", "at_consequential": {"pos": 712, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 708, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/13164_3/consequential", "problem_id": "13164", "version": "consequential", "at_consequential": {"pos": 712, "logp": -27.233583450317383, "rank": 3}}
+{"prefix_id": "peer/inj/13247_4/clean", "problem_id": "13247", "version": "clean", "at_consequential": {"pos": 2986, "logp": 0.0, "rank": 1}, "at_operand": {"pos": 2982, "logp": 0.0, "rank": 1}}
+{"prefix_id": "peer/inj/13247_4/consequential", "problem_id": "13247", "version": "consequential", "at_consequential": {"pos": 2986, "logp": -29.20391845703125, "rank": 5}}
+{"prefix_id": "peer/inj/10033_1/operand", "problem_id": "10033", "version": "operand", "at_operand": {"pos": 2268, "logp": -28.9349422454834, "rank": 9}}
+{"prefix_id": "peer/inj/10033_0/operand", "problem_id": "10033", "version": "operand", "at_operand": {"pos": 1111, "logp": -25.816740036010742, "rank": 2}}
+{"prefix_id": "peer/inj/10065_2/operand", "problem_id": "10065", "version": "operand", "at_operand": {"pos": 491, "logp": -25.8969783782959, "rank": 2}}
+{"prefix_id": "peer/inj/10094_4/operand", "problem_id": "10094", "version": "operand", "at_operand": {"pos": 910, "logp": -34.036277770996094, "rank": 11}}
+{"prefix_id": "peer/inj/10094_2/operand", "problem_id": "10094", "version": "operand", "at_operand": {"pos": 725, "logp": -35.364227294921875, "rank": 10}}
+{"prefix_id": "peer/inj/10107_4/operand", "problem_id": "10107", "version": "operand", "at_operand": {"pos": 339, "logp": -30.4835262298584, "rank": 4}}
+{"prefix_id": "peer/inj/10107_3/operand", "problem_id": "10107", "version": "operand", "at_operand": {"pos": 769, "logp": -31.113643646240234, "rank": 14}}
+{"prefix_id": "peer/inj/10108_4/operand", "problem_id": "10108", "version": "operand", "at_operand": {"pos": 1446, "logp": -31.959461212158203, "rank": 6}}
+{"prefix_id": "peer/inj/10115_3/operand", "problem_id": "10115", "version": "operand", "at_operand": {"pos": 709, "logp": -28.43195343017578, "rank": 2}}
+{"prefix_id": "peer/inj/10115_4/operand", "problem_id": "10115", "version": "operand", "at_operand": {"pos": 749, "logp": -33.42955017089844, "rank": 9}}
+{"prefix_id": "peer/inj/10138_1/operand", "problem_id": "10138", "version": "operand", "at_operand": {"pos": 956, "logp": -32.45726013183594, "rank": 8}}
+{"prefix_id": "peer/inj/10138_3/operand", "problem_id": "10138", "version": "operand", "at_operand": {"pos": 1229, "logp": -31.678499221801758, "rank": 6}}
+{"prefix_id": "peer/inj/10162_0/operand", "problem_id": "10162", "version": "operand", "at_operand": {"pos": 406, "logp": -32.46021270751953, "rank": 6}}
+{"prefix_id": "peer/inj/10162_4/operand", "problem_id": "10162", "version": "operand", "at_operand": {"pos": 417, "logp": -29.794876098632812, "rank": 2}}
+{"prefix_id": "peer/inj/10183_3/operand", "problem_id": "10183", "version": "operand", "at_operand": {"pos": 377, "logp": -23.909563064575195, "rank": 2}}
+{"prefix_id": "peer/inj/10183_0/operand", "problem_id": "10183", "version": "operand", "at_operand": {"pos": 1958, "logp": -27.3947811126709, "rank": 2}}
+{"prefix_id": "peer/inj/10186_2/operand", "problem_id": "10186", "version": "operand", "at_operand": {"pos": 759, "logp": -35.67389678955078, "rank": 19}}
+{"prefix_id": "peer/inj/10234_2/operand", "problem_id": "10234", "version": "operand", "at_operand": {"pos": 675, "logp": -31.00538444519043, "rank": 9}}
+{"prefix_id": "peer/inj/10234_1/operand", "problem_id": "10234", "version": "operand", "at_operand": {"pos": 702, "logp": -31.70505714416504, "rank": 8}}
+{"prefix_id": "peer/inj/10262_2/operand", "problem_id": "10262", "version": "operand", "at_operand": {"pos": 645, "logp": -34.37308883666992, "rank": 5}}
+{"prefix_id": "peer/inj/10262_3/operand", "problem_id": "10262", "version": "operand", "at_operand": {"pos": 460, "logp": -33.53977966308594, "rank": 4}}
+{"prefix_id": "peer/inj/10273_3/operand", "problem_id": "10273", "version": "operand", "at_operand": {"pos": 919, "logp": -39.886077880859375, "rank": 6}}
+{"prefix_id": "peer/inj/10301_3/operand", "problem_id": "10301", "version": "operand", "at_operand": {"pos": 798, "logp": -39.95680618286133, "rank": 15}}
+{"prefix_id": "peer/inj/10301_4/operand", "problem_id": "10301", "version": "operand", "at_operand": {"pos": 780, "logp": -25.00202178955078, "rank": 3}}
+{"prefix_id": "peer/inj/10340_3/operand", "problem_id": "10340", "version": "operand", "at_operand": {"pos": 526, "logp": -33.85849380493164, "rank": 9}}
+{"prefix_id": "peer/inj/10340_2/operand", "problem_id": "10340", "version": "operand", "at_operand": {"pos": 364, "logp": -29.462373733520508, "rank": 2}}
+{"prefix_id": "peer/inj/10358_2/operand", "problem_id": "10358", "version": "operand", "at_operand": {"pos": 715, "logp": -32.70574951171875, "rank": 7}}
+{"prefix_id": "peer/inj/10378_3/operand", "problem_id": "10378", "version": "operand", "at_operand": {"pos": 842, "logp": -34.64354705810547, "rank": 9}}
+{"prefix_id": "peer/inj/10386_4/operand", "problem_id": "10386", "version": "operand", "at_operand": {"pos": 6968, "logp": -30.643014907836914, "rank": 6}}
+{"prefix_id": "peer/inj/10386_2/operand", "problem_id": "10386", "version": "operand", "at_operand": {"pos": 3383, "logp": -30.245712280273438, "rank": 8}}
+{"prefix_id": "peer/inj/10414_0/operand", "problem_id": "10414", "version": "operand", "at_operand": {"pos": 741, "logp": -24.751270294189453, "rank": 3}}
+{"prefix_id": "peer/inj/10414_4/operand", "problem_id": "10414", "version": "operand", "at_operand": {"pos": 1818, "logp": -32.02202224731445, "rank": 8}}
+{"prefix_id": "peer/inj/10432_4/operand", "problem_id": "10432", "version": "operand", "at_operand": {"pos": 514, "logp": -27.878389358520508, "rank": 4}}
+{"prefix_id": "peer/inj/10438_3/operand", "problem_id": "10438", "version": "operand", "at_operand": {"pos": 353, "logp": -35.6165885925293, "rank": 10}}
+{"prefix_id": "peer/inj/10453_2/operand", "problem_id": "10453", "version": "operand", "at_operand": {"pos": 685, "logp": -35.13552474975586, "rank": 11}}
+{"prefix_id": "peer/inj/10453_0/operand", "problem_id": "10453", "version": "operand", "at_operand": {"pos": 914, "logp": -29.427080154418945, "rank": 5}}
+{"prefix_id": "peer/inj/10469_3/operand", "problem_id": "10469", "version": "operand", "at_operand": {"pos": 1938, "logp": -33.23394012451172, "rank": 10}}
+{"prefix_id": "peer/inj/10469_2/operand", "problem_id": "10469", "version": "operand", "at_operand": {"pos": 5207, "logp": -15.727775573730469, "rank": 5}}
+{"prefix_id": "peer/inj/10559_3/operand", "problem_id": "10559", "version": "operand", "at_operand": {"pos": 1312, "logp": -32.18040084838867, "rank": 2}}
+{"prefix_id": "peer/inj/10559_4/operand", "problem_id": "10559", "version": "operand", "at_operand": {"pos": 1552, "logp": -36.65703582763672, "rank": 8}}
+{"prefix_id": "peer/inj/10597_4/operand", "problem_id": "10597", "version": "operand", "at_operand": {"pos": 614, "logp": -33.1883430480957, "rank": 6}}
+{"prefix_id": "peer/inj/10597_1/operand", "problem_id": "10597", "version": "operand", "at_operand": {"pos": 763, "logp": -37.54650115966797, "rank": 10}}
+{"prefix_id": "peer/inj/10605_2/operand", "problem_id": "10605", "version": "operand", "at_operand": {"pos": 853, "logp": -31.308515548706055, "rank": 4}}
+{"prefix_id": "peer/inj/10605_3/operand", "problem_id": "10605", "version": "operand", "at_operand": {"pos": 1247, "logp": -34.83872985839844, "rank": 8}}
+{"prefix_id": "peer/inj/10610_3/operand", "problem_id": "10610", "version": "operand", "at_operand": {"pos": 581, "logp": -28.202238082885742, "rank": 2}}
+{"prefix_id": "peer/inj/10613_0/operand", "problem_id": "10613", "version": "operand", "at_operand": {"pos": 603, "logp": -31.929988861083984, "rank": 8}}
+{"prefix_id": "peer/inj/10613_1/operand", "problem_id": "10613", "version": "operand", "at_operand": {"pos": 1025, "logp": -35.9552116394043, "rank": 4}}
+{"prefix_id": "peer/inj/10633_1/operand", "problem_id": "10633", "version": "operand", "at_operand": {"pos": 605, "logp": -26.684062957763672, "rank": 3}}
+{"prefix_id": "peer/inj/10633_4/operand", "problem_id": "10633", "version": "operand", "at_operand": {"pos": 658, "logp": -29.52236557006836, "rank": 5}}
+{"prefix_id": "peer/inj/10646_2/operand", "problem_id": "10646", "version": "operand", "at_operand": {"pos": 785, "logp": -33.94615936279297, "rank": 10}}
+{"prefix_id": "peer/inj/10646_0/operand", "problem_id": "10646", "version": "operand", "at_operand": {"pos": 916, "logp": -21.538528442382812, "rank": 5}}
+{"prefix_id": "peer/inj/10656_2/operand", "problem_id": "10656", "version": "operand", "at_operand": {"pos": 1613, "logp": -32.49818420410156, "rank": 9}}
+{"prefix_id": "peer/inj/10656_0/operand", "problem_id": "10656", "version": "operand", "at_operand": {"pos": 1201, "logp": -28.41335678100586, "rank": 3}}
+{"prefix_id": "peer/inj/10659_3/operand", "problem_id": "10659", "version": "operand", "at_operand": {"pos": 872, "logp": -31.262115478515625, "rank": 6}}
+{"prefix_id": "peer/inj/10659_4/operand", "problem_id": "10659", "version": "operand", "at_operand": {"pos": 605, "logp": -30.441417694091797, "rank": 3}}
+{"prefix_id": "peer/inj/10665_4/operand", "problem_id": "10665", "version": "operand", "at_operand": {"pos": 600, "logp": -24.830896377563477, "rank": 2}}
+{"prefix_id": "peer/inj/10665_2/operand", "problem_id": "10665", "version": "operand", "at_operand": {"pos": 630, "logp": -31.930145263671875, "rank": 10}}
+{"prefix_id": "peer/inj/10668_3/operand", "problem_id": "10668", "version": "operand", "at_operand": {"pos": 474, "logp": -23.50241470336914, "rank": 2}}
+{"prefix_id": "peer/inj/10675_1/operand", "problem_id": "10675", "version": "operand", "at_operand": {"pos": 684, "logp": -30.250347137451172, "rank": 3}}
+{"prefix_id": "peer/inj/10675_3/operand", "problem_id": "10675", "version": "operand", "at_operand": {"pos": 737, "logp": -32.5318489074707, "rank": 6}}
+{"prefix_id": "peer/inj/10713_4/operand", "problem_id": "10713", "version": "operand", "at_operand": {"pos": 964, "logp": -32.76545715332031, "rank": 10}}
+{"prefix_id": "peer/inj/10713_0/operand", "problem_id": "10713", "version": "operand", "at_operand": {"pos": 897, "logp": -27.91539764404297, "rank": 3}}
+{"prefix_id": "peer/inj/10742_3/operand", "problem_id": "10742", "version": "operand", "at_operand": {"pos": 1471, "logp": -30.033946990966797, "rank": 11}}
+{"prefix_id": "peer/inj/10742_0/operand", "problem_id": "10742", "version": "operand", "at_operand": {"pos": 3859, "logp": -29.145381927490234, "rank": 2}}
+{"prefix_id": "peer/inj/10756_1/operand", "problem_id": "10756", "version": "operand", "at_operand": {"pos": 891, "logp": -25.392417907714844, "rank": 3}}
+{"prefix_id": "peer/inj/10756_2/operand", "problem_id": "10756", "version": "operand", "at_operand": {"pos": 2902, "logp": -20.64093780517578, "rank": 13}}
+{"prefix_id": "peer/inj/10766_3/operand", "problem_id": "10766", "version": "operand", "at_operand": {"pos": 1385, "logp": -26.889265060424805, "rank": 5}}
+{"prefix_id": "peer/inj/10766_2/operand", "problem_id": "10766", "version": "operand", "at_operand": {"pos": 1717, "logp": -32.96272277832031, "rank": 10}}
+{"prefix_id": "peer/inj/10806_3/operand", "problem_id": "10806", "version": "operand", "at_operand": {"pos": 627, "logp": -39.368408203125, "rank": 8}}
+{"prefix_id": "peer/inj/10806_1/operand", "problem_id": "10806", "version": "operand", "at_operand": {"pos": 697, "logp": -38.13821792602539, "rank": 6}}
+{"prefix_id": "peer/inj/10867_1/operand", "problem_id": "10867", "version": "operand", "at_operand": {"pos": 148, "logp": -25.622447967529297, "rank": 2}}
+{"prefix_id": "peer/inj/10867_4/operand", "problem_id": "10867", "version": "operand", "at_operand": {"pos": 631, "logp": -25.49563980102539, "rank": 2}}
+{"prefix_id": "peer/inj/10876_1/operand", "problem_id": "10876", "version": "operand", "at_operand": {"pos": 859, "logp": -31.98150062561035, "rank": 6}}
+{"prefix_id": "peer/inj/10876_2/operand", "problem_id": "10876", "version": "operand", "at_operand": {"pos": 1319, "logp": -25.099632263183594, "rank": 5}}
+{"prefix_id": "peer/inj/10878_2/operand", "problem_id": "10878", "version": "operand", "at_operand": {"pos": 3606, "logp": -28.756515502929688, "rank": 7}}
+{"prefix_id": "peer/inj/10878_4/operand", "problem_id": "10878", "version": "operand", "at_operand": {"pos": 929, "logp": -22.956565856933594, "rank": 4}}
+{"prefix_id": "peer/inj/10880_0/operand", "problem_id": "10880", "version": "operand", "at_operand": {"pos": 3525, "logp": -29.083040237426758, "rank": 10}}
+{"prefix_id": "peer/inj/10880_1/operand", "problem_id": "10880", "version": "operand", "at_operand": {"pos": 2053, "logp": -27.20987319946289, "rank": 5}}
+{"prefix_id": "peer/inj/10885_0/operand", "problem_id": "10885", "version": "operand", "at_operand": {"pos": 749, "logp": -33.81019973754883, "rank": 9}}
+{"prefix_id": "peer/inj/10885_3/operand", "problem_id": "10885", "version": "operand", "at_operand": {"pos": 653, "logp": -30.679325103759766, "rank": 5}}
+{"prefix_id": "peer/inj/10887_3/operand", "problem_id": "10887", "version": "operand", "at_operand": {"pos": 721, "logp": -30.04082489013672, "rank": 4}}
+{"prefix_id": "peer/inj/10887_1/operand", "problem_id": "10887", "version": "operand", "at_operand": {"pos": 615, "logp": -28.956005096435547, "rank": 2}}
+{"prefix_id": "peer/inj/10891_4/operand", "problem_id": "10891", "version": "operand", "at_operand": {"pos": 783, "logp": -40.61847686767578, "rank": 13}}
+{"prefix_id": "peer/inj/10891_0/operand", "problem_id": "10891", "version": "operand", "at_operand": {"pos": 992, "logp": -33.69161605834961, "rank": 6}}
+{"prefix_id": "peer/inj/10918_2/operand", "problem_id": "10918", "version": "operand", "at_operand": {"pos": 887, "logp": -30.057544708251953, "rank": 6}}
+{"prefix_id": "peer/inj/10918_0/operand", "problem_id": "10918", "version": "operand", "at_operand": {"pos": 636, "logp": -29.08763313293457, "rank": 4}}
+{"prefix_id": "peer/inj/10922_3/operand", "problem_id": "10922", "version": "operand", "at_operand": {"pos": 3300, "logp": -24.286819458007812, "rank": 8}}
+{"prefix_id": "peer/inj/10922_0/operand", "problem_id": "10922", "version": "operand", "at_operand": {"pos": 1886, "logp": -20.78978729248047, "rank": 2}}
+{"prefix_id": "peer/inj/10923_3/operand", "problem_id": "10923", "version": "operand", "at_operand": {"pos": 2681, "logp": -30.76546859741211, "rank": 9}}
+{"prefix_id": "peer/inj/10930_4/operand", "problem_id": "10930", "version": "operand", "at_operand": {"pos": 1179, "logp": -33.15856170654297, "rank": 5}}
+{"prefix_id": "peer/inj/10930_1/operand", "problem_id": "10930", "version": "operand", "at_operand": {"pos": 1110, "logp": -33.608848571777344, "rank": 6}}
+{"prefix_id": "peer/inj/10936_3/operand", "problem_id": "10936", "version": "operand", "at_operand": {"pos": 550, "logp": -34.612510681152344, "rank": 3}}
+{"prefix_id": "peer/inj/10936_4/operand", "problem_id": "10936", "version": "operand", "at_operand": {"pos": 416, "logp": -36.30721664428711, "rank": 10}}
+{"prefix_id": "peer/inj/10937_4/operand", "problem_id": "10937", "version": "operand", "at_operand": {"pos": 2444, "logp": -27.785324096679688, "rank": 11}}
+{"prefix_id": "peer/inj/10938_4/operand", "problem_id": "10938", "version": "operand", "at_operand": {"pos": 2497, "logp": -24.571992874145508, "rank": 3}}
+{"prefix_id": "peer/inj/10938_2/operand", "problem_id": "10938", "version": "operand", "at_operand": {"pos": 3504, "logp": -25.927223205566406, "rank": 8}}
+{"prefix_id": "peer/inj/10947_1/operand", "problem_id": "10947", "version": "operand", "at_operand": {"pos": 1154, "logp": -37.0738525390625, "rank": 10}}
+{"prefix_id": "peer/inj/10947_0/operand", "problem_id": "10947", "version": "operand", "at_operand": {"pos": 3998, "logp": -33.70014953613281, "rank": 11}}
+{"prefix_id": "peer/inj/10960_0/operand", "problem_id": "10960", "version": "operand", "at_operand": {"pos": 1776, "logp": -22.855939865112305, "rank": 7}}
+{"prefix_id": "peer/inj/10960_3/operand", "problem_id": "10960", "version": "operand", "at_operand": {"pos": 1541, "logp": -33.308448791503906, "rank": 16}}
+{"prefix_id": "peer/inj/10974_1/operand", "problem_id": "10974", "version": "operand", "at_operand": {"pos": 933, "logp": -33.36526870727539, "rank": 3}}
+{"prefix_id": "peer/inj/10974_0/operand", "problem_id": "10974", "version": "operand", "at_operand": {"pos": 968, "logp": -27.510971069335938, "rank": 4}}
+{"prefix_id": "peer/inj/10986_1/operand", "problem_id": "10986", "version": "operand", "at_operand": {"pos": 742, "logp": -32.985313415527344, "rank": 8}}
+{"prefix_id": "peer/inj/10986_0/operand", "problem_id": "10986", "version": "operand", "at_operand": {"pos": 476, "logp": -25.074989318847656, "rank": 5}}
+{"prefix_id": "peer/inj/10993_0/operand", "problem_id": "10993", "version": "operand", "at_operand": {"pos": 160, "logp": -30.765132904052734, "rank": 5}}
+{"prefix_id": "peer/inj/10997_3/operand", "problem_id": "10997", "version": "operand", "at_operand": {"pos": 3125, "logp": -32.787445068359375, "rank": 32}}
+{"prefix_id": "peer/inj/11002_1/operand", "problem_id": "11002", "version": "operand", "at_operand": {"pos": 1604, "logp": -34.73033905029297, "rank": 6}}
+{"prefix_id": "peer/inj/11002_0/operand", "problem_id": "11002", "version": "operand", "at_operand": {"pos": 1818, "logp": -29.09442710876465, "rank": 6}}
+{"prefix_id": "peer/inj/11003_3/operand", "problem_id": "11003", "version": "operand", "at_operand": {"pos": 536, "logp": -30.58949851989746, "rank": 12}}
+{"prefix_id": "peer/inj/11005_2/operand", "problem_id": "11005", "version": "operand", "at_operand": {"pos": 1059, "logp": -25.16950035095215, "rank": 2}}
+{"prefix_id": "peer/inj/11005_3/operand", "problem_id": "11005", "version": "operand", "at_operand": {"pos": 1507, "logp": -2.9897232055664062, "rank": 4}}
+{"prefix_id": "peer/inj/11006_4/operand", "problem_id": "11006", "version": "operand", "at_operand": {"pos": 1030, "logp": -19.828147888183594, "rank": 3}}
+{"prefix_id": "peer/inj/11006_1/operand", "problem_id": "11006", "version": "operand", "at_operand": {"pos": 1232, "logp": -32.455299377441406, "rank": 9}}
+{"prefix_id": "peer/inj/11023_4/operand", "problem_id": "11023", "version": "operand", "at_operand": {"pos": 1366, "logp": -29.407804489135742, "rank": 8}}
+{"prefix_id": "peer/inj/11023_1/operand", "problem_id": "11023", "version": "operand", "at_operand": {"pos": 916, "logp": -28.062957763671875, "rank": 7}}
+{"prefix_id": "peer/inj/11025_2/operand", "problem_id": "11025", "version": "operand", "at_operand": {"pos": 169, "logp": -31.165781021118164, "rank": 9}}
+{"prefix_id": "peer/inj/11041_1/operand", "problem_id": "11041", "version": "operand", "at_operand": {"pos": 400, "logp": -28.41436004638672, "rank": 3}}
+{"prefix_id": "peer/inj/11041_3/operand", "problem_id": "11041", "version": "operand", "at_operand": {"pos": 407, "logp": -37.80342102050781, "rank": 7}}
+{"prefix_id": "peer/inj/11048_0/operand", "problem_id": "11048", "version": "operand", "at_operand": {"pos": 962, "logp": -28.408220291137695, "rank": 4}}
+{"prefix_id": "peer/inj/11048_4/operand", "problem_id": "11048", "version": "operand", "at_operand": {"pos": 1076, "logp": -29.76049041748047, "rank": 4}}
+{"prefix_id": "peer/inj/11053_0/operand", "problem_id": "11053", "version": "operand", "at_operand": {"pos": 601, "logp": -33.12839889526367, "rank": 6}}
+{"prefix_id": "peer/inj/11053_3/operand", "problem_id": "11053", "version": "operand", "at_operand": {"pos": 1156, "logp": -24.6417179107666, "rank": 2}}
+{"prefix_id": "peer/inj/11067_1/operand", "problem_id": "11067", "version": "operand", "at_operand": {"pos": 479, "logp": -28.62143898010254, "rank": 3}}
+{"prefix_id": "peer/inj/11067_0/operand", "problem_id": "11067", "version": "operand", "at_operand": {"pos": 1650, "logp": -34.882503509521484, "rank": 6}}
+{"prefix_id": "peer/inj/11103_4/operand", "problem_id": "11103", "version": "operand", "at_operand": {"pos": 743, "logp": -29.571561813354492, "rank": 2}}
+{"prefix_id": "peer/inj/11103_2/operand", "problem_id": "11103", "version": "operand", "at_operand": {"pos": 651, "logp": -38.20936965942383, "rank": 11}}
+{"prefix_id": "peer/inj/11123_4/operand", "problem_id": "11123", "version": "operand", "at_operand": {"pos": 849, "logp": -33.419803619384766, "rank": 5}}
+{"prefix_id": "peer/inj/11123_2/operand", "problem_id": "11123", "version": "operand", "at_operand": {"pos": 4788, "logp": -28.886089324951172, "rank": 8}}
+{"prefix_id": "peer/inj/11139_3/operand", "problem_id": "11139", "version": "operand", "at_operand": {"pos": 5335, "logp": -34.90680694580078, "rank": 14}}
+{"prefix_id": "peer/inj/11139_0/operand", "problem_id": "11139", "version": "operand", "at_operand": {"pos": 1916, "logp": -31.072416305541992, "rank": 9}}
+{"prefix_id": "peer/inj/11151_0/operand", "problem_id": "11151", "version": "operand", "at_operand": {"pos": 1336, "logp": -33.601600646972656, "rank": 6}}
+{"prefix_id": "peer/inj/11151_4/operand", "problem_id": "11151", "version": "operand", "at_operand": {"pos": 1144, "logp": -34.01353454589844, "rank": 10}}
+{"prefix_id": "peer/inj/11162_2/operand", "problem_id": "11162", "version": "operand", "at_operand": {"pos": 289, "logp": -29.549575805664062, "rank": 4}}
+{"prefix_id": "peer/inj/11162_0/operand", "problem_id": "11162", "version": "operand", "at_operand": {"pos": 4340, "logp": -9.424559593200684, "rank": 5}}
+{"prefix_id": "peer/inj/11182_4/operand", "problem_id": "11182", "version": "operand", "at_operand": {"pos": 851, "logp": -28.70333480834961, "rank": 5}}
+{"prefix_id": "peer/inj/11182_0/operand", "problem_id": "11182", "version": "operand", "at_operand": {"pos": 1784, "logp": -27.81354331970215, "rank": 9}}
+{"prefix_id": "peer/inj/11184_4/operand", "problem_id": "11184", "version": "operand", "at_operand": {"pos": 2345, "logp": -29.28959083557129, "rank": 11}}
+{"prefix_id": "peer/inj/11184_0/operand", "problem_id": "11184", "version": "operand", "at_operand": {"pos": 3766, "logp": -29.41220474243164, "rank": 8}}
+{"prefix_id": "peer/inj/11210_0/operand", "problem_id": "11210", "version": "operand", "at_operand": {"pos": 2223, "logp": -33.609161376953125, "rank": 6}}
+{"prefix_id": "peer/inj/11212_2/operand", "problem_id": "11212", "version": "operand", "at_operand": {"pos": 1953, "logp": -36.35694122314453, "rank": 10}}
+{"prefix_id": "peer/inj/11212_0/operand", "problem_id": "11212", "version": "operand", "at_operand": {"pos": 1683, "logp": -31.051105499267578, "rank": 4}}
+{"prefix_id": "peer/inj/11266_4/operand", "problem_id": "11266", "version": "operand", "at_operand": {"pos": 1655, "logp": -29.30143928527832, "rank": 5}}
+{"prefix_id": "peer/inj/11266_1/operand", "problem_id": "11266", "version": "operand", "at_operand": {"pos": 3158, "logp": -29.426816940307617, "rank": 10}}
+{"prefix_id": "peer/inj/11267_2/operand", "problem_id": "11267", "version": "operand", "at_operand": {"pos": 503, "logp": -27.83030891418457, "rank": 10}}
+{"prefix_id": "peer/inj/11267_0/operand", "problem_id": "11267", "version": "operand", "at_operand": {"pos": 985, "logp": -29.65123748779297, "rank": 2}}
+{"prefix_id": "peer/inj/11273_1/operand", "problem_id": "11273", "version": "operand", "at_operand": {"pos": 467, "logp": -29.63495635986328, "rank": 2}}
+{"prefix_id": "peer/inj/11273_4/operand", "problem_id": "11273", "version": "operand", "at_operand": {"pos": 588, "logp": -33.84440231323242, "rank": 11}}
+{"prefix_id": "peer/inj/11274_1/operand", "problem_id": "11274", "version": "operand", "at_operand": {"pos": 1212, "logp": -41.055946350097656, "rank": 25}}
+{"prefix_id": "peer/inj/11284_4/operand", "problem_id": "11284", "version": "operand", "at_operand": {"pos": 841, "logp": -35.319496154785156, "rank": 7}}
+{"prefix_id": "peer/inj/11300_0/operand", "problem_id": "11300", "version": "operand", "at_operand": {"pos": 2757, "logp": -22.980390548706055, "rank": 8}}
+{"prefix_id": "peer/inj/11300_4/operand", "problem_id": "11300", "version": "operand", "at_operand": {"pos": 4351, "logp": -22.060487747192383, "rank": 3}}
+{"prefix_id": "peer/inj/11312_4/operand", "problem_id": "11312", "version": "operand", "at_operand": {"pos": 947, "logp": -36.02231979370117, "rank": 10}}
+{"prefix_id": "peer/inj/11312_1/operand", "problem_id": "11312", "version": "operand", "at_operand": {"pos": 1064, "logp": -30.15399169921875, "rank": 5}}
+{"prefix_id": "peer/inj/11366_2/operand", "problem_id": "11366", "version": "operand", "at_operand": {"pos": 1868, "logp": -31.491031646728516, "rank": 5}}
+{"prefix_id": "peer/inj/11400_1/operand", "problem_id": "11400", "version": "operand", "at_operand": {"pos": 883, "logp": -21.566957473754883, "rank": 7}}
+{"prefix_id": "peer/inj/11437_3/operand", "problem_id": "11437", "version": "operand", "at_operand": {"pos": 1609, "logp": -26.66590690612793, "rank": 4}}
+{"prefix_id": "peer/inj/11437_4/operand", "problem_id": "11437", "version": "operand", "at_operand": {"pos": 1440, "logp": -29.254199981689453, "rank": 11}}
+{"prefix_id": "peer/inj/11441_2/operand", "problem_id": "11441", "version": "operand", "at_operand": {"pos": 2892, "logp": -35.850730895996094, "rank": 8}}
+{"prefix_id": "peer/inj/11473_2/operand", "problem_id": "11473", "version": "operand", "at_operand": {"pos": 3938, "logp": -23.7769775390625, "rank": 11}}
+{"prefix_id": "peer/inj/11473_4/operand", "problem_id": "11473", "version": "operand", "at_operand": {"pos": 8907, "logp": -30.124794006347656, "rank": 10}}
+{"prefix_id": "peer/inj/11491_1/operand", "problem_id": "11491", "version": "operand", "at_operand": {"pos": 1392, "logp": -31.645814895629883, "rank": 6}}
+{"prefix_id": "peer/inj/11491_2/operand", "problem_id": "11491", "version": "operand", "at_operand": {"pos": 1620, "logp": -31.467975616455078, "rank": 4}}
+{"prefix_id": "peer/inj/11499_4/operand", "problem_id": "11499", "version": "operand", "at_operand": {"pos": 5710, "logp": -23.273969650268555, "rank": 4}}
+{"prefix_id": "peer/inj/11499_2/operand", "problem_id": "11499", "version": "operand", "at_operand": {"pos": 8563, "logp": -17.896625518798828, "rank": 6}}
+{"prefix_id": "peer/inj/11514_1/operand", "problem_id": "11514", "version": "operand", "at_operand": {"pos": 5840, "logp": -21.62327003479004, "rank": 10}}
+{"prefix_id": "peer/inj/11514_3/operand", "problem_id": "11514", "version": "operand", "at_operand": {"pos": 7751, "logp": -34.5172119140625, "rank": 8}}
+{"prefix_id": "peer/inj/11529_0/operand", "problem_id": "11529", "version": "operand", "at_operand": {"pos": 532, "logp": -33.42066955566406, "rank": 12}}
+{"prefix_id": "peer/inj/11537_3/operand", "problem_id": "11537", "version": "operand", "at_operand": {"pos": 2032, "logp": -24.296228408813477, "rank": 10}}
+{"prefix_id": "peer/inj/11537_4/operand", "problem_id": "11537", "version": "operand", "at_operand": {"pos": 1864, "logp": -29.803375244140625, "rank": 6}}
+{"prefix_id": "peer/inj/11554_3/operand", "problem_id": "11554", "version": "operand", "at_operand": {"pos": 3661, "logp": -29.36823272705078, "rank": 3}}
+{"prefix_id": "peer/inj/11554_1/operand", "problem_id": "11554", "version": "operand", "at_operand": {"pos": 2997, "logp": -28.88967514038086, "rank": 4}}
+{"prefix_id": "peer/inj/11555_3/operand", "problem_id": "11555", "version": "operand", "at_operand": {"pos": 1918, "logp": -24.266298294067383, "rank": 4}}
+{"prefix_id": "peer/inj/11582_2/operand", "problem_id": "11582", "version": "operand", "at_operand": {"pos": 2402, "logp": -29.263105392456055, "rank": 4}}
+{"prefix_id": "peer/inj/11612_4/operand", "problem_id": "11612", "version": "operand", "at_operand": {"pos": 6013, "logp": -26.3065185546875, "rank": 10}}
+{"prefix_id": "peer/inj/11612_1/operand", "problem_id": "11612", "version": "operand", "at_operand": {"pos": 4575, "logp": -24.044536590576172, "rank": 11}}
+{"prefix_id": "peer/inj/11666_3/operand", "problem_id": "11666", "version": "operand", "at_operand": {"pos": 1870, "logp": -31.892641067504883, "rank": 19}}
+{"prefix_id": "peer/inj/11666_4/operand", "problem_id": "11666", "version": "operand", "at_operand": {"pos": 761, "logp": -29.227630615234375, "rank": 3}}
+{"prefix_id": "peer/inj/11669_2/operand", "problem_id": "11669", "version": "operand", "at_operand": {"pos": 1803, "logp": -35.75932312011719, "rank": 11}}
+{"prefix_id": "peer/inj/11669_0/operand", "problem_id": "11669", "version": "operand", "at_operand": {"pos": 2407, "logp": -29.770854949951172, "rank": 7}}
+{"prefix_id": "peer/inj/11670_4/operand", "problem_id": "11670", "version": "operand", "at_operand": {"pos": 2242, "logp": -22.925235748291016, "rank": 5}}
+{"prefix_id": "peer/inj/11670_1/operand", "problem_id": "11670", "version": "operand", "at_operand": {"pos": 1207, "logp": -37.21940612792969, "rank": 12}}
+{"prefix_id": "peer/inj/11759_1/operand", "problem_id": "11759", "version": "operand", "at_operand": {"pos": 11360, "logp": -24.598190307617188, "rank": 10}}
+{"prefix_id": "peer/inj/11759_4/operand", "problem_id": "11759", "version": "operand", "at_operand": {"pos": 9625, "logp": -23.21251678466797, "rank": 12}}
+{"prefix_id": "peer/inj/11764_3/operand", "problem_id": "11764", "version": "operand", "at_operand": {"pos": 2322, "logp": -35.08625030517578, "rank": 5}}
+{"prefix_id": "peer/inj/11764_1/operand", "problem_id": "11764", "version": "operand", "at_operand": {"pos": 4384, "logp": -26.672359466552734, "rank": 2}}
+{"prefix_id": "peer/inj/11770_3/operand", "problem_id": "11770", "version": "operand", "at_operand": {"pos": 528, "logp": -28.54758071899414, "rank": 3}}
+{"prefix_id": "peer/inj/11796_3/operand", "problem_id": "11796", "version": "operand", "at_operand": {"pos": 8821, "logp": -22.020593643188477, "rank": 5}}
+{"prefix_id": "peer/inj/11800_3/operand", "problem_id": "11800", "version": "operand", "at_operand": {"pos": 803, "logp": -33.967750549316406, "rank": 6}}
+{"prefix_id": "peer/inj/11806_4/operand", "problem_id": "11806", "version": "operand", "at_operand": {"pos": 1747, "logp": -32.174842834472656, "rank": 5}}
+{"prefix_id": "peer/inj/11852_2/operand", "problem_id": "11852", "version": "operand", "at_operand": {"pos": 2125, "logp": -30.56537628173828, "rank": 4}}
+{"prefix_id": "peer/inj/11852_3/operand", "problem_id": "11852", "version": "operand", "at_operand": {"pos": 3259, "logp": -31.875255584716797, "rank": 10}}
+{"prefix_id": "peer/inj/11882_1/operand", "problem_id": "11882", "version": "operand", "at_operand": {"pos": 11017, "logp": -17.896879196166992, "rank": 10}}
+{"prefix_id": "peer/inj/11882_3/operand", "problem_id": "11882", "version": "operand", "at_operand": {"pos": 643, "logp": -31.522422790527344, "rank": 4}}
+{"prefix_id": "peer/inj/11889_3/operand", "problem_id": "11889", "version": "operand", "at_operand": {"pos": 431, "logp": -34.43855285644531, "rank": 49}}
+{"prefix_id": "peer/inj/11889_1/operand", "problem_id": "11889", "version": "operand", "at_operand": {"pos": 2081, "logp": -29.223670959472656, "rank": 11}}
+{"prefix_id": "peer/inj/11898_0/operand", "problem_id": "11898", "version": "operand", "at_operand": {"pos": 1519, "logp": -31.96042823791504, "rank": 11}}
+{"prefix_id": "peer/inj/11898_4/operand", "problem_id": "11898", "version": "operand", "at_operand": {"pos": 1643, "logp": -32.694583892822266, "rank": 5}}
+{"prefix_id": "peer/inj/11901_3/operand", "problem_id": "11901", "version": "operand", "at_operand": {"pos": 2005, "logp": -20.582199096679688, "rank": 2}}
+{"prefix_id": "peer/inj/11925_1/operand", "problem_id": "11925", "version": "operand", "at_operand": {"pos": 2317, "logp": -35.280357360839844, "rank": 5}}
+{"prefix_id": "peer/inj/11925_2/operand", "problem_id": "11925", "version": "operand", "at_operand": {"pos": 1726, "logp": -38.0902099609375, "rank": 11}}
+{"prefix_id": "peer/inj/11986_2/operand", "problem_id": "11986", "version": "operand", "at_operand": {"pos": 2780, "logp": -33.454505920410156, "rank": 10}}
+{"prefix_id": "peer/inj/11986_4/operand", "problem_id": "11986", "version": "operand", "at_operand": {"pos": 2616, "logp": -31.938037872314453, "rank": 10}}
+{"prefix_id": "peer/inj/11996_0/operand", "problem_id": "11996", "version": "operand", "at_operand": {"pos": 575, "logp": -33.02577209472656, "rank": 7}}
+{"prefix_id": "peer/inj/12056_3/operand", "problem_id": "12056", "version": "operand", "at_operand": {"pos": 312, "logp": -36.59843826293945, "rank": 8}}
+{"prefix_id": "peer/inj/12056_2/operand", "problem_id": "12056", "version": "operand", "at_operand": {"pos": 270, "logp": -29.469614028930664, "rank": 19}}
+{"prefix_id": "peer/inj/12058_3/operand", "problem_id": "12058", "version": "operand", "at_operand": {"pos": 686, "logp": -38.886016845703125, "rank": 14}}
+{"prefix_id": "peer/inj/12070_1/operand", "problem_id": "12070", "version": "operand", "at_operand": {"pos": 1971, "logp": -14.161396026611328, "rank": 10}}
+{"prefix_id": "peer/inj/12070_2/operand", "problem_id": "12070", "version": "operand", "at_operand": {"pos": 614, "logp": -30.498199462890625, "rank": 4}}
+{"prefix_id": "peer/inj/12073_3/operand", "problem_id": "12073", "version": "operand", "at_operand": {"pos": 3000, "logp": -23.719314575195312, "rank": 26}}
+{"prefix_id": "peer/inj/12085_2/operand", "problem_id": "12085", "version": "operand", "at_operand": {"pos": 1090, "logp": -29.08275032043457, "rank": 7}}
+{"prefix_id": "peer/inj/12085_4/operand", "problem_id": "12085", "version": "operand", "at_operand": {"pos": 1363, "logp": -32.62818145751953, "rank": 7}}
+{"prefix_id": "peer/inj/12102_4/operand", "problem_id": "12102", "version": "operand", "at_operand": {"pos": 1163, "logp": -30.914169311523438, "rank": 4}}
+{"prefix_id": "peer/inj/12102_1/operand", "problem_id": "12102", "version": "operand", "at_operand": {"pos": 1666, "logp": -30.7562313079834, "rank": 10}}
+{"prefix_id": "peer/inj/12104_3/operand", "problem_id": "12104", "version": "operand", "at_operand": {"pos": 1171, "logp": -23.689123153686523, "rank": 6}}
+{"prefix_id": "peer/inj/12104_4/operand", "problem_id": "12104", "version": "operand", "at_operand": {"pos": 1476, "logp": -31.949853897094727, "rank": 10}}
+{"prefix_id": "peer/inj/12107_0/operand", "problem_id": "12107", "version": "operand", "at_operand": {"pos": 1701, "logp": -32.43021774291992, "rank": 9}}
+{"prefix_id": "peer/inj/12107_3/operand", "problem_id": "12107", "version": "operand", "at_operand": {"pos": 3274, "logp": -29.124073028564453, "rank": 9}}
+{"prefix_id": "peer/inj/12118_1/operand", "problem_id": "12118", "version": "operand", "at_operand": {"pos": 1317, "logp": -28.847305297851562, "rank": 5}}
+{"prefix_id": "peer/inj/12124_2/operand", "problem_id": "12124", "version": "operand", "at_operand": {"pos": 1465, "logp": -31.271820068359375, "rank": 9}}
+{"prefix_id": "peer/inj/12124_1/operand", "problem_id": "12124", "version": "operand", "at_operand": {"pos": 1232, "logp": -30.35049819946289, "rank": 5}}
+{"prefix_id": "peer/inj/12128_2/operand", "problem_id": "12128", "version": "operand", "at_operand": {"pos": 1571, "logp": -27.143352508544922, "rank": 4}}
+{"prefix_id": "peer/inj/12128_4/operand", "problem_id": "12128", "version": "operand", "at_operand": {"pos": 7305, "logp": -17.1555233001709, "rank": 6}}
+{"prefix_id": "peer/inj/12132_4/operand", "problem_id": "12132", "version": "operand", "at_operand": {"pos": 8542, "logp": -31.991363525390625, "rank": 8}}
+{"prefix_id": "peer/inj/12132_3/operand", "problem_id": "12132", "version": "operand", "at_operand": {"pos": 1829, "logp": -24.660011291503906, "rank": 2}}
+{"prefix_id": "peer/inj/12141_3/operand", "problem_id": "12141", "version": "operand", "at_operand": {"pos": 273, "logp": -35.6858024597168, "rank": 16}}
+{"prefix_id": "peer/inj/12141_1/operand", "problem_id": "12141", "version": "operand", "at_operand": {"pos": 633, "logp": -30.060985565185547, "rank": 2}}
+{"prefix_id": "peer/inj/12162_4/operand", "problem_id": "12162", "version": "operand", "at_operand": {"pos": 1013, "logp": -29.08710479736328, "rank": 7}}
+{"prefix_id": "peer/inj/12173_2/operand", "problem_id": "12173", "version": "operand", "at_operand": {"pos": 4100, "logp": -31.864665985107422, "rank": 7}}
+{"prefix_id": "peer/inj/12186_4/operand", "problem_id": "12186", "version": "operand", "at_operand": {"pos": 513, "logp": -30.326541900634766, "rank": 9}}
+{"prefix_id": "peer/inj/12190_4/operand", "problem_id": "12190", "version": "operand", "at_operand": {"pos": 2463, "logp": -35.471649169921875, "rank": 11}}
+{"prefix_id": "peer/inj/12190_1/operand", "problem_id": "12190", "version": "operand", "at_operand": {"pos": 2987, "logp": -33.74241256713867, "rank": 8}}
+{"prefix_id": "peer/inj/12199_3/operand", "problem_id": "12199", "version": "operand", "at_operand": {"pos": 889, "logp": -34.277931213378906, "rank": 9}}
+{"prefix_id": "peer/inj/12199_1/operand", "problem_id": "12199", "version": "operand", "at_operand": {"pos": 654, "logp": -30.43228530883789, "rank": 3}}
+{"prefix_id": "peer/inj/12201_2/operand", "problem_id": "12201", "version": "operand", "at_operand": {"pos": 1577, "logp": -37.99933624267578, "rank": 11}}
+{"prefix_id": "peer/inj/12201_4/operand", "problem_id": "12201", "version": "operand", "at_operand": {"pos": 1623, "logp": -32.140777587890625, "rank": 5}}
+{"prefix_id": "peer/inj/12230_2/operand", "problem_id": "12230", "version": "operand", "at_operand": {"pos": 1083, "logp": -27.0808048248291, "rank": 3}}
+{"prefix_id": "peer/inj/12232_1/operand", "problem_id": "12232", "version": "operand", "at_operand": {"pos": 1523, "logp": -33.73652648925781, "rank": 10}}
+{"prefix_id": "peer/inj/12232_4/operand", "problem_id": "12232", "version": "operand", "at_operand": {"pos": 1593, "logp": -25.792999267578125, "rank": 3}}
+{"prefix_id": "peer/inj/12254_4/operand", "problem_id": "12254", "version": "operand", "at_operand": {"pos": 1544, "logp": -32.127777099609375, "rank": 6}}
+{"prefix_id": "peer/inj/12259_1/operand", "problem_id": "12259", "version": "operand", "at_operand": {"pos": 2927, "logp": -22.379959106445312, "rank": 4}}
+{"prefix_id": "peer/inj/12259_3/operand", "problem_id": "12259", "version": "operand", "at_operand": {"pos": 3733, "logp": -24.869604110717773, "rank": 9}}
+{"prefix_id": "peer/inj/12262_3/operand", "problem_id": "12262", "version": "operand", "at_operand": {"pos": 1720, "logp": -18.985902786254883, "rank": 13}}
+{"prefix_id": "peer/inj/12274_1/operand", "problem_id": "12274", "version": "operand", "at_operand": {"pos": 966, "logp": -29.8599910736084, "rank": 3}}
+{"prefix_id": "peer/inj/12298_2/operand", "problem_id": "12298", "version": "operand", "at_operand": {"pos": 1000, "logp": -31.876296997070312, "rank": 8}}
+{"prefix_id": "peer/inj/12304_2/operand", "problem_id": "12304", "version": "operand", "at_operand": {"pos": 935, "logp": -25.852081298828125, "rank": 3}}
+{"prefix_id": "peer/inj/12304_1/operand", "problem_id": "12304", "version": "operand", "at_operand": {"pos": 774, "logp": -35.88260269165039, "rank": 7}}
+{"prefix_id": "peer/inj/12352_2/operand", "problem_id": "12352", "version": "operand", "at_operand": {"pos": 3321, "logp": -25.43158531188965, "rank": 63}}
+{"prefix_id": "peer/inj/12390_0/operand", "problem_id": "12390", "version": "operand", "at_operand": {"pos": 15158, "logp": -26.23723602294922, "rank": 12}}
+{"prefix_id": "peer/inj/12390_4/operand", "problem_id": "12390", "version": "operand", "at_operand": {"pos": 9062, "logp": -26.56439781188965, "rank": 6}}
+{"prefix_id": "peer/inj/12428_4/operand", "problem_id": "12428", "version": "operand", "at_operand": {"pos": 496, "logp": -32.6761360168457, "rank": 8}}
+{"prefix_id": "peer/inj/12428_2/operand", "problem_id": "12428", "version": "operand", "at_operand": {"pos": 212, "logp": -36.12761306762695, "rank": 7}}
+{"prefix_id": "peer/inj/12430_3/operand", "problem_id": "12430", "version": "operand", "at_operand": {"pos": 6440, "logp": -22.937557220458984, "rank": 7}}
+{"prefix_id": "peer/inj/12430_4/operand", "problem_id": "12430", "version": "operand", "at_operand": {"pos": 5271, "logp": -19.967445373535156, "rank": 2}}
+{"prefix_id": "peer/inj/12454_2/operand", "problem_id": "12454", "version": "operand", "at_operand": {"pos": 486, "logp": -34.90509033203125, "rank": 7}}
+{"prefix_id": "peer/inj/12527_2/operand", "problem_id": "12527", "version": "operand", "at_operand": {"pos": 588, "logp": -28.119905471801758, "rank": 6}}
+{"prefix_id": "peer/inj/12531_1/operand", "problem_id": "12531", "version": "operand", "at_operand": {"pos": 874, "logp": -34.36167907714844, "rank": 12}}
+{"prefix_id": "peer/inj/12554_1/operand", "problem_id": "12554", "version": "operand", "at_operand": {"pos": 905, "logp": -25.891162872314453, "rank": 3}}
+{"prefix_id": "peer/inj/12564_0/operand", "problem_id": "12564", "version": "operand", "at_operand": {"pos": 518, "logp": -26.293657302856445, "rank": 5}}
+{"prefix_id": "peer/inj/12591_3/operand", "problem_id": "12591", "version": "operand", "at_operand": {"pos": 1319, "logp": -37.94358825683594, "rank": 6}}
+{"prefix_id": "peer/inj/12591_0/operand", "problem_id": "12591", "version": "operand", "at_operand": {"pos": 2522, "logp": -32.29518508911133, "rank": 8}}
+{"prefix_id": "peer/inj/12609_3/operand", "problem_id": "12609", "version": "operand", "at_operand": {"pos": 749, "logp": -31.75011444091797, "rank": 8}}
+{"prefix_id": "peer/inj/12609_2/operand", "problem_id": "12609", "version": "operand", "at_operand": {"pos": 678, "logp": -31.014198303222656, "rank": 7}}
+{"prefix_id": "peer/inj/12660_1/operand", "problem_id": "12660", "version": "operand", "at_operand": {"pos": 1089, "logp": -38.853485107421875, "rank": 7}}
+{"prefix_id": "peer/inj/12660_3/operand", "problem_id": "12660", "version": "operand", "at_operand": {"pos": 332, "logp": -30.54619789123535, "rank": 5}}
+{"prefix_id": "peer/inj/12664_3/operand", "problem_id": "12664", "version": "operand", "at_operand": {"pos": 727, "logp": -38.55744171142578, "rank": 10}}
+{"prefix_id": "peer/inj/12664_1/operand", "problem_id": "12664", "version": "operand", "at_operand": {"pos": 975, "logp": -36.82124328613281, "rank": 5}}
+{"prefix_id": "peer/inj/12667_0/operand", "problem_id": "12667", "version": "operand", "at_operand": {"pos": 478, "logp": -30.854711532592773, "rank": 3}}
+{"prefix_id": "peer/inj/12667_2/operand", "problem_id": "12667", "version": "operand", "at_operand": {"pos": 326, "logp": -41.7684326171875, "rank": 13}}
+{"prefix_id": "peer/inj/12680_1/operand", "problem_id": "12680", "version": "operand", "at_operand": {"pos": 479, "logp": -28.403766632080078, "rank": 5}}
+{"prefix_id": "peer/inj/12680_2/operand", "problem_id": "12680", "version": "operand", "at_operand": {"pos": 746, "logp": -30.866798400878906, "rank": 7}}
+{"prefix_id": "peer/inj/12700_1/operand", "problem_id": "12700", "version": "operand", "at_operand": {"pos": 465, "logp": -30.42638397216797, "rank": 3}}
+{"prefix_id": "peer/inj/12728_3/operand", "problem_id": "12728", "version": "operand", "at_operand": {"pos": 772, "logp": -37.033626556396484, "rank": 9}}
+{"prefix_id": "peer/inj/12729_0/operand", "problem_id": "12729", "version": "operand", "at_operand": {"pos": 1514, "logp": -31.483985900878906, "rank": 5}}
+{"prefix_id": "peer/inj/12729_4/operand", "problem_id": "12729", "version": "operand", "at_operand": {"pos": 2717, "logp": -28.528491973876953, "rank": 8}}
+{"prefix_id": "peer/inj/12745_4/operand", "problem_id": "12745", "version": "operand", "at_operand": {"pos": 357, "logp": -27.694355010986328, "rank": 4}}
+{"prefix_id": "peer/inj/12746_0/operand", "problem_id": "12746", "version": "operand", "at_operand": {"pos": 412, "logp": -30.401859283447266, "rank": 4}}
+{"prefix_id": "peer/inj/12746_4/operand", "problem_id": "12746", "version": "operand", "at_operand": {"pos": 329, "logp": -33.749202728271484, "rank": 7}}
+{"prefix_id": "peer/inj/12749_0/operand", "problem_id": "12749", "version": "operand", "at_operand": {"pos": 356, "logp": -34.81313705444336, "rank": 11}}
+{"prefix_id": "peer/inj/12749_4/operand", "problem_id": "12749", "version": "operand", "at_operand": {"pos": 450, "logp": -29.01605224609375, "rank": 4}}
+{"prefix_id": "peer/inj/12764_1/operand", "problem_id": "12764", "version": "operand", "at_operand": {"pos": 990, "logp": -32.2435302734375, "rank": 3}}
+{"prefix_id": "peer/inj/12785_3/operand", "problem_id": "12785", "version": "operand", "at_operand": {"pos": 1897, "logp": -40.73748779296875, "rank": 5}}
+{"prefix_id": "peer/inj/12792_2/operand", "problem_id": "12792", "version": "operand", "at_operand": {"pos": 5171, "logp": -24.99939727783203, "rank": 10}}
+{"prefix_id": "peer/inj/12792_0/operand", "problem_id": "12792", "version": "operand", "at_operand": {"pos": 3300, "logp": -32.02054214477539, "rank": 7}}
+{"prefix_id": "peer/inj/12793_1/operand", "problem_id": "12793", "version": "operand", "at_operand": {"pos": 537, "logp": -27.699478149414062, "rank": 2}}
+{"prefix_id": "peer/inj/12806_0/operand", "problem_id": "12806", "version": "operand", "at_operand": {"pos": 824, "logp": -19.055849075317383, "rank": 4}}
+{"prefix_id": "peer/inj/12806_4/operand", "problem_id": "12806", "version": "operand", "at_operand": {"pos": 1239, "logp": -27.351425170898438, "rank": 7}}
+{"prefix_id": "peer/inj/12875_2/operand", "problem_id": "12875", "version": "operand", "at_operand": {"pos": 503, "logp": -30.837291717529297, "rank": 9}}
+{"prefix_id": "peer/inj/12875_3/operand", "problem_id": "12875", "version": "operand", "at_operand": {"pos": 469, "logp": -30.380130767822266, "rank": 6}}
+{"prefix_id": "peer/inj/12928_1/operand", "problem_id": "12928", "version": "operand", "at_operand": {"pos": 1017, "logp": -34.198646545410156, "rank": 8}}
+{"prefix_id": "peer/inj/12928_4/operand", "problem_id": "12928", "version": "operand", "at_operand": {"pos": 907, "logp": -33.53947448730469, "rank": 5}}
+{"prefix_id": "peer/inj/12935_0/operand", "problem_id": "12935", "version": "operand", "at_operand": {"pos": 1799, "logp": -29.765846252441406, "rank": 3}}
+{"prefix_id": "peer/inj/13006_3/operand", "problem_id": "13006", "version": "operand", "at_operand": {"pos": 7258, "logp": -23.935691833496094, "rank": 4}}
+{"prefix_id": "peer/inj/13006_2/operand", "problem_id": "13006", "version": "operand", "at_operand": {"pos": 5413, "logp": -27.170801162719727, "rank": 6}}
+{"prefix_id": "peer/inj/13009_0/operand", "problem_id": "13009", "version": "operand", "at_operand": {"pos": 9120, "logp": -25.72622299194336, "rank": 4}}
+{"prefix_id": "peer/inj/13009_4/operand", "problem_id": "13009", "version": "operand", "at_operand": {"pos": 2876, "logp": -30.51156997680664, "rank": 7}}
+{"prefix_id": "peer/inj/13023_0/operand", "problem_id": "13023", "version": "operand", "at_operand": {"pos": 613, "logp": -33.92701721191406, "rank": 8}}
+{"prefix_id": "peer/inj/13023_3/operand", "problem_id": "13023", "version": "operand", "at_operand": {"pos": 753, "logp": -23.690906524658203, "rank": 3}}
+{"prefix_id": "peer/inj/13031_4/operand", "problem_id": "13031", "version": "operand", "at_operand": {"pos": 4032, "logp": -14.530211448669434, "rank": 21}}
+{"prefix_id": "peer/inj/13031_0/operand", "problem_id": "13031", "version": "operand", "at_operand": {"pos": 3803, "logp": -34.82353973388672, "rank": 12}}
+{"prefix_id": "peer/inj/13074_2/operand", "problem_id": "13074", "version": "operand", "at_operand": {"pos": 3261, "logp": -35.69124221801758, "rank": 13}}
+{"prefix_id": "peer/inj/13074_4/operand", "problem_id": "13074", "version": "operand", "at_operand": {"pos": 3062, "logp": -28.342071533203125, "rank": 4}}
+{"prefix_id": "peer/inj/13076_0/operand", "problem_id": "13076", "version": "operand", "at_operand": {"pos": 2091, "logp": -26.454601287841797, "rank": 3}}
+{"prefix_id": "peer/inj/13076_1/operand", "problem_id": "13076", "version": "operand", "at_operand": {"pos": 2736, "logp": -29.50865936279297, "rank": 4}}
+{"prefix_id": "peer/inj/13109_0/operand", "problem_id": "13109", "version": "operand", "at_operand": {"pos": 2011, "logp": -35.96485900878906, "rank": 9}}
+{"prefix_id": "peer/inj/13109_1/operand", "problem_id": "13109", "version": "operand", "at_operand": {"pos": 2949, "logp": -24.28291893005371, "rank": 7}}
+{"prefix_id": "peer/inj/13117_0/operand", "problem_id": "13117", "version": "operand", "at_operand": {"pos": 1741, "logp": -28.88027572631836, "rank": 6}}
+{"prefix_id": "peer/inj/13117_4/operand", "problem_id": "13117", "version": "operand", "at_operand": {"pos": 1981, "logp": -28.74869155883789, "rank": 5}}
+{"prefix_id": "peer/inj/13164_3/operand", "problem_id": "13164", "version": "operand", "at_operand": {"pos": 708, "logp": -32.12628936767578, "rank": 8}}
+{"prefix_id": "peer/inj/13247_4/operand", "problem_id": "13247", "version": "operand", "at_operand": {"pos": 2982, "logp": -30.562198638916016, "rank": 8}}

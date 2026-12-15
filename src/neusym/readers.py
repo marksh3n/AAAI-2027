@@ -27,12 +27,25 @@ PRM = "peiyi9979/math-shepherd-mistral-7b-prm"
 PRM_TAG, PRM_MAX = "ки", 3000
 
 
+def revision(model):
+    # the revision the rollouts pin (src/replication/spec.py), so readers score the same weights
+    import importlib.util
+    path = os.path.join(os.path.dirname(HERE), "replication", "spec.py")
+    if not os.path.exists(path):
+        return None
+    sp = importlib.util.spec_from_file_location("spec_pins", path)
+    mod = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(mod)
+    return {v[0]: v[1] for v in mod.PROFILES.values()}.get(model)
+
+
 def load(model, dtype):
     from transformers import AutoModelForCausalLM, AutoTokenizer
     dev = "cuda" if torch.cuda.is_available() else "cpu"
-    tok = AutoTokenizer.from_pretrained(model)
-    m = AutoModelForCausalLM.from_pretrained(model, torch_dtype=dtype if dev == "cuda" else torch.float32).to(dev).eval()
-    return tok, m, dev
+    rev = revision(model)
+    tok = AutoTokenizer.from_pretrained(model, revision=rev)
+    m = AutoModelForCausalLM.from_pretrained(model, revision=rev, dtype=dtype if dev == "cuda" else torch.float32)
+    return tok, m.to(dev).eval(), dev
 
 
 def window_min(x, w):
@@ -84,7 +97,6 @@ def forced(rec, tok, m, dev):
             "forced_logp": float(np.mean(lps)) if lps else None}
 
 
-@torch.no_grad()
 @torch.no_grad()
 def editlp(rec, tok, m, dev, idx):
     # idx: {version: position in prefix_gen_token_ids}; returns, per position, log p and rank of this prefix's token
