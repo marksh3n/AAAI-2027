@@ -505,3 +505,18 @@ edit, and the slope of P(propagated) on that percentile (logistic, problem-clust
 at a median probability of [p], and it is the most surprising token of the prefix in [L]% of cases; yet [q]% of
 its continuations carry the false value forward and its success falls by [Δ] points." The same for the peer, and
 the operand control beside it. If L is low or q is near 0, the sentence says so.
+
+## Amendment 10 (Mon Dec 14, 2026; same state as Amendment 9: no continuation outcome has been downloaded or read; the commit time is the record)
+
+**1. Amendment 9 item 3 is withdrawn.** The spike and surprise numbers are descriptive results and are reported
+as such, in the results section and the supplement. They do not supply the paper's headline, title or first
+abstract sentence. The headline stays H2 with its registered sentences (§3, read on two scales by Amendment 6).
+A planted digit the model did not write is surprising by construction, so its surprise is not a finding about
+the model.
+
+**2. Natural slips are an exploratory note only.** The model's own probabilities at its natural arithmetic slips
+(whether it favoured the true digit over the one it wrote) may be reported, labelled exploratory. Each time,
+the mismatch with the planted edits is stated: under the H2 site rules there are 8 such slips in 5,361 finished
+traces (`natural_slips_strict.json`), the reason injection is needed. The loose count (224 in 3,556 traces,
+`natural_slips.json`) includes 96 "other" and 57 "close" errors and is not comparable to a one-digit edit of a
+reused value. The note is not presented as evidence that the planted errors behave like natural ones.
