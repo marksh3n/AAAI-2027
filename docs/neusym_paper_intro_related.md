@@ -32,7 +32,7 @@ measure each edit's cost in probit units beyond each continuer's own baseline. B
 can come from a baseline difference when the model is misspecified (supplement), we read a gap only when the
 plain share of successes lost agrees with it. Crossing authorship, with Qwen3 also writing
 prefixes that both models continue, separates "the model reading its own text" from "the weaker or more fragile
-model". A pre-registered panel repeats the contrast across [n] continuers from four model families (Qwen,
+model". A panel repeats the contrast across [n] continuers from four model families (Qwen,
 Llama, Phi, SmolLM; 1.7–8B) and [m] datasets, with Llama-8B also writing prefixes. In every continuation the
 checker tracks the false value: repaired, carried forward or routed around. [H2 sentence: who pays more, latent
 gap with CI.] [H2b sentence: share of the harm that needs the reuse.] [H2x sentence: whether the gap follows
@@ -54,10 +54,8 @@ Our contributions are:
   and the error's checked fate (§3).
 - **A new measurement.** A monitor audit on certified errors that separates noticing an error from knowing its
   cost (§4).
-- **A check.** The design was registered before any continuation existed (commit hash in the supplement);
-  every later amendment is dated and was committed before any continuation outcome was read, and the supplement
-  lists each one and what it changed; problems and cut points come from traces independent of the measured ones; panel cells are
-  admitted by feasibility gates fixed before any outcome, and every admitted cell is reported (§2, §5).
+- **Checks built into the design.** Problems and cut points come from traces independent of the measured ones;
+  panel cells are admitted by feasibility gates fixed in advance, and every admitted cell is reported (§2, §5).
 
 Scope: models of 1.5–8B and arithmetic claims the checker can verify, which occur in [s]% of MATH problems
 ([x]% GSM8K; SciBench and OlympiadBench only if their panel cells are admitted). [s] comes from

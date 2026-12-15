@@ -1,0 +1,188 @@
+{
+ "j1": {
+  "acc": 0.6854224537037038,
+  "cost": 18034.882277199074,
+  "fresh_vote_acc_at_cost": 0.6847040296409088,
+  "minus_fresh_vote": 0.0007184240627949867,
+  "continue_acc": 0.6045138888888888,
+  "continue_cost": 10979.092447916672,
+  "minus_continue": 0.08090856481481501,
+  "restart_rate": 0.2813512731481483,
+  "cost_inside_frontier": true,
+  "acc_ci95": [
+   0.6354672670717594,
+   0.7333825593171296
+  ],
+  "minus_fresh_vote_ci95": [
+   -0.019498828691202768,
+   0.019566084292483642
+  ],
+  "minus_continue_ci95": [
+   0.06207968026620412,
+   0.09874273003472248
+  ],
+  "cost_ci95": [
+   16344.249955403642,
+   19791.288186053236
+  ],
+  "j": 1,
+  "decision_tokens_charged": true,
+  "n_problems": 160,
+  "n_prefixes": 588
+ },
+ "j2": {
+  "acc": 0.6880396412037041,
+  "cost": 24583.821406249997,
+  "fresh_vote_acc_at_cost": 0.7272239200235177,
+  "minus_fresh_vote": -0.03918427881981357,
+  "continue_acc": 0.6045138888888888,
+  "continue_cost": 10979.092447916672,
+  "minus_continue": 0.0835257523148153,
+  "restart_rate": 0.2863599537037037,
+  "cost_inside_frontier": true,
+  "acc_ci95": [
+   0.6373499348958334,
+   0.7373921802662036
+  ],
+  "minus_fresh_vote_ci95": [
+   -0.062267464410152656,
+   -0.017031104489421803
+  ],
+  "minus_continue_ci95": [
+   0.06366626880787052,
+   0.10222819010416655
+  ],
+  "cost_ci95": [
+   22284.575506221074,
+   26898.893761827254
+  ],
+  "j": 2,
+  "decision_tokens_charged": true,
+  "n_problems": 160,
+  "n_prefixes": 588
+ },
+ "j3": {
+  "acc": 0.697874710648148,
+  "cost": 31329.19310546876,
+  "fresh_vote_acc_at_cost": 0.7743350886489676,
+  "minus_fresh_vote": -0.07646037800081962,
+  "continue_acc": 0.6045138888888888,
+  "continue_cost": 10979.092447916672,
+  "minus_continue": 0.0933608217592592,
+  "restart_rate": 0.3524348958333332,
+  "cost_inside_frontier": true,
+  "acc_ci95": [
+   0.6463193178530092,
+   0.7468315429687495
+  ],
+  "minus_fresh_vote_ci95": [
+   -0.09912331268306827,
+   -0.05592187919991968
+  ],
+  "minus_continue_ci95": [
+   0.07210660807291659,
+   0.11323929398148129
+  ],
+  "cost_ci95": [
+   28435.846846788194,
+   34285.0668278899
+  ],
+  "j": 3,
+  "decision_tokens_charged": true,
+  "n_problems": 160,
+  "n_prefixes": 588
+ },
+ "j1_free": {
+  "acc": 0.6854224537037038,
+  "cost": 11417.386183449078,
+  "fresh_vote_acc_at_cost": 0.6728874822924877,
+  "minus_fresh_vote": 0.012534971411216067,
+  "continue_acc": 0.6045138888888888,
+  "continue_cost": 10979.092447916672,
+  "minus_continue": 0.08090856481481501,
+  "restart_rate": 0.2813512731481483,
+  "cost_inside_frontier": true,
+  "acc_ci95": [
+   0.6354672670717594,
+   0.7333825593171296
+  ],
+  "minus_fresh_vote_ci95": [
+   -0.005833861396492937,
+   0.03009809920295352
+  ],
+  "minus_continue_ci95": [
+   0.06207968026620412,
+   0.09874273003472248
+  ],
+  "cost_ci95": [
+   10288.950650643808,
+   12576.237982638902
+  ],
+  "j": 1,
+  "decision_tokens_charged": false,
+  "n_problems": 160,
+  "n_prefixes": 588
+ },
+ "j2_free": {
+  "acc": 0.6880396412037041,
+  "cost": 11348.829218750001,
+  "fresh_vote_acc_at_cost": 0.6727650633884259,
+  "minus_fresh_vote": 0.01527457781527819,
+  "continue_acc": 0.6045138888888888,
+  "continue_cost": 10979.092447916672,
+  "minus_continue": 0.0835257523148153,
+  "restart_rate": 0.2863599537037037,
+  "cost_inside_frontier": true,
+  "acc_ci95": [
+   0.6373499348958334,
+   0.7373921802662036
+  ],
+  "minus_fresh_vote_ci95": [
+   -0.0033121677075288515,
+   0.03317947271815155
+  ],
+  "minus_continue_ci95": [
+   0.06366626880787052,
+   0.10222819010416655
+  ],
+  "cost_ci95": [
+   10243.897333695024,
+   12494.627347728594
+  ],
+  "j": 2,
+  "decision_tokens_charged": false,
+  "n_problems": 160,
+  "n_prefixes": 588
+ },
+ "j3_free": {
+  "acc": 0.697874710648148,
+  "cost": 11476.704824218748,
+  "fresh_vote_acc_at_cost": 0.6729934047618581,
+  "minus_fresh_vote": 0.024881305886289895,
+  "continue_acc": 0.6045138888888888,
+  "continue_cost": 10979.092447916672,
+  "minus_continue": 0.0933608217592592,
+  "restart_rate": 0.3524348958333332,
+  "cost_inside_frontier": true,
+  "acc_ci95": [
+   0.6463193178530092,
+   0.7468315429687495
+  ],
+  "minus_fresh_vote_ci95": [
+   0.006979870045871211,
+   0.04247013555703858
+  ],
+  "minus_continue_ci95": [
+   0.07210660807291659,
+   0.11323929398148129
+  ],
+  "cost_ci95": [
+   10338.377036024307,
+   12646.479218044697
+  ],
+  "j": 3,
+  "decision_tokens_charged": false,
+  "n_problems": 160,
+  "n_prefixes": 588
+ }
+}
