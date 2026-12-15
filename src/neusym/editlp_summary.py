@@ -4,6 +4,7 @@ import argparse
 import json
 
 import numpy as np
+from scipy.stats import rankdata, spearmanr
 
 
 def sites(path):
@@ -67,14 +68,27 @@ def main():
     half = sorted(gap, key=lambda t: (gap[t], t))[:len(gap) // 2]
     am = {t: M[t]["lp_cons"] - P[t]["lp_cons"] for t in both}
     q = np.quantile(list(am.values()), [1 / 3, 2 / 3])
-    tercile = {t: int((v > q[0]) + (v > q[1])) for t, v in am.items()}
+    tercile = {t: int(v > q[0]) + int(v > q[1]) for t, v in am.items()}
+    # Amendment 8: each model's surprise as a percentile among its own sites; > 0 = relatively more surprising to the author
+    sm = rankdata([-M[t]["lp_cons"] for t in both]) / len(both)
+    sp = rankdata([-P[t]["lp_cons"] for t in both]) / len(both)
+    rel = dict(zip(both, sm - sp))
+    qr = np.quantile(sm - sp, [1 / 3, 2 / 3])
+    within = {t: int(v > qr[0]) + int(v > qr[1]) for t, v in rel.items()}
+    lm, lp = [M[t]["lp_cons"] for t in both], [P[t]["lp_cons"] for t in both]
+    track = {"logp_split_vs_peer_lp": spearmanr([am[t] for t in both], lp)[0],
+             "logp_split_vs_author_lp": spearmanr([am[t] for t in both], lm)[0],
+             "within_split_vs_peer_surprise": spearmanr(sm - sp, [-x for x in lp])[0],
+             "within_split_vs_author_surprise": spearmanr(sm - sp, [-x for x in lm])[0]}
     paired = [{"problem": M[t]["problem"], "d": am[t]} for t in both]
     out = {"author": summary(M, a.B), "peer": summary(P, a.B),
            "author_minus_peer_lp_cons_mean": boot(paired, lambda x: np.mean([r["d"] for r in x]), a.B, 2),
            "author_minus_peer_lp_cons_median": boot(paired, lambda x: np.median([r["d"] for r in x]), a.B, 3),
-           "h2b_low_surprise_half": half, "h2_tercile_cuts": [round(float(x), 3) for x in q], "h2_tercile": tercile}
+           "h2b_low_surprise_half": half, "h2_tercile_cuts": [round(float(x), 3) for x in q], "h2_tercile": tercile,
+           "h2_tercile_within_cuts": [round(float(x), 3) for x in qr], "h2_tercile_within": within,
+           "split_spearman": {k: round(float(v), 3) for k, v in track.items()}}
     json.dump(out, open(a.out, "w"), indent=1)
-    print(json.dumps({k: v for k, v in out.items() if k not in ("h2b_low_surprise_half", "h2_tercile")}, indent=1))
+    print(json.dumps({k: v for k, v in out.items() if k not in ("h2b_low_surprise_half", "h2_tercile", "h2_tercile_within")}, indent=1))
 
 
 if __name__ == "__main__":

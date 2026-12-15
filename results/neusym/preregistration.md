@@ -461,3 +461,24 @@ the author's baseline 0.5 above the peer's, the φ interval agrees in 0.095 of r
 **5. Order of the remaining runs** (runbook, Dec 14): the readers (R1–R5, B7) and the checks (H1 coverage, B9)
 come before the H1 top-up, so that if credit runs out the top-up is cut first and H1 is read at K = 6 as
 Amendment 4 allows.
+
+## Amendment 8 (Mon Dec 14, 2026; after the edited-token outputs of Amendment 7 item 2 were read, before any H2, H2b, B-run, E2, E3 or reader continuation outcome has been downloaded or read; the commit time is the record)
+
+Descriptive and outside Holm, like Amendment 7; no confirmatory test or reading changes.
+
+**1. H2 by surprise uses each model's own scale (amends Amendment 7 item 2, last sentence).** The registered split,
+author-minus-peer log p of the consequential edit, mostly measures the peer: across the 309 sites its Spearman
+correlation is −0.849 with Qwen3's log p and 0.021 with the author's, because Qwen3 is far sharper (567 of its 618
+clean log-probabilities are exactly 0 in float32, against 40 of 618 for the author). H2 is now reported by tercile
+of relative surprise: each model's surprise at the edit as a percentile among its own sites, author minus peer
+(correlations 0.494 with the author's surprise and −0.505 with the peer's). Ranks were considered and rejected: 55
+of the 309 sites tie at a rank difference of 0. The Amendment 7 split is still reported, in the supplement. Site
+assignments for both are in `results/neusym/local/editlp_summary.json` (`h2_tercile_within`, `h2_tercile`),
+fixed before any outcome is read.
+
+**2. Erratum.** In commit 54d1a7a the tercile assignment added numpy booleans, which is a logical or, so no site
+was in the top tercile. Fixed here (103 / 103 / 103 and 103 / 104 / 102). No other number in that commit changes.
+
+**3. Reporting.** The author's surprise at consequential and operand edits is stated beside H2b (paired mean
+difference −0.15 nats, 95% CI [−0.58, 0.28], problem clusters, 2,000 draws): the operand control is matched on
+how surprising the edit is. The peer's difference (−0.96 [−1.69, −0.24]) is stated as well.
