@@ -1,7 +1,7 @@
-# NeusymBridge paper: §1 Introduction and §7 Related work (draft, written before results)
+# NeusymBridge paper: §1 Introduction and §7 Related work (draft)
 
 Companion to `NeusymBridge/paper_skeleton.md` (claim, abstract, Figure 1, threats box) and
-`NeusymBridge/method_draft.md` (§2–§5). Results fill [brackets]; each bracket names the pre-registered test that
+`NeusymBridge/method_draft.md` (§2–§5). Results fill [brackets]; each bracket names the test that
 fills it. Budget: §1 ≤ 1.0 page, related work ≤ 0.6 page (skeleton §5). Density rule: ≤ 3 numbers per paragraph.
 Every number written out here is from a committed file, listed at the end.
 
@@ -9,15 +9,16 @@ Every number written out here is from a committed file, listed at the end.
 
 ## 1 Introduction
 
-Reasoning traces no longer stay with the model that wrote them. A small model drafts and a larger one
-finishes; agents hand partial work to each other; cascades escalate a half-finished attempt; and monitors read
-the trace to decide whether to continue it, branch from it or stop. Each of these handoffs assumes that what a
-partial trace says, right or wrong, means the same to whoever reads it next. We test that assumption on the
-simplest case we can make exact: one wrong number. When a reasoning model writes a result that is provably
-false and then reuses it, how much does that error cost the model that wrote it, how much does it cost a
-different model that continues the same text, and do monitors notice it?
+Midway through a number-theory problem, DeepSeek-R1-Distill-Qwen-1.5B writes "17 + 7 = 27". The sum is 24;
+the model does not notice, and the trace still ends with the right answer. A system holding a half-finished
+trace like this one has three moves: let the model continue, hand the text to another model, or throw it away
+and start over. Monitors that read the trace are meant to say which. Each move bets on what the first half of a
+trace is worth. Continuing bets that the prefix is an asset; handing off bets that its value survives a reader
+that did not write it; monitoring bets that the prefix tells you which way to go. We test all three bets on
+traces whose futures we can resample, and with errors an exact checker can certify.
 
-Answering needs two things that natural traces do not give. The first is knowing that the edit *is* an error.
+Handing a trace off raises the sharpest version of the question: what does an error in it cost the next reader,
+compared with the model that wrote it? Answering needs two things that natural traces do not give. The first is knowing that the edit *is* an error.
 We use an exact arithmetic checker: it finds a claim "a op b = d" that the author, DeepSeek-R1-Distill-Qwen-1.5B,
 computed correctly and wrote again later, and we change one digit of d, which the checker certifies as false. Such
 slips do happen unprompted, but rarely (8 single-digit slips of a reused value in 5,361 finished traces), so only
@@ -38,24 +39,33 @@ checker tracks the false value: repaired, carried forward or routed around. [H2 
 gap with CI.] [H2b sentence: share of the harm that needs the reuse.] [H2x sentence: whether the gap follows
 authorship or the model.] [Fate sentence.]
 
+The commitment shows even without an error, and it explains a disagreement in the literature. Under a tight
+shared token cap, continuing a running trace beats stopping it and starting again, as recent work finds for math
+and for coding agents (Bulut 2026; Srinivasan et al. 2026), and as we find on every model and benchmark we test.
+With room to finish, that advantage disappears; once the budget buys several attempts that are voted, branching
+from the prefix loses to fresh traces at equal tokens, and loses more the later the cut (5 points at 512 tokens,
+12 at 4,096). A trace still running at the cut is already a worse bet, and its prefix ties its continuations
+together, so voting over them gains little. Knowing which prefixes to abandon is therefore worth something, and
+we price it: a few points over fresh voting for a free reader as informative as three re-runs.
+
 Certifying an error is not knowing what it costs. We therefore audit the readers a deployment could actually
 use (length, the model's confidence, a forced early answer, a process reward model, LLM judges at 8B and 24B,
 and probes on hidden states) on the same prefix triples: does a reader's score fall as far as the model's
-success does on the consequential edit, and does it move only as far as success does on the operand edit? [Monitor sentence:
-sensitivity and operand false alarms.] Finally, without any edit, we ask how much of the author's
-prefix-to-prefix predictability a peer shares. Within a problem, the predictable share of outcome variance (D)
-is an intraclass correlation, its re-run estimate is bounded by a noise ceiling, and two re-runs recover it as
-the Spearman–Brown formula says; we use these classical tools as checks, not contributions. [H1 sentence:
-shared share λ² with CI, or "not read" if a precondition fails (Amendments 2, 4, 6).]
+success does on the consequential edit, and does it move only as far as success does on the operand edit? Used as a restart rule with every token charged,
+how much of the start-over prize does each recover? [Monitor sentence: sensitivity, operand false alarms, share of
+the prize.]
 
 Our contributions are:
 - **A new contrast and measurement.** A checker-certified error transplanted from its author to other
   continuers, read as harm beyond baseline against a control edit on the same claim, with crossed authorship
   and the error's checked fate (§3).
+- **The start-over decision, priced.** Branching and restarting compared at equal tokens with every token charged,
+  across two model families, two benchmarks and three cuts: continuing wins only under tight token caps, and
+  branching loses more the later the cut (§4).
 - **A new measurement.** A monitor audit on certified errors that separates noticing an error from knowing its
-  cost (§4).
+  cost, and each reader priced as a restart rule (§5).
 - **Checks built into the design.** Problems and cut points come from traces independent of the measured ones;
-  panel cells are admitted by feasibility gates fixed in advance, and every admitted cell is reported (§2, §5).
+  the panel reports every cell where the continuer can solve the problems (§2, §3).
 
 Scope: models of 1.5–8B and arithmetic claims the checker can verify, which occur in [s]% of MATH problems
 ([x]% GSM8K; SciBench and OlympiadBench only if their panel cells are admitted). [s] comes from
@@ -130,8 +140,9 @@ problem.
 
 - **Numbers in the text and their sources.** 8 slips in 5,361 traces: `results/neusym/natural_slips_strict.json`.
   56% of MATH problems: skeleton bracket, to be recomputed on E1 (`results/neusym/runs/gate_GI.json`). Four
-  families and 1.7–8B: pre-registration Amendment 1 (commit `2b907e2`). Hash in the supplement: `00c64446`
-  (skeleton §5 and plan §8.5: hash only, no external hosting).
+  families and 1.7–8B: `src/replication/spec.py`. Start-over numbers: `results/neusym/start_over/summary.json`
+  (every set: S6, prize, pool check), `results/neusym/b4/d_m.json` (0.391 [0.325, 0.454]). The slip:
+  `natural_slips_strict.json`, problem 12262, sample 0 (trace correct).
 - **Citations.** All from the opened-page tables in `NeusymBridge/revision_plan_v6.md` §2a and §4. Left out on
   purpose because they are marked "(verify)" there: DeltaBench, Kirin, Cheng et al.'s model
   list. arXiv ids: Jia & Mu 2609.25366, Phan 2603.16331, Firke & Walte 2612.11852, von Recum 2602.07470,
@@ -141,6 +152,11 @@ problem.
   `refs.bib`: bulut2026problem, bogdan2025anchors, macar2025branches, lightman2023lets, mustahsan2025icc (ICC,
   optional). The rest need entries.
 - **Lu et al.** lists an author who may conflict (plan §13.4): cite in the third person only, as written.
+- **Bulut; Srinivasan et al.** (checked Dec 15 on arXiv): Bulut continues the model's own prefix for 1,024 more
+  tokens and compares single attempts at matched total tokens (Gemma-4 E4B, Ministral-3 3B, 89 MATH problems);
+  Srinivasan et al. replay recorded coding-agent runs under a shared cap, sunk tokens charged. Neither votes. Our
+  cap analysis (`results/neusym/start_over/capped_*.json`) reproduces "continue wins" at tight caps. Quote only
+  their abstracts until the PDFs are checked.
 - **The LessWrong post** is non-archival; keep the "non-archival" label, or drop the sentence if a reviewer
   objects.
 - **Not claimed as new** (plan §4 "never claim" list): noise ceilings, ICC, Spearman–Brown, G-theory,
@@ -149,15 +165,15 @@ problem.
 - **Own prior work** (the D paper, accepted at the AAAI-27 Bench2Evidence Bridge, non-archival): cite it in the
   third person for double-blind review, and say what this paper adds beyond D (the certified error, the control
   edit, crossed authorship, the audit).
-- **H1's status**: confirmatory under Amendments 2 and 4 (slope-ratio bivariate probit, K = 12), read only if the
-  D lower bounds are ≥ 0.15, the bootstrap ran in full and the both-mixed stratum agrees (Amendment 6). Keep it
-  out of the contribution list unless it is read.
+- **H1**: slope-ratio bivariate probit, K = 12; report λ² with its interval beside the D lower bounds, the
+  bootstrap's completion and the both-mixed stratum. Keep it out of the contribution list unless its interval is
+  informative.
 - **Read Dec 14 evening (abstracts only):** Wu, Kapur, Sahai, Russell 2025, arXiv 2512.02389 (training on injected
   errors does not transfer to on-policy errors; about training, not measurement); Theron 2026, arXiv 2611.31228
   (verbalized confidence near chance, AUROC 0.50–0.56, at natural math errors); Tyen et al. 2024, arXiv 2311.08516,
   Findings of ACL 2024 (now verified; was "(verify)"). TRACE 2609.35387 (surprisal spikes for answer-level
   calibration) is not cited: it does not localize errors. The −0.15 [−0.58, 0.28] in "Resampling" is from
-  `results/neusym/local/editlp_summary.json` (Amendment 7 item 2, Amendment 8 item 3).
+  `results/neusym/local/editlp_summary.json`.
 - **New citations (read Dec 14):** Tsui 2025, arXiv 2507.02778 (Self-Correction Bench, COLM 2026); Chen, Su, Lin,
   Li, Chiang 2026, arXiv 2606.05976; Ballon, Verbeken, Ginis, Algaba 2026, arXiv 2601.23163 (NeurIPS 2026 E&D).
   None plants a checker-certified error with a control edit; none varies the actual author with the text fixed.

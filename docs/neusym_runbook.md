@@ -6,20 +6,21 @@ budget − $0.50. Never start runs whose hard stops add up to more than your cre
 E1 trace lengths ($0.23/M tokens DeepSeek, $0.68/M Qwen3 at an assumed ×1.3 length; the Qwen3 smoke running now
 will correct the Qwen3 numbers).
 
-## Order (updated Dec 14) — run top to bottom; stop where your credit runs out
+## Order (updated Dec 15) — run top to bottom; stop where your credit runs out
 
 Pull first: `git pull` on `siddhant/neusym-v6`, then redo the gunzip + `shasum -c` line in Setup (new files).
-Two people? Person 1 takes tiers 1–2 (H2), person 2 takes tiers 3 and 5 (H1, panel gates).
+Two people? Person 1 takes tiers 1–2 (H2), person 2 takes tiers 1b and 3 (start-over, panel gates).
 
 | Tier | Runs | Cost | Running total |
 |---|---|---|---|
 | 1. H2 core | A2, A3, A4, A5 (smokes, ~$2); B1, B2 | ~$26 | $26 |
-| 2. H2 power | B1b, B2b | ~$24 | $50 |
-| 3. H1 | B4, B5, B8, B3, B6 | ~$42 | ~$92 |
-| 4. Monitors (moved up Dec 14: the audit must not be what is cut) | B7 (after A4/A5 pass); R1–R5 (after B1 and B4 finish) | ~$8–13 | ~$100–105 |
-| 4b. Checks | K1 H1 coverage (~$6–9); B9 peer operand (~$9) | ~$15–18 | ~$118–123 |
-| 3b. H1 precision | B4b, B5b, B8b | ~$33 | ~$151–156 |
-| 5. Panel gates | C1, C2, C2b | ~$11 | ~$162–167 |
+| 1b. Start-over, third family | B11 (Qwen3 own prefixes); B6 (E2-stratum) | ~$11–15 | ~$37–41 |
+| 2. H2 power | B1b, B2b | ~$24 | ~$61–65 |
+| 3. Panel gates (the generalization panel; a reviewer complaint) | C1, C2, C2b | ~$11 | ~$72–76 |
+| 4. Monitors (the audit must not be what is cut) | B7 (after A4/A5 pass); R4. R1–R3 and R5 run free on Siddhant's laptop (Dec 15) | < $8–13 | ~$80–89 |
+| 5. H1 (one paragraph in the paper now) | B5, B8 (running), B3 | ~$33 | ~$113–122 |
+| 6. Checks | K1 H1 coverage (~$6–9); B9 peer operand (~$9) | ~$15–18 | ~$128–140 |
+| 7. H1 precision (last) | B4b, B5b, B8b | ~$33 | ~$161–173 |
 | Later (Siddhant posts files) | B10 (after B3), C3–C5 (if C1 passes), C6 (priced after C2) | ~$20 + ~$27–37 + TBD | |
 
 Skip A1. Runs already started in the old order are fine: only the order of what is left changed. Send back every run's `/outputs` folder (see Setup) as soon as it finishes.
@@ -69,6 +70,7 @@ In this order; if money runs out, stop at a line and say which.
 | B4 | **E2** DeepSeek re-runs at c_p (H1) | `put e0-r1-1-5b-neusym $R/e2.jsonl`<br>`ds modal run --detach scripts/replication_modal.py --step prefixes --prefixes e2.jsonl --samples 6 --budget 8` | 8 | ~$6 |
 | B5 | **E3** Qwen3 continues the same prefixes (H1) | `put e0-qwen3-1-7b-neusym $R/e3.jsonl`<br>`qwen modal run --detach scripts/replication_modal.py --step prefixes --prefixes e3.jsonl --samples 6 --budget 25` | 25 | ~$21 |
 | B4b–B5b–B8b | **H1 top-up to K = 12** | `put e0-r1-1-5b-neusym $R/e2_k2.jsonl; put e0-r1-1-5b-neusym $R/e3c_k2.jsonl; put e0-qwen3-1-7b-neusym $R/e3_k2.jsonl`<br>`ds modal run --detach scripts/replication_modal.py --step prefixes --prefixes e2_k2.jsonl --samples 6 --budget 8`<br>`qwen modal run --detach scripts/replication_modal.py --step prefixes --prefixes e3_k2.jsonl --samples 6 --budget 25`<br>`ds modal run --detach scripts/replication_modal.py --step prefixes --prefixes e3c_k2.jsonl --samples 6 --temp 1.0 --budget 8` | 41 | ~$33 |
+| B11 | **Qwen3 re-runs its own prefixes** (start-over result, third model family): 383 prefixes at 4,096 tokens on 69 problems, 6 each; the fresh pool is the existing `e0-qwen3-1-7b-rerun` t0 traces | `put e0-qwen3-1-7b-neusym $R/qwen3_own_cuts.jsonl`<br>`qwen modal run --detach scripts/replication_modal.py --step prefixes --prefixes qwen3_own_cuts.jsonl --samples 6 --budget 14` | 14 | ~$8–12 |
 | B6 | **E2-stratum** (population D, reviewer Q4) | `put e0-r1-1-5b-neusym $R/e2_stratum.jsonl`, then B4's command with `--prefixes e2_stratum.jsonl --budget 5` | 5 | ~$3 |
 | B7 | **Judges** on all prefixes (reviewer Q3) | `put e0-r1-1-5b-neusym results/neusym/e1_problems.jsonl`, then A4 / A5 with `--prefixes e2.jsonl,inject_author.jsonl --problems e1_problems.jsonl` | 1 h cap each | ~$1–2 each |
 | B8 | **E3c** DeepSeek at T 1.0 from text (H1 anchor) | `put e0-r1-1-5b-neusym $R/e3c.jsonl`, then B4's command with `--prefixes e3c.jsonl --temp 1.0 --budget 8` | 8 | ~$6 |

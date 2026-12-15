@@ -1,6 +1,7 @@
 # the re-run-guided restart with every token charged (the cut, the deciding re-runs, then the continuation or the
 # fresh trace), against fresh traces with majority vote at the same mean cost; problem-cluster bootstrap.
 #   python src/neusym/reach_cost.py --e1 <e1 sources> --e2 <e2 prefixes> --e2-out <e2 out> --out <json> [--j 3]
+#   python src/neusym/reach_cost.py --e1 <sources> --bank <re-run bank> --cut 4096 --k 6 --out <json>
 import argparse
 import itertools
 import json
@@ -10,7 +11,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from policy import at_cost, load_reach, restart_frontier  # noqa: E402
+from policy import at_cost, load_bank, load_reach, restart_frontier  # noqa: E402
 
 
 def prefix_policy(traces, t, cut, cont, source_ok, j, free=False, margin=0.0):
@@ -59,16 +60,21 @@ def run(probs, j, B=2000, seed=0, free=False, per=None):
 
 def main():
     ap = argparse.ArgumentParser()
-    for k in ("e1", "e2", "e2-out", "out"):
+    for k in ("e1", "out"):
         ap.add_argument(f"--{k}", required=True)
+    for k in ("e2", "e2-out", "bank"):
+        ap.add_argument(f"--{k}")
+    ap.add_argument("--cut", type=int)
+    ap.add_argument("--k", type=int)
+    ap.add_argument("--boot", type=int, default=2000)
     ap.add_argument("--j", type=int, nargs="+", default=[1, 2, 3])
     a = ap.parse_args()
-    probs = load_reach(a.e1, a.e2, a.e2_out)
-    res = {f"j{j}": run(probs, j) for j in a.j}
+    probs = load_bank(a.e1, a.bank, a.cut, a.k) if a.bank else load_reach(a.e1, a.e2, a.e2_out)
+    res = {f"j{j}": run(probs, j, B=a.boot) for j in a.j}
     # the prize for a reader as informative as j re-runs that generates nothing
-    res.update({f"j{j}_free": run(probs, j, free=True) for j in a.j})
+    res.update({f"j{j}_free": run(probs, j, B=a.boot, free=True) for j in a.j})
     json.dump(res, open(a.out, "w"), indent=1)
-    print(json.dumps(res, indent=1))
+    print({k: round(100 * v["minus_fresh_vote"], 1) for k, v in res.items()})
 
 
 if __name__ == "__main__":

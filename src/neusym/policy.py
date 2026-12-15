@@ -175,6 +175,58 @@ def load_reach(e1, e2, e2_out, with_ids=False):
     return out
 
 
+def sources(path):
+    # source traces per problem in sample order: replication sources (samples) or one row per trace (traces_B)
+    tr = {}
+    for line in open(path):
+        r = json.loads(line)
+        if "samples" in r:
+            if r.get("round", 0) == 0:
+                for x in sorted(r["samples"], key=lambda x: x["sample_idx"]):
+                    tr.setdefault(str(r["problem_id"]), []).append((x.get("answer"), bool(x["correct"]), x["n_gen"]))
+        else:
+            q, i = str(r["problem_id"]), int(r["trace_id"].rsplit("_", 1)[1])
+            tr.setdefault(q, {})[i] = (r.get("answer"), bool(r["is_correct"]), r["n_gen"])
+    return {q: [v[i] for i in sorted(v)] if isinstance(v, dict) else v for q, v in tr.items()}
+
+
+def load_bank(src, bank, cut, k=None, budget=32768):
+    # same shape as load_reach: {problem: [(sources, trace index, cut, re-runs, source correct)]}. A re-run that
+    # would pass the sources' total budget (cut + generated > budget) is cut there and counted wrong, as a source is
+    # where the bank also holds from-scratch re-runs (checkpoint t0), they are the restart pool: the sources chose
+    # the problems (mixed outcomes), so their own outcomes are a biased pool
+    tr, last, fresh = sources(src), {}, {}
+    for line in open(bank):
+        try:
+            r = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if "samples" in r and r.get("checkpoint") == "t0":
+            for x in r["samples"]:
+                fresh[str(r["problem_id"]), r.get("round", 0), x["sample_idx"]] = (x.get("answer"), bool(x["correct"]), x["n_gen"])
+            continue
+        if "samples" not in r or r.get("cut_token_idx") != cut or not r.get("trace_id"):
+            continue
+        for x in r["samples"]:
+            last[r["prefix_id"], r.get("round", 0), x["sample_idx"]] = (r, x)
+    by = {}
+    for (pid, _, _), (r, x) in sorted(last.items(), key=lambda kv: kv[0]):
+        over = budget and cut + x["n_gen"] > budget
+        by.setdefault(pid, (r, []))[1].append((None, False, budget - cut) if over else
+                                              (x.get("answer"), bool(x["correct"]), x["n_gen"]))
+    pool = {}
+    for (q, _, _), v in sorted(fresh.items()):
+        pool.setdefault(q, []).append(v)
+    out = {}
+    for pid, (r, cont) in by.items():
+        q, t = str(r["problem_id"]), int(r["trace_id"].rsplit("_", 1)[1])
+        cont = cont[:k] if k else cont
+        if q in tr and t < len(tr[q]) and (not k or len(cont) == k) and (not pool or q in pool):
+            out.setdefault(q, []).append((pool[q], -1, cut, cont, tr[q][t][1]) if pool else
+                                         (tr[q], t, cut, cont, tr[q][t][1]))
+    return out
+
+
 def load(e1, e2, e2_out):
     tr = {}
     for r in map(json.loads, open(e1)):
@@ -187,6 +239,39 @@ def load(e1, e2, e2_out):
         cont = [(s.get("answer"), bool(s["correct"]), s["n_gen"]) for s in r["samples"]]
         br.setdefault(str(p["problem_id"]), []).append((p["cut_token_idx"], cont))
     return {pid: {"restart": restart_frontier(tr[pid]), "branch": branch(br[pid])} for pid in br if pid in tr}
+
+
+def capped(probs, caps=(6144, 8192, 12288, 16384, 24576, 32768), B=2000, seed=0):
+    # continue vs restart under a shared token cap (the rule of Srinivasan et al. 2026, sunk tokens charged): a trace
+    # still running at the cut either continues (credit iff cut + generated <= cap) or is stopped and replaced by a
+    # fresh trace (credit iff it finishes within cap - cut); no voting. Per cap: both accuracies and mean costs,
+    # problem-cluster bootstrap of the accuracy difference
+    pids = sorted(probs)
+    out = {}
+    for B_ in caps:
+        per = {}
+        for q in pids:
+            rows = []
+            for traces, t, cut, cont, _ in probs[q]:
+                left = B_ - cut
+                if left <= 0:
+                    continue
+                fresh = [x for i, x in enumerate(traces) if i != t]
+                rows.append((np.mean([ok and n <= left for _, ok, n in cont]), cut + np.mean([min(n, left) for *_, n in cont]),
+                             np.mean([ok and n <= left for _, ok, n in fresh]), cut + np.mean([min(n, left) for *_, n in fresh])))
+            if rows:
+                per[q] = np.mean(rows, 0)
+        if not per:
+            continue
+        qs = sorted(per)
+        est = np.mean([per[q] for q in qs], 0)
+        rng = np.random.default_rng(seed)
+        bs = np.array([np.mean([per[q] for q in rng.choice(qs, len(qs))], 0) for _ in range(B)])
+        d = bs[:, 0] - bs[:, 2]
+        out[str(B_)] = {"continue_acc": est[0], "continue_cost": est[1], "restart_acc": est[2], "restart_cost": est[3],
+                        "continue_minus_restart": est[0] - est[2], "ci95": list(map(float, np.percentile(d, [2.5, 97.5]))),
+                        "n_problems": len(qs)}
+    return out
 
 
 def companions(probs, limits=(4096, 8192, 16384), js=(1, 2), cap=4096):
@@ -212,19 +297,33 @@ def companions(probs, limits=(4096, 8192, 16384), js=(1, 2), cap=4096):
 
 def main():
     ap = argparse.ArgumentParser()
-    for k in ("e1", "e2", "e2-out", "out"):
+    for k in ("e1", "out"):
         ap.add_argument(f"--{k}", required=True)
+    ap.add_argument("--e2")
+    ap.add_argument("--e2-out")
+    ap.add_argument("--bank", help="a re-run bank (prefix rows with cut_token_idx and samples) in place of --e2/--e2-out")
+    ap.add_argument("--cut", type=int, help="with --bank: the cut to read")
+    ap.add_argument("--k", type=int, help="with --bank: re-runs per prefix (first k by round, index)")
+    ap.add_argument("--mixed", action="store_true", help="keep problems whose sources include both outcomes")
     ap.add_argument("--reach", action="store_true", help="the reachable restart value instead of S6")
     ap.add_argument("--companions", action="store_true", help="timeout and guided companions")
+    ap.add_argument("--capped", action="store_true", help="continue vs restart under a shared token cap")
     a = ap.parse_args()
+    probs = (load_bank(a.e1, a.bank, a.cut, a.k) if a.bank else load_reach(a.e1, a.e2, a.e2_out))
+    if a.mixed:
+        probs = {q: v for q, v in probs.items() if len({ok for _, ok, _ in v[0][0]}) == 2}
     if a.reach:
-        res = reach(load_reach(a.e1, a.e2, a.e2_out))
+        res = reach(probs)
     elif a.companions:
-        res = companions(load_reach(a.e1, a.e2, a.e2_out))
+        res = companions(probs)
+    elif a.capped:
+        res = capped(probs)
     else:
         # S6 is at K = 6: the first E2 run only, not its k2/ top-up
-        assert "," not in a.e2_out, "S6 reads the first E2 run only"
-        res = contrast(load(a.e1, a.e2, a.e2_out))
+        assert a.bank or "," not in a.e2_out, "S6 reads the first E2 run only"
+        res = contrast({q: {"restart": restart_frontier(v[0][0]), "branch": branch([(cut, cont) for _, _, cut, cont, _ in v])}
+                        for q, v in probs.items()})
+        res.update(n_prefixes=sum(len(v) for v in probs.values()), cut=a.cut, k=a.k)
     json.dump(res, open(a.out, "w"), indent=1)
     print(json.dumps(res, indent=1))
 
