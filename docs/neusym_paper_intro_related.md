@@ -54,8 +54,9 @@ Our contributions are:
   and the error's checked fate (§3).
 - **A new measurement.** A monitor audit on certified errors that separates noticing an error from knowing its
   cost (§4).
-- **A check.** The analysis is pre-registered and frozen before any continuation existed (hash in the
-  supplement); problems and cut points come from traces independent of the measured ones; panel cells are
+- **A check.** The design was registered before any continuation existed (commit hash in the supplement);
+  every later amendment is dated and was committed before any continuation outcome was read, and the supplement
+  lists each one and what it changed; problems and cut points come from traces independent of the measured ones; panel cells are
   admitted by feasibility gates fixed before any outcome, and every admitted cell is reported (§2, §5).
 
 Scope: models of 1.5–8B and arithmetic claims the checker can verify, which occur in [s]% of MATH problems
@@ -82,8 +83,11 @@ the same claim, and read harm beyond each continuer's baseline.
 by resampling continuations, and Thought Branches (Macar et al. 2025) shows that hand-written edits are
 off-policy and can have small, unstable effects compared with resampled ones. The second result is why our
 control edits the same claim: both prefixes are one-digit hand edits, and only one puts a false value on the
-path the trace was about to take. Being edits of the same kind does not make them equally surprising to the
-model; [if funded: the author's log-probability of each edited token, reported beside H2b].
+path the trace was about to take. Being edits of the same kind need not make them equally surprising to the
+model, so we measured it: the author's log-probability of the edited digit does not differ between the two
+edits (paired difference −0.15 nats, 95% CI [−0.58, 0.28]). Injected errors are still not the errors a model
+makes: fine-tuning on them transfers poorly to a model's own errors (Wu et al. 2025). We therefore claim
+what a certified error costs, not how often models make one.
 
 **Continuation by another model.** Cheng et al. (2026) transfer chain-of-thought prefixes between models and
 use the receiver's agreement as a stopping signal; this is a peer re-run monitor, and we credit it as one. Lu
@@ -103,8 +107,9 @@ by a peer, with no role label in either case.
 (Bulut 2026; EsfandyariDoulabi et al. 2026, for agents); within a problem, early prefixes rank attempts poorly
 (Srinivasan et al. 2026, for coding agents) and phase-aligned within-question probes help (He et al. 2026).
 Probes can read an imminent mention rather than the final answer, so their capture is a lower bound (Han et
-al. 2026). Process reward models (Lightman et al. 2023; EST-PRM 2026, validated with injected calculation
-errors) score steps; our audit asks a different question: whether a reader's score moves in proportion to what
+al. 2026). Asked directly, models find reasoning mistakes poorly but fix them once told where they are (Tyen et al.
+2024), and their stated step confidence barely drops at their own math errors (Theron 2026). Process reward
+models (Lightman et al. 2023; EST-PRM 2026, validated with injected calculation errors) score steps; our audit asks a different question: whether a reader's score moves in proportion to what
 a certified error actually costs, and stays put when it costs nothing.
 
 **Symbolic verification of reasoning.** VeriCoT (2025) checks chain-of-thought steps logically, and
@@ -130,7 +135,7 @@ problem.
   families and 1.7–8B: pre-registration Amendment 1 (commit `2b907e2`). Hash in the supplement: `00c64446`
   (skeleton §5 and plan §8.5: hash only, no external hosting).
 - **Citations.** All from the opened-page tables in `NeusymBridge/revision_plan_v6.md` §2a and §4. Left out on
-  purpose because they are marked "(verify)" there: Tyen et al. 2023, DeltaBench, Kirin, Cheng et al.'s model
+  purpose because they are marked "(verify)" there: DeltaBench, Kirin, Cheng et al.'s model
   list. arXiv ids: Jia & Mu 2609.25366, Phan 2603.16331, Firke & Walte 2612.11852, von Recum 2602.07470,
   Thought Anchors 2506.19143, Thought Branches 2510.27484, Cheng 2605.28913, Lu 2512.20647, Bulut 2609.03436,
   EsfandyariDoulabi 2610.05572, Srinivasan 2610.35971, PAIR (He et al.) 2609.36461, Han 2611.11892, EST-PRM
@@ -149,6 +154,12 @@ problem.
 - **H1's status**: confirmatory under Amendments 2 and 4 (slope-ratio bivariate probit, K = 12), read only if the
   D lower bounds are ≥ 0.15, the bootstrap ran in full and the both-mixed stratum agrees (Amendment 6). Keep it
   out of the contribution list unless it is read.
+- **Read Dec 14 evening (abstracts only):** Wu, Kapur, Sahai, Russell 2025, arXiv 2512.02389 (training on injected
+  errors does not transfer to on-policy errors; about training, not measurement); Theron 2026, arXiv 2611.31228
+  (verbalized confidence near chance, AUROC 0.50–0.56, at natural math errors); Tyen et al. 2024, arXiv 2311.08516,
+  Findings of ACL 2024 (now verified; was "(verify)"). TRACE 2609.35387 (surprisal spikes for answer-level
+  calibration) is not cited: it does not localize errors. The −0.15 [−0.58, 0.28] in "Resampling" is from
+  `results/neusym/local/editlp_summary.json` (Amendment 7 item 2, Amendment 8 item 3).
 - **New citations (read Dec 14):** Tsui 2025, arXiv 2507.02778 (Self-Correction Bench, COLM 2026); Chen, Su, Lin,
   Li, Chiang 2026, arXiv 2606.05976; Ballon, Verbeken, Ginis, Algaba 2026, arXiv 2601.23163 (NeurIPS 2026 E&D).
   None plants a checker-certified error with a control edit; none varies the actual author with the text fixed.
