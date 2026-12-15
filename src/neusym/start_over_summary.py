@@ -7,7 +7,7 @@ import argparse, json, os, sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from policy import load_bank, load_reach, sources  # noqa: E402
+from policy import at_cost, branch, load_bank, load_reach, restart_frontier, sources  # noqa: E402
 
 
 def bank_traces(bank, cut):
@@ -44,14 +44,46 @@ def checks(probs, src, has=None, B=2000, seed=0):
             "source_acc_without_prefix": float(np.mean(done)) if done else None, "n_without_prefix": len(done)}
 
 
+def trend(src, bank, cuts, vote=6, B=2000, seed=0):
+    # does branching lose more the later the cut? the same problems at every cut, resampled together: S6 per cut,
+    # the change from the first cut to the last, and the slope per doubling of the cut (least squares on log2 cut)
+    per = {c: load_bank(src, bank, c) for c in cuts}
+    qs = sorted(set.intersection(*[set(v) for v in per.values()]))
+    fr = {q: restart_frontier(per[cuts[0]][q][0][0]) for q in qs}
+    br = {c: {q: branch([(x[2], x[3]) for x in per[c][q]], vote) for q in qs} for c in cuts}
+    x = np.log2(cuts) - np.log2(cuts).mean()
+
+    def one(ids):
+        d = []
+        for c in cuts:
+            acc, cost = np.mean([br[c][q][0] for q in ids]), np.mean([br[c][q][1] for q in ids])
+            d.append(acc - at_cost([fr[q] for q in ids], cost)[0])
+        return np.array(d + [d[-1] - d[0], float(x @ np.array(d) / (x @ x))])
+    est = one(qs)
+    rng = np.random.default_rng(seed)
+    bs = np.array([one(list(rng.choice(qs, len(qs)))) for _ in range(B)])
+    ci = np.percentile(bs, [2.5, 97.5], 0)
+    return {"cuts": list(cuts), "n_problems": len(qs), "vote": vote,
+            "s6": {str(c): {"diff": est[i], "ci95": list(ci[:, i])} for i, c in enumerate(cuts)},
+            "last_minus_first": est[-2], "last_minus_first_ci95": list(ci[:, -2]), "p_one_sided_last_minus_first": float(np.mean(bs[:, -2] >= 0)),
+            "slope_per_doubling": est[-1], "slope_ci95": list(ci[:, -1]), "p_one_sided_slope": float(np.mean(bs[:, -1] >= 0))}
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--set", nargs="+", required=True, help="name=sources:bank:cut; results read from --dir")
+    ap.add_argument("--set", nargs="+", help="name=sources:bank:cut; results read from --dir")
     ap.add_argument("--e2", help="e1_sources:e2_prefixes:e2_out for the E2 row (results in results/neusym/b4)")
     ap.add_argument("--dir", default="results/neusym/start_over")
     ap.add_argument("--b4", default="results/neusym/b4")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--trend", help="sources:bank:cut1,cut2,...: S6 across cuts on the same problems")
     a = ap.parse_args()
+    if a.trend:
+        src, bank, cs = a.trend.split(":")
+        r = trend(src, bank, [int(c) for c in cs.split(",")])
+        json.dump(r, open(a.out, "w"), indent=1, default=float)
+        print({k: v for k, v in r.items() if k != "s6"}, {c: round(100 * v["diff"], 1) for c, v in r["s6"].items()})
+        return
     out = {}
     specs = [(n, *v.split(":")) for n, v in (s.split("=", 1) for s in a.set)]
     if a.e2:
@@ -60,7 +92,7 @@ def main():
         s6, pr = json.load(open(f"{a.b4}/s6.json")), json.load(open(f"{a.b4}/reach_cost.json"))
         out["e2"] = {"s6": s6, "prize_j3_free": pr["j3_free"], "checks": checks(probs, e1)}
     for n, src, bank, cut in specs:
-        probs = load_bank(src, bank, int(cut), 6)
+        probs = load_bank(src, bank, int(cut))
         out[n] = {"s6": json.load(open(f"{a.dir}/s6_{n}.json")),
                   "prize_j3_free": json.load(open(f"{a.dir}/prize_{n}.json"))["j3_free"],
                   "checks": checks(probs, src, bank_traces(bank, int(cut)))}

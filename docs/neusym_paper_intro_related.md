@@ -42,9 +42,9 @@ authorship or the model.] [Fate sentence.]
 The commitment shows even without an error, and it explains a disagreement in the literature. Under a tight
 shared token cap, continuing a running trace beats stopping it and starting again, as recent work finds for math
 and for coding agents (Bulut 2026; Srinivasan et al. 2026), and as we find on every model and benchmark we test.
-With room to finish, that advantage disappears; once the budget buys several attempts that are voted, branching
-from the prefix loses to fresh traces at equal tokens, and loses more the later the cut (5 points at 512 tokens,
-12 at 4,096). A trace still running at the cut is already a worse bet, and its prefix ties its continuations
+With room to finish, that advantage disappears, much as parallel sampling overtakes longer thinking at large
+budgets (Ghosal et al. 2025); once the budget buys several attempts that are voted, branching from the prefix loses to fresh traces at equal tokens, and each doubling of the cut costs it another 2.4
+points (from 4 at 512 tokens to 12 at 4,096). A trace still running at the cut is already a worse bet, and its prefix ties its continuations
 together, so voting over them gains little. Knowing which prefixes to abandon is therefore worth something, and
 we price it: a few points over fresh voting for a free reader as informative as three re-runs.
 
@@ -157,6 +157,10 @@ problem.
   Srinivasan et al. replay recorded coding-agent runs under a shared cap, sunk tokens charged. Neither votes. Our
   cap analysis (`results/neusym/start_over/capped_*.json`) reproduces "continue wins" at tight caps. Quote only
   their abstracts until the PDFs are checked.
+- **Budget crossover is not ours to claim:** parallel sampling overtaking longer sequential thinking at large
+  budgets is known (2604.05868, citing Ghosal et al. 2025 — verify both); Re-FORC (2511.02130) learns
+  extend-or-restart decisions for partial traces (cite in "Monitors"). We claim the mid-trace decision measured on
+  the same traces under both regimes, the depth effect, its cause, and the monitor's price.
 - **The LessWrong post** is non-archival; keep the "non-archival" label, or drop the sentence if a reviewer
   objects.
 - **Not claimed as new** (plan §4 "never claim" list): noise ceilings, ICC, Spearman–Brown, G-theory,

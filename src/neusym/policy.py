@@ -32,10 +32,14 @@ def restart_frontier(traces):
     return out
 
 
-def branch(prefixes):
-    # prefixes: [(cut, [(answer, correct, tokens)])] of one problem -> (accuracy, cost) averaged over prefixes
-    accs = [vote([(a, c) for a, c, _ in cont]) for _, cont in prefixes]
-    costs = [cut + sum(t for *_, t in cont) for cut, cont in prefixes]
+def branch(prefixes, k=None):
+    # prefixes: [(cut, [(answer, correct, tokens)])] of one problem -> (accuracy, cost) averaged over prefixes; with
+    # k < re-runs held, the k-vote is averaged over every k-subset, as restart_frontier does for fresh traces
+    accs, costs = [], []
+    for cut, cont in prefixes:
+        subs = list(itertools.combinations(cont, k)) if k and k < len(cont) else [cont]
+        accs.append(np.mean([vote([(a, c) for a, c, _ in s]) for s in subs]))
+        costs.append(cut + np.mean([sum(t for *_, t in s) for s in subs]))
     return float(np.mean(accs)), float(np.mean(costs))
 
 
@@ -190,7 +194,7 @@ def sources(path):
     return {q: [v[i] for i in sorted(v)] if isinstance(v, dict) else v for q, v in tr.items()}
 
 
-def load_bank(src, bank, cut, k=None, budget=32768):
+def load_bank(src, bank, cut, k=None, budget=32768, with_ids=False):
     # same shape as load_reach: {problem: [(sources, trace index, cut, re-runs, source correct)]}. A re-run that
     # would pass the sources' total budget (cut + generated > budget) is cut there and counted wrong, as a source is
     # where the bank also holds from-scratch re-runs (checkpoint t0), they are the restart pool: the sources chose
@@ -222,8 +226,8 @@ def load_bank(src, bank, cut, k=None, budget=32768):
         q, t = str(r["problem_id"]), int(r["trace_id"].rsplit("_", 1)[1])
         cont = cont[:k] if k else cont
         if q in tr and t < len(tr[q]) and (not k or len(cont) == k) and (not pool or q in pool):
-            out.setdefault(q, []).append((pool[q], -1, cut, cont, tr[q][t][1]) if pool else
-                                         (tr[q], t, cut, cont, tr[q][t][1]))
+            out.setdefault(q, []).append(((pool[q], -1, cut, cont, tr[q][t][1]) if pool else
+                                          (tr[q], t, cut, cont, tr[q][t][1])) + ((r["trace_id"],) if with_ids else ()))
     return out
 
 
@@ -304,6 +308,7 @@ def main():
     ap.add_argument("--bank", help="a re-run bank (prefix rows with cut_token_idx and samples) in place of --e2/--e2-out")
     ap.add_argument("--cut", type=int, help="with --bank: the cut to read")
     ap.add_argument("--k", type=int, help="with --bank: re-runs per prefix (first k by round, index)")
+    ap.add_argument("--vote", type=int, help="S6: branch votes this many re-runs, averaged over every subset of those held")
     ap.add_argument("--mixed", action="store_true", help="keep problems whose sources include both outcomes")
     ap.add_argument("--reach", action="store_true", help="the reachable restart value instead of S6")
     ap.add_argument("--companions", action="store_true", help="timeout and guided companions")
@@ -321,9 +326,9 @@ def main():
     else:
         # S6 is at K = 6: the first E2 run only, not its k2/ top-up
         assert a.bank or "," not in a.e2_out, "S6 reads the first E2 run only"
-        res = contrast({q: {"restart": restart_frontier(v[0][0]), "branch": branch([(cut, cont) for _, _, cut, cont, _ in v])}
+        res = contrast({q: {"restart": restart_frontier(v[0][0]), "branch": branch([(cut, cont) for _, _, cut, cont, _ in v], a.vote)}
                         for q, v in probs.items()})
-        res.update(n_prefixes=sum(len(v) for v in probs.values()), cut=a.cut, k=a.k)
+        res.update(n_prefixes=sum(len(v) for v in probs.values()), cut=a.cut, k=a.k, vote=a.vote)
     json.dump(res, open(a.out, "w"), indent=1)
     print(json.dumps(res, indent=1))
 

@@ -6,6 +6,7 @@
 # rules of reach_cost.py get the same tuning, so the reachable ceiling and the readers share one rule.
 #   python src/neusym/reach_reader.py --e1 <e1 sources> --e2 <e2 prefixes> --e2-out <e2 out> \
 #       --readers name=path:field[:cost] [...] [--states-e2 dir --states-train dirs --train-sources tag=file,...] --out json
+#   on a re-run bank: --e1 <sources> --bank <bank> --cut 4096 --conf-dir <confidence.py output dir> --out json
 import argparse
 import itertools
 import json
@@ -18,7 +19,7 @@ from sklearn.model_selection import GroupKFold
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from audit_run import natural, probe_readers, scores  # noqa: E402
-from policy import at_cost, load_reach, restart_frontier  # noqa: E402
+from policy import at_cost, load_bank, load_reach, restart_frontier  # noqa: E402
 from reach_cost import prefix_policy, run  # noqa: E402
 
 MARGINS = np.round(np.arange(-1.0, 0.51, 0.05), 2)
@@ -55,6 +56,20 @@ def tuned(by_m, fr, folds=5, seed=0):
     return per, chosen
 
 
+def conf_readers(d, cut, win=512):
+    # confidence.py output (index.parquet, tokens.npz) -> per source trace, DeepConf-style summaries of its first cut tokens
+    import pandas as pd
+    idx, z = pd.read_parquet(f"{d}/index.parquet"), np.load(f"{d}/tokens.npz")
+    off = np.concatenate([[0], np.cumsum(idx.n_tokens.values)])
+    out = {}
+    for i, t in enumerate(idx.trace_id):
+        c, e = z["conf"][off[i]:off[i] + cut], z["entropy"][off[i]:off[i] + cut]
+        w = np.convolve(c, np.ones(win) / win, "valid") if len(c) >= win else np.array([c.mean()])
+        out[t] = {"conf_mean": float(c.mean()), "conf_lowest_window": float(w.min()),
+                  "conf_last_window": float(c[-win:].mean()), "entropy_mean": float(e.mean())}
+    return out
+
+
 def prefix_rule(traces, t, cut, cont, source_ok, pid, p, cost, margin=0.0):
     others = [x for i, x in enumerate(traces) if i != t]
     n = len(others)
@@ -72,18 +87,36 @@ def prefix_rule(traces, t, cut, cont, source_ok, pid, p, cost, margin=0.0):
 
 def main():
     ap = argparse.ArgumentParser()
-    for k in ("e1", "e2", "e2-out", "out"):
+    for k in ("e1", "out"):
         ap.add_argument(f"--{k}", required=True)
+    ap.add_argument("--e2")
+    ap.add_argument("--e2-out")
     ap.add_argument("--readers", nargs="*", default=[], help="name=path:field[:generated tokens charged, default 0]")
     ap.add_argument("--states-e2")
     ap.add_argument("--states-train")
     ap.add_argument("--train-sources")
     ap.add_argument("--boot", type=int, default=2000)
     ap.add_argument("--j", type=int, nargs="*", default=[1, 3], help="re-run rules to report alongside")
+    ap.add_argument("--bank")
+    ap.add_argument("--cut", type=int)
+    ap.add_argument("--k", type=int, help="re-runs per prefix to keep (default: all held)")
+    ap.add_argument("--conf-dir", help="with --bank: confidence.py output, scored as four readers")
     a = ap.parse_args()
-    rows, g, Y = natural(list(map(json.loads, open(a.e2))), a.e2_out)
-    ids = [p["prefix_id"] for p in rows]
     vals, cost = {}, {}
+    if a.bank:
+        probs = load_bank(a.e1, a.bank, a.cut, a.k, with_ids=True)
+        flat = [(q, x) for q in sorted(probs) for x in probs[q]]
+        ids = [x[5] for _, x in flat]
+        g = np.unique([q for q, _ in flat], return_inverse=True)[1]
+        Y = np.array([[c[1] for c in x[3]] for _, x in flat], float)
+        if a.conf_dir:
+            cr = conf_readers(a.conf_dir, a.cut)
+            for f in ("conf_mean", "conf_lowest_window", "conf_last_window", "entropy_mean"):
+                vals[f], cost[f] = np.array([cr.get(i, {}).get(f, np.nan) for i in ids]), 0.0
+    else:
+        rows, g, Y = natural(list(map(json.loads, open(a.e2))), a.e2_out)
+        ids = [p["prefix_id"] for p in rows]
+        probs = load_reach(a.e1, a.e2, a.e2_out, with_ids=True)
     for spec in a.readers:
         name, rest = spec.split("=", 1)
         parts = rest.split(":")
@@ -100,7 +133,6 @@ def main():
     if len(scalar) > 1:
         F["all"] = np.stack([vals[n] for n in scalar], 1)
         cost["all"] = max(cost[n] for n in scalar)
-    probs = load_reach(a.e1, a.e2, a.e2_out, with_ids=True)
     at = {i: k for k, i in enumerate(ids)}
     fr = {q: restart_frontier(probs[q][0][0]) for q in probs}
     res = {}

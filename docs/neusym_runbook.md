@@ -9,18 +9,29 @@ will correct the Qwen3 numbers).
 ## Order (updated Dec 15) — run top to bottom; stop where your credit runs out
 
 Pull first: `git pull` on `siddhant/neusym-v6`, then redo the gunzip + `shasum -c` line in Setup (new files).
-Two people? Person 1 takes tiers 1–2 (H2), person 2 takes tiers 1b and 3 (start-over, panel gates).
+**Mark** (unchanged): A2, A3, A4, A5 (smokes, ~$2), then B1 + B2 (~$24), then B1b + B2b (~$24).
 
-| Tier | Runs | Cost | Running total |
+**Jaden** (B4 is done, thanks), in this order:
+
+| Step | Runs | Cost | Why |
+|---|---|---|---|
+| 1 | B6 (E2-stratum) | ~$3 | answers the cohort criticism both review rounds raised |
+| 2 | C1, C2, C2b (panel gates) | ~$11 | decide which new models and benchmarks the hand-off result covers; the cells after them need days |
+| 3 | B11 (Qwen3 re-runs its own prefixes) | ~$8–12 | third model family for the start-over result |
+| 4 | B7 (judges), once Mark's A4 and A5 pass; R4 (PRM) | ~$4–6 | monitor audit. Skip R1, R2, R3, R5: they run free on Siddhant's laptop |
+| 5 | B5, B8, B3 (H1) | ~$33 | H1 is one paragraph in the paper now |
+| 6 | K1, B9, then B4b, B5b, B8b | ~$15–18, ~$33 | checks and H1 precision, last |
+
+| Tier (reference) | Runs | Cost | Running total |
 |---|---|---|---|
 | 1. H2 core | A2, A3, A4, A5 (smokes, ~$2); B1, B2 | ~$26 | $26 |
-| 1b. Start-over, third family | B11 (Qwen3 own prefixes); B6 (E2-stratum) | ~$11–15 | ~$37–41 |
+| 1b. Start-over, third family | B6 (E2-stratum); B11 (Qwen3 own prefixes) | ~$11–15 | ~$37–41 |
 | 2. H2 power | B1b, B2b | ~$24 | ~$61–65 |
-| 3. Panel gates (the generalization panel; a reviewer complaint) | C1, C2, C2b | ~$11 | ~$72–76 |
-| 4. Monitors (the audit must not be what is cut) | B7 (after A4/A5 pass); R4. R1–R3 and R5 run free on Siddhant's laptop (Dec 15) | < $8–13 | ~$80–89 |
-| 5. H1 (one paragraph in the paper now) | B5, B8 (running), B3 | ~$33 | ~$113–122 |
-| 6. Checks | K1 H1 coverage (~$6–9); B9 peer operand (~$9) | ~$15–18 | ~$128–140 |
-| 7. H1 precision (last) | B4b, B5b, B8b | ~$33 | ~$161–173 |
+| 3. Panel gates | C1, C2, C2b | ~$11 | ~$72–76 |
+| 4. Monitors | B7 (after A4/A5 pass); R4 | ~$4–6 | ~$76–82 |
+| 5. H1 | B5, B8, B3 | ~$33 | ~$109–115 |
+| 6. Checks | K1 H1 coverage (~$6–9); B9 peer operand (~$9) | ~$15–18 | ~$124–133 |
+| 7. H1 precision (last) | B4b, B5b, B8b | ~$33 | ~$157–166 |
 | Later (Siddhant posts files) | B10 (after B3), C3–C5 (if C1 passes), C6 (priced after C2) | ~$20 + ~$27–37 + TBD | |
 
 Skip A1. Runs already started in the old order are fine: only the order of what is left changed. Send back every run's `/outputs` folder (see Setup) as soon as it finishes.
