@@ -9,8 +9,10 @@
 #            each step tag -> prm_min, prm_last
 #   editlp   injection files only: the author's log-probability (and rank) of the token at each edited position, in the
 #            edited and the clean prefix (how surprising each edit is to the model that wrote the trace; Amendment 7)
+#   spike    injection files only: surprisal of every generated token; where the edited token ranks among them and the
+#            largest surprisals of the clean prefix (a checker-free monitor; Amendment 9)
 #   forced on a prefix file with empty prefixes (nothink.py) is the no-thinking answer (contamination check)
-#   python src/neusym/readers.py states|forced|prm|editlp --prefixes <file> --model <hf id> --out <dir> [--limit n]
+#   python src/neusym/readers.py states|forced|prm|editlp|spike --prefixes <file> --model <hf id> --out <dir> [--limit n]
 import argparse, json, os, sys
 
 import numpy as np
@@ -111,6 +113,23 @@ def editlp(rec, tok, m, dev, idx):
     return out
 
 
+@torch.no_grad()
+def spike(rec, tok, m, dev, idx, chunk=512):
+    p0 = len(rec["prompt_token_ids"])
+    ids = rec["prompt_token_ids"] + rec["prefix_gen_token_ids"]
+    h = m.model(torch.tensor([ids], device=dev)).last_hidden_state[0]
+    n = len(ids) - 1
+    s = torch.cat([-torch.log_softmax(m.lm_head(h[i:min(i + chunk, n)]).float(), -1)
+                   .gather(1, torch.tensor(ids[i + 1:min(i + chunk, n) + 1], device=dev)[:, None])[:, 0]
+                   for i in range(p0 - 1, n, chunk)]).cpu().numpy()
+    order = np.argsort(-s)
+    out = {"n_tokens": int(len(s)), "top_surprisal": [round(float(s[j]), 3) for j in order[:5]],
+           "top_pos": [int(j) for j in order[:5]], "last16_max": round(float(s[-16:].max()), 3)}
+    for v, i in idx.items():
+        out[f"at_{v}"] = {"pos": i, "surprisal": round(float(s[i]), 3), "rank_in_prefix": int((s > s[i]).sum()) + 1}
+    return out
+
+
 def edit_positions(recs):
     # per trace: the one position where each edited version differs from the clean prefix
     by = {}
@@ -148,7 +167,7 @@ def prm(rec, tok, m, dev, problem, decode):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=["states", "forced", "prm", "editlp"])
+    ap.add_argument("mode", choices=["states", "forced", "prm", "editlp", "spike"])
     ap.add_argument("--prefixes", required=True)
     ap.add_argument("--model", help="model whose tokens the prefix ids are (states, forced)")
     ap.add_argument("--author-model", default="deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B", help="prm: tokenizer of the ids")
@@ -169,7 +188,7 @@ def main():
         tok, m, dev = load(PRM, torch.bfloat16)
     else:
         tok, m, dev = load(a.model, torch.bfloat16)
-    pos = edit_positions(recs) if a.mode == "editlp" else None
+    pos = edit_positions(recs) if a.mode in ("editlp", "spike") else None
     pooled = []
     with open(rows_path, "w" if a.mode == "states" else "a") as f:
         for r in recs:
@@ -181,11 +200,11 @@ def main():
                 pooled.append(v)
             elif a.mode == "forced":
                 extra = forced(r, tok, m, dev)
-            elif a.mode == "editlp":
+            elif a.mode in ("editlp", "spike"):
                 if r["version"] not in ("clean", "consequential", "operand") or r["trace_id"] not in pos:
                     continue
                 p = pos[r["trace_id"]]
-                extra = editlp(r, tok, m, dev, p if r["version"] == "clean" else {r["version"]: p[r["version"]]}
+                extra = (editlp if a.mode == "editlp" else spike)(r, tok, m, dev, p if r["version"] == "clean" else {r["version"]: p[r["version"]]}
                                if r["version"] in p else {})
             else:
                 extra = prm(r, tok, m, dev, problems[r["problem_id"]], decode)

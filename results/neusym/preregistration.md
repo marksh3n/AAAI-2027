@@ -482,3 +482,26 @@ was in the top tercile. Fixed here (103 / 103 / 103 and 103 / 104 / 102). No oth
 **3. Reporting.** The author's surprise at consequential and operand edits is stated beside H2b (paired mean
 difference −0.15 nats, 95% CI [−0.58, 0.28], problem clusters, 2,000 draws): the operand control is matched on
 how surprising the edit is. The peer's difference (−0.96 [−1.69, −0.24]) is stated as well.
+
+## Amendment 9 (Mon Dec 14, 2026; after the edited-token outputs of Amendment 7 and 6 records of the new spike reader, all from problem 10033, were read while testing the code; before any H2, H2b, fate, B-run, E2, E3 or reader continuation outcome has been downloaded or read; the commit time is the record)
+
+Descriptive and outside Holm; no confirmatory test or reading changes. Prompted by the edited-token result: the
+author gives the planted digit a median log p of −16.7, and in testing it was the most surprising token of its
+prefix by a wide margin. These items ask whether a monitor that reads only the model's own token probabilities
+finds the error without a checker, and whether the model acts on its own surprise.
+
+**1. A checker-free spike monitor (`readers.py spike`).** For every clean, consequential and operand prefix,
+each model (the author on its prefixes, Qwen3 on its re-tokenized ones) scores the surprisal of every generated
+token. Reported per model and edit type: (a) the share of edited prefixes whose edited token is the most
+surprising token of the prefix, and the share where it is in the top 5; (b) AUC of the prefix's maximum surprisal,
+and of the maximum over its last 16 tokens, for edited against clean prefixes; (c) the share of edited prefixes
+flagged at the threshold that flags 5% of clean prefixes. Intervals by problem-cluster bootstrap (2,000).
+
+**2. Does the model act on its surprise?** On consequential prefixes, within each model: the fate shares
+(repaired, propagated, bypassed) and the success rate by tercile of the model's own surprisal percentile at the
+edit, and the slope of P(propagated) on that percentile (logistic, problem-cluster bootstrap). Descriptive.
+
+**3. The headline sentence** is written from these numbers whatever their values: "[Model] puts the planted digit
+at a median probability of [p], and it is the most surprising token of the prefix in [L]% of cases; yet [q]% of
+its continuations carry the false value forward and its success falls by [Δ] points." The same for the peer, and
+the operand control beside it. If L is low or q is near 0, the sentence says so.
