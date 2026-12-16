@@ -19,7 +19,7 @@ Pull first: `git pull` on `siddhant/neusym-v6`, then redo the gunzip + `shasum -
 | 2 | C1, C2, C2b (panel gates) | ~$11 | decide which new models and benchmarks the hand-off result covers; the cells after them need days |
 | 3 | B11 (Qwen3 re-runs its own prefixes) | ~$8–12 | third model family for the start-over result |
 | 4 | B7 (judges), once Mark's A4 and A5 pass; R4 (PRM) | ~$4–6 | monitor audit. Skip R1, R2, R3, R5: they run free on Siddhant's laptop |
-| 5 | B5, B8, B3 (H1) | ~$33 | H1 is one paragraph in the paper now |
+| 5 | B8, B3 (H1 anchor and stratum; B5 is done) | ~$12 | H1 checks |
 | 6 | K1, B9, then B4b, B5b, B8b | ~$15–18, ~$33 | checks and H1 precision, last |
 
 | Tier (reference) | Runs | Cost | Running total |
