@@ -172,6 +172,7 @@ def main(argv=None, mapper=None):
     for k in ("e2", "e2-out", "e3-out", "out"):
         ap.add_argument(f"--{k}", required=True)
     ap.add_argument("--e3c-out")
+    ap.add_argument("--peer-tag", default="e3/", help="prefix-id tag of the peer run (e3llama8b/, e3ds32b/)")
     ap.add_argument("--peer-sources")
     ap.add_argument("--boot", type=int, default=2000)
     ap.add_argument("--fixed-slope", action="store_true", help="the fixed-slope model (failed G-C; diagnostics only)")
@@ -179,7 +180,7 @@ def main(argv=None, mapper=None):
     ap.add_argument("--workers", type=int, default=1, help="parallel processes for the bootstrap (same draws)")
     a = ap.parse_args(argv)
     prefixes = list(map(json.loads, open(a.e2)))
-    M, P = outcomes(a.e2_out), outcomes(a.e3_out, "e3/")
+    M, P = outcomes(a.e2_out), outcomes(a.e3_out, a.peer_tag)
     A = outcomes(a.e3c_out, "e3c/") if a.e3c_out else None
     set_k(M, P, A)
     if A:

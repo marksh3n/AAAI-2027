@@ -30,6 +30,7 @@ ANSWER_CUE_WINDOW = 40
 # layer is about 20/28 of the depth. BOS "template": what the chat template writes, never two
 PROFILES = {
     "r1-1.5b": (MODEL, MODEL_REVISION, DTYPE, LAYER, HIDDEN, BOS),
+    "r1-32b": ("deepseek-ai/DeepSeek-R1-Distill-Qwen-32B", "711ad2ea6aa40cfca18895e8aca02ab92df1a746", "bfloat16", 46, 5120, BOS),
     "qwen3-1.7b": ("Qwen/Qwen3-1.7B", "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e", "bfloat16", 20, 2048, "template"),
     "ministral3-3b": ("mistralai/Ministral-3-3B-Reasoning-2512", "4a36357c811bf511a7b625d132e12f22408aac91",
                       "bfloat16", 19, 3072, "one"),

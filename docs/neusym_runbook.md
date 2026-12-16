@@ -15,7 +15,7 @@ Pull first: `git pull` on `siddhant/neusym-v6`, then redo the gunzip + `shasum -
 
 | Step | Runs | Cost | Why |
 |---|---|---|---|
-| 1 | B6 (E2-stratum) | ~$3 | answers the cohort criticism both review rounds raised |
+| 1 | B12, B13 (hand-off to Llama-8B and to a 32B model) | ~$13–22 | does a different family, or a 20× larger model, inherit a bad prefix? the paper's candidate headline |
 | 2 | C1, C2, C2b (panel gates) | ~$11 | decide which new models and benchmarks the hand-off result covers; the cells after them need days |
 | 3 | B11 (Qwen3 re-runs its own prefixes) | ~$8–12 | third model family for the start-over result |
 | 4 | B7 (judges), once Mark's A4 and A5 pass; R4 (PRM) | ~$4–6 | monitor audit. Skip R1, R2, R3, R5: they run free on Siddhant's laptop |
@@ -82,6 +82,8 @@ In this order; if money runs out, stop at a line and say which.
 | B5 | **E3** Qwen3 continues the same prefixes (H1) | `put e0-qwen3-1-7b-neusym $R/e3.jsonl`<br>`qwen modal run --detach scripts/replication_modal.py --step prefixes --prefixes e3.jsonl --samples 6 --budget 25` | 25 | ~$21 |
 | B4b–B5b–B8b | **H1 top-up to K = 12** | `put e0-r1-1-5b-neusym $R/e2_k2.jsonl; put e0-r1-1-5b-neusym $R/e3c_k2.jsonl; put e0-qwen3-1-7b-neusym $R/e3_k2.jsonl`<br>`ds modal run --detach scripts/replication_modal.py --step prefixes --prefixes e2_k2.jsonl --samples 6 --budget 8`<br>`qwen modal run --detach scripts/replication_modal.py --step prefixes --prefixes e3_k2.jsonl --samples 6 --budget 25`<br>`ds modal run --detach scripts/replication_modal.py --step prefixes --prefixes e3c_k2.jsonl --samples 6 --temp 1.0 --budget 8` | 41 | ~$33 |
 | B11 | **Qwen3 re-runs its own prefixes** (start-over result, third model family): 383 prefixes at 4,096 tokens on 69 problems, 6 each; the fresh pool is the existing `e0-qwen3-1-7b-rerun` t0 traces | `put e0-qwen3-1-7b-neusym $R/qwen3_own_cuts.jsonl`<br>`qwen modal run --detach scripts/replication_modal.py --step prefixes --prefixes qwen3_own_cuts.jsonl --samples 6 --budget 14` | 14 | ~$8–12 |
+| B12 | **Hand-off across families**: Llama-8B continues 320 of the E2 prefixes Qwen3 continued in B5 (2 per problem, 160 problems) | `put e0-r1-llama-8b-neusym $R/handoff_llama8b.jsonl`<br>`llama modal run --detach scripts/replication_modal.py --step prefixes --prefixes handoff_llama8b.jsonl --samples 6 --budget 9` | 9 | ~$5–8 |
+| B13 | **Hand-off to a 20× larger model**: DeepSeek-R1-Distill-Qwen-32B continues 160 of the same prefixes (2 per problem, 80 problems), H200 | `modal volume create e0-r1-32b-neusym; E0_MODEL=r1-32b E0_TAG=-neusym modal volume put --force e0-r1-32b-neusym $R/handoff_ds32b.jsonl /inputs/handoff_ds32b.jsonl`<br>`E0_MODEL=r1-32b E0_TAG=-neusym modal run --detach scripts/replication_modal.py --step prefixes --prefixes handoff_ds32b.jsonl --samples 6 --gpu h200 --budget 15` | 15 | ~$8–14 |
 | B6 | **E2-stratum** (population D, reviewer Q4) | `put e0-r1-1-5b-neusym $R/e2_stratum.jsonl`, then B4's command with `--prefixes e2_stratum.jsonl --budget 5` | 5 | ~$3 |
 | B7 | **Judges** on all prefixes (reviewer Q3) | `put e0-r1-1-5b-neusym results/neusym/e1_problems.jsonl`, then A4 / A5 with `--prefixes e2.jsonl,inject_author.jsonl --problems e1_problems.jsonl` | 1 h cap each | ~$1–2 each |
 | B8 | **E3c** DeepSeek at T 1.0 from text (H1 anchor) | `put e0-r1-1-5b-neusym $R/e3c.jsonl`, then B4's command with `--prefixes e3c.jsonl --temp 1.0 --budget 8` | 8 | ~$6 |
