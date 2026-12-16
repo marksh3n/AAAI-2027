@@ -542,9 +542,8 @@ def main():
                   for r, _ in work)
     pin = {"revision": args.revision, "tokenizer_revision": args.revision} if args.revision else {}
     llm = LLM(model=args.model, dtype=args.dtype, max_model_len=max_len, seed=args.seed, **pin,
-              enable_prefix_caching=True, enable_chunked_prefill=True,
-              gpu_memory_utilization=args.gpu_mem, max_num_seqs=args.max_num_seqs,
-              disable_log_stats=False, **engine_args)
+              **{"enable_prefix_caching": True, "enable_chunked_prefill": True, **engine_args},
+              gpu_memory_utilization=args.gpu_mem, max_num_seqs=args.max_num_seqs, disable_log_stats=False)
     check_prompts(llm, SamplingParams, [r for r, _ in work])
     stop, tok_s = run(llm, make_params, work, args, args.out, cfg_hash, budget)
     budget.save()
